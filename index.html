@@ -440,6 +440,42 @@ figure.dg.excali svg text{font-family:'Comic Sans MS','Chalkboard SE','Segoe Pri
 .ex-arr{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .ex-dash{stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 4;fill:none}
 
+/* ===== Topics to Watch (Ad-Minimized Video Player & Checklist) ===== */
+.watch-hub{margin:12px 0 28px}
+.watch-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:14px;font-family:var(--sans);font-size:13.5px}
+.watch-bar-prog{display:flex;align-items:center;gap:10px;font-weight:700}
+.watch-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font:700 11.5px var(--sans);background:var(--green-soft);color:var(--green)}
+.watch-mode{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.watch-mode button{font:650 12px var(--sans);padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.watch-mode button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--panel));color:var(--acc)}
+.watch-player{border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:14px;background:var(--panel);overflow:hidden;margin-bottom:16px;box-shadow:var(--shadow)}
+.watch-player[hidden]{display:none}
+.watch-player-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--acc) 6%,var(--panel));font-family:var(--sans)}
+.watch-player-title{font-weight:700;font-size:14px;line-height:1.3}
+.watch-player-title small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);margin-top:2px}
+.watch-player-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.watch-player-actions button,.watch-player-actions a{font:650 12px var(--sans);padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;cursor:pointer}
+.watch-player-actions button:hover,.watch-player-actions a:hover{border-color:var(--acc);color:var(--acc)}
+.watch-frame-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.watch-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watch-unit{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:12px;overflow:hidden}
+.watch-unit>summary{list-style:none;cursor:pointer;padding:12px 15px;font-family:var(--sans);font-weight:700;font-size:14.5px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:color-mix(in srgb,var(--acc) 4%,var(--panel))}
+.watch-unit>summary::-webkit-details-marker{display:none}
+.watch-unit>summary small{font-weight:600;font-size:12px;color:var(--muted)}
+.watch-unit-body{padding:6px 14px 14px;border-top:1px solid var(--line)}
+.watch-cat{font:800 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:14px 0 6px}
+.watch-row{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;border:1px solid transparent;font-family:var(--sans);font-size:13.5px}
+.watch-row:hover{background:color-mix(in srgb,var(--acc) 5%,var(--panel));border-color:var(--line)}
+.watch-row.active{background:color-mix(in srgb,var(--acc) 10%,var(--panel));border-color:var(--acc)}
+.watch-row.watched .watch-name{color:var(--muted);text-decoration:line-through}
+.watch-row input[type="checkbox"]{width:16px;height:16px;accent-color:var(--green);cursor:pointer}
+.watch-name{line-height:1.35}
+.watch-name small{display:block;font-size:12px;color:var(--muted);text-decoration:none}
+.watch-dur{font:600 12px var(--mono);color:var(--muted);white-space:nowrap}
+.watch-btn{font:650 12px var(--sans);padding:5px 10px;border-radius:7px;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--panel));color:var(--acc);cursor:pointer;white-space:nowrap}
+.watch-btn:hover{background:var(--acc);color:#fff}
+@media (max-width:600px){.watch-row{grid-template-columns:auto 1fr auto}.watch-dur{display:none}}
+
 </style>
 <meta content="GGSIPU CSE study website with deeper syllabus-aligned Units I–IV across Compiler Design, Computer Networks, DAA, Operating Systems and Software Engineering. Economics content is unchanged." name="description"/></head>
 <body>
@@ -3477,7 +3513,7 @@ Divisor    = 10011</pre>
 <div><b>Backtracking</b><p>Explore choices; undo a partial solution when a constraint fails.</p><small>8-Queens · Graph colouring · Hamiltonian cycle</small></div>
 <div><b>Branch &amp; bound</b><p>Explore choices, but prune when a bound cannot beat the best answer.</p><small>0/1 knapsack · TSP</small></div>
 <div><b>Graph / string algorithms</b><p>Exploit the structure directly: paths, flow, prefixes or hashes.</p><small>Dijkstra · Floyd–Warshall · KMP · Ford–Fulkerson</small></div>
-</div><p class="guide-rule"><b>Exam habit:</b> state the paradigm, define the state/choice or greedy rule, show why it is correct, then analyse time and space. An algorithm without its invariant or proof idea is only a recipe.</p></div><div class="lab-hub"><div class="lab-hub-title"><span>⚡ Interactive Labs &amp; Animations · DAA</span><span>Integrated directly into each unit below</span></div><div class="lab-hub-links"><a href="#dd-gr">📈 Growth-Rate Plotter</a><a href="#anim-daa-rec-box">🎬 Recursion Tree Animator</a><a href="#anim-daa-graph-box">🎬 BFS / DFS Animator</a><a href="#anim-daa-dsu-box">🎬 Union-Find (DSU) Animator</a><a href="#anim-daa-sort-box">🎬 Sorting Bars Animator</a><a href="#anim-daa-huffman-box">🎬 Huffman Tree Animator</a><a href="#anim-daa-mst-box">🎬 Kruskal vs Prim MST</a><a href="#anim-daa-nqueens-box">🎬 4-Queens Backtracking</a><a href="#anim-daa-mcm-box">🎬 MCM DP Animator</a><a href="#anim-daa-floyd-box">🎬 Floyd–Warshall Animator</a><a href="#anim-daa-kmp-box">🎬 KMP String Match Animator</a><a href="#anim-daa-flow-box">🎬 Max-Flow Residual Animator</a></div></div><h2 class="unit" id="daa-unit-1">Unit I · Analysis and divide and conquer</h2><div class="unit-route v9-unit-route" id="v9-guide-daa-u1"><div class="ur-top"><span>DESIGN AND ANALYSIS OF ALGORITHMS · UNIT I · LEARNING ROUTE</span><span>Short first pass · expand only when needed</span></div><p class="ur-lead">Measure an algorithm before choosing a design</p><ol><li>Use asymptotic bounds to describe growth independently of machine speed and constant factors.</li><li>Translate recursive calls into a recurrence, then solve it by expansion, a recursion tree or Master theorem.</li><li>Recognise divide-and-conquer: split, solve smaller instances, combine; prove correctness with an invariant or induction.</li></ol><p class="ur-takeaway"><b>Keep this mental model:</b> The recurrence is a mathematical description of the algorithm’s work. A guessed Big‑O without counting recursive and non-recursive work is not an analysis.</p></div>
+</div><p class="guide-rule"><b>Exam habit:</b> state the paradigm, define the state/choice or greedy rule, show why it is correct, then analyse time and space. An algorithm without its invariant or proof idea is only a recipe.</p></div><div class="lab-hub"><div class="lab-hub-title"><span>⚡ Interactive Labs &amp; Animations · DAA</span><span>Integrated directly into each unit below</span></div><div class="lab-hub-links"><a href="#daa-watch">📺 Topics to Watch (45)</a><a href="#dd-gr">📈 Growth-Rate Plotter</a><a href="#anim-daa-rec-box">🎬 Recursion Tree Animator</a><a href="#anim-daa-graph-box">🎬 BFS / DFS Animator</a><a href="#anim-daa-dsu-box">🎬 Union-Find (DSU) Animator</a><a href="#anim-daa-sort-box">🎬 Sorting Bars Animator</a><a href="#anim-daa-huffman-box">🎬 Huffman Tree Animator</a><a href="#anim-daa-mst-box">🎬 Kruskal vs Prim MST</a><a href="#anim-daa-nqueens-box">🎬 4-Queens Backtracking</a><a href="#anim-daa-mcm-box">🎬 MCM DP Animator</a><a href="#anim-daa-floyd-box">🎬 Floyd–Warshall Animator</a><a href="#anim-daa-kmp-box">🎬 KMP String Match Animator</a><a href="#anim-daa-flow-box">🎬 Max-Flow Residual Animator</a></div></div><h2 class="unit" id="daa-unit-1">Unit I · Analysis and divide and conquer</h2><div class="unit-route v9-unit-route" id="v9-guide-daa-u1"><div class="ur-top"><span>DESIGN AND ANALYSIS OF ALGORITHMS · UNIT I · LEARNING ROUTE</span><span>Short first pass · expand only when needed</span></div><p class="ur-lead">Measure an algorithm before choosing a design</p><ol><li>Use asymptotic bounds to describe growth independently of machine speed and constant factors.</li><li>Translate recursive calls into a recurrence, then solve it by expansion, a recursion tree or Master theorem.</li><li>Recognise divide-and-conquer: split, solve smaller instances, combine; prove correctness with an invariant or induction.</li></ol><p class="ur-takeaway"><b>Keep this mental model:</b> The recurrence is a mathematical description of the algorithm’s work. A guessed Big‑O without counting recursive and non-recursive work is not an analysis.</p></div>
 <article id="daa-1">
 <h3>Asymptotic notations for time and space complexity</h3>
 <div class="hing"><b>🗣️ Hinglish mein samjho</b><p>Algorithm kitna fast hai, yeh laptop ya CPU pe nahi, <b>input size n badhne ke saath steps kitni tezi se badhte hain</b> uspar depend karta hai! <b>Big-O (O)</b> matlab worst-case ceiling ("isse zyada nahi lagega"), <b>Omega (Ω)</b> matlab floor ("kam se kam itna toh lagega"), aur <b>Theta (Θ)</b> matlab exact tight band.</p></div>
@@ -4452,6 +4488,35 @@ V[i,w] = max(V[i-1,w], vi + V[i-1,w-wi])      otherwise</pre><p>Time is O(nW), w
 <details class="q"><summary>7. Define P, NP, NP-Complete, and NP-Hard. Give a 2-approximation algorithm for Vertex Cover and prove its approximation ratio. <span class="marks">10 marks</span></summary><div class="ans">
 <p><b>P:</b> solvable in poly-time. <b>NP:</b> verifiable in poly-time. <b>NP-Hard:</b> every problem in NP reduces to it in poly-time. <b>NP-Complete:</b> NP ∩ NP-Hard. <b>2-Approx Vertex Cover:</b> Repeatedly pick any uncovered edge <code>(u, v)</code>, add <i>both</i> <code>u</code> and <code>v</code> to cover <code>C</code>, and remove all edges incident to <code>u</code> or <code>v</code>. Since the chosen edges form a matching <code>M</code> and any optimal cover <code>OPT</code> must pick at least 1 endpoint per edge in <code>M</code>, <code>|C| = 2|M| ≤ 2|OPT|</code>.</p>
 </div></details>
+</div>
+
+<h2 class="pyqh" id="daa-watch">Topics to Watch · Abdul Bari DAA Playlist</h2>
+<div class="watch-hub" id="daa-watch-hub">
+  <div class="watch-bar">
+    <div class="watch-bar-prog">
+      <span>📺 Video Watchlist</span>
+      <span class="watch-pill" id="daa-watch-count">0 / 45 watched</span>
+    </div>
+    <div class="watch-mode" role="group" aria-label="Embed mode">
+      <button type="button" class="on" data-wmode="nocookie" title="Uses youtube-nocookie.com (no tracking cookies / personalized ads)">Privacy Embed (No-Cookie)</button>
+      <button type="button" data-wmode="invidious" title="Uses an ad-free Invidious mirror if YouTube shows pre-roll ads">Ad-Free Mirror (Invidious)</button>
+    </div>
+  </div>
+  <p class="note">Embedded via <code>youtube-nocookie.com</code> (<code>rel=0&amp;modestbranding=1&amp;iv_load_policy=3</code>) to strip tracking cookies and personalized ads, and lazy-loaded only when you click <b>Watch</b>. If YouTube still serves a non-personalized pre-roll ad, switch to <b>Ad-Free Mirror (Invidious)</b> above.</p>
+  <div class="watch-player" id="daa-watch-player" hidden>
+    <div class="watch-player-head">
+      <div class="watch-player-title" id="daa-wp-title">Select a lecture<small id="daa-wp-sub"></small></div>
+      <div class="watch-player-actions">
+        <button type="button" id="daa-wp-prev">← Prev</button>
+        <button type="button" id="daa-wp-next">Next →</button>
+        <button type="button" id="daa-wp-done">✓ Mark Watched</button>
+        <a id="daa-wp-yt" href="#" target="_blank" rel="noopener noreferrer">Open YT ↗</a>
+        <button type="button" id="daa-wp-close">✕ Close</button>
+      </div>
+    </div>
+    <div class="watch-frame-wrap" id="daa-wp-frame"></div>
+  </div>
+  <div id="daa-watch-list"></div>
 </div>
 </section>
 <section class="subject" data-code="HS-301" data-name="Economics for Engineers" id="eco">
@@ -9229,6 +9294,235 @@ o.innerHTML=D.lc(M.map(function(x){return{n:x[0],p:xs.map(function(k){return[k,x
     const fn=ANIMS[box.dataset.anim];
     if(fn) fn(box);
   });
+})();
+</script>
+
+<script>
+(function(){
+  const listEl=document.getElementById('daa-watch-list');
+  if(!listEl)return;
+
+  const UNITS=[
+    {
+      title:'Unit I: Analysis, Recurrences, Sets & Divide and Conquer',
+      meta:'~4.5 hrs',
+      open:true,
+      cats:[
+        {name:'Asymptotic Notations & Complexity',items:[
+          {id:'A03oI0znAoc',title:'1.8.1 Asymptotic Notations: Big Oh, Omega, Theta (#1)',dur:'15:46'},
+          {id:'Nd0XDY-jVHs',title:'1.8.2 Asymptotic Notations: Big Oh, Omega, Theta (#2)',dur:'10:07'},
+          {id:'NI4OKSvGAgM',title:'1.9 Properties of Asymptotic Notations',dur:'11:58'}
+        ]},
+        {name:'Recurrence Relations',items:[
+          {id:'4V30R3I1vLI',title:'2.1.1 Recurrence Relation — Decreasing Function (#1)',dur:'13:43'},
+          {id:'IawM82BQ4II',title:'2.1.2 Recurrence Relation — Decreasing Function (#2)',dur:'16:00'},
+          {id:'CyknhZbfMqc',title:"2.2 Master's Theorem for Decreasing Function",dur:'8:10'},
+          {id:'OynWkEj0S-s',title:"2.4.1 Master's Theorem for Dividing Function (#1)",dur:'16:50'}
+        ]},
+        {name:'Graphs & Disjoint Sets',items:[
+          {id:'pcKY4hjDrxk',title:'5.1 Graph Traversals — BFS & DFS',dur:'18:31'},
+          {id:'wU6udHRIkcc',title:'1.12 Disjoint Sets Data Structure — Weighted Union & Collapsing Find',dur:'26:04'}
+        ]},
+        {name:"Divide and Conquer (Searching, Sorting & Strassen's)",items:[
+          {id:'2Rr2tW9zvRg',title:'2. Divide and Conquer — General Method',dur:'7:04'},
+          {id:'C2apEw9pgtw',title:'2.6.1 Binary Search — Iterative Method & Analysis',dur:'19:36'},
+          {id:'uEUXGcc2VXM',title:'2.6.2 Binary Search — Recursive Method & Analysis',dur:'7:11'},
+          {id:'6pV2IF0fgKY',title:'2.7.1 Two-Way MergeSort — Iterative',dur:'20:19'},
+          {id:'mB5HXBb_HY8',title:'2.7.2 Merge Sort Algorithm (Recursive)',dur:'20:23'},
+          {id:'ak-pz7tS5DE',title:'2.7.3 MergeSort In-Depth Analysis',dur:'13:28'},
+          {id:'7h1s2SojIRw',title:'2.8.1 QuickSort Algorithm',dur:'13:43'},
+          {id:'-qOVVRIZzao',title:'2.8.2 QuickSort Analysis',dur:'11:37'},
+          {id:'0oJyNmEbS4w',title:"2.9 Strassen's Matrix Multiplication",dur:'23:40'}
+        ]}
+      ]
+    },
+    {
+      title:'Unit II: Greedy Method & Backtracking',
+      meta:'~2.8 hrs — 100% Covered',
+      open:false,
+      cats:[
+        {name:'Greedy Method',items:[
+          {id:'ARvQcqJ_-NY',title:'3. Greedy Method — Introduction',dur:'12:02'},
+          {id:'oTTzNMHM05I',title:'3.1 Knapsack Problem (Fractional)',dur:'15:30'},
+          {id:'zPtI8q9gvX8',title:'3.2 Job Sequencing with Deadlines',dur:'13:29'},
+          {id:'co4_ahEDCho',title:'3.4 Huffman Coding',dur:'17:33'},
+          {id:'4ZlRH0eK-qQ',title:"3.5 Prim's and Kruskal's Algorithms (MST)",dur:'20:12'},
+          {id:'XB4MIexjvY0',title:"3.6 Dijkstra's Algorithm (Single Source Shortest Path)",dur:'18:35'},
+          {id:'FtN3BYH2Zes',title:'4.4 Bellman-Ford Algorithm (Single Source Shortest Path)',dur:'17:12',note:'Useful companion for negative weights'}
+        ]},
+        {name:'Backtracking',items:[
+          {id:'DKCbsiDBN6c',title:'6. Introduction to Backtracking',dur:'8:15'},
+          {id:'xFv_Hl4B83A',title:'6.1 N-Queens Problem using Backtracking',dur:'13:41'},
+          {id:'052VkKhIaQ4',title:'6.3 Graph Coloring Problem',dur:'15:52'},
+          {id:'dQr4wZCiJJ4',title:'6.4 Hamiltonian Cycle',dur:'18:35'}
+        ]}
+      ]
+    },
+    {
+      title:'Unit III: Dynamic Programming & Branch and Bound',
+      meta:'~3.5–4.5 hrs — 100% Covered',
+      open:false,
+      cats:[
+        {name:'Dynamic Programming',items:[
+          {id:'oNI0rf2P9gE',title:'4.2 All Pairs Shortest Path (Floyd-Warshall)',dur:'14:13'},
+          {id:'prx1psByp7U',title:'4.3 Matrix Chain Multiplication',dur:'23:00'},
+          {id:'_WncuhSJZyA',title:'[New] Matrix Chain Multiplication using Formula',dur:'52:02',note:'Detailed formula version'},
+          {id:'nLmhmB6NzcM',title:'4.5 0/1 Knapsack — Two Methods',dur:'28:24'},
+          {id:'vLS-zRCHo-Y',title:'4.6 Optimal Binary Search Tree (Successful Search Only)',dur:'30:19'},
+          {id:'wAy6nDMPYAE',title:'4.6.2 [New] OBST (Successful & Unsuccessful Probability)',dur:'57:00',note:'Full exam numericals with p_i and q_i'},
+          {id:'XaXsJJh-Q5Y',title:'4.7 Traveling Salesperson Problem — DP',dur:'15:25'},
+          {id:'Q4zHb-Swzro',title:'4.7 [New] TSP using Formula',dur:'17:18',note:'Formula version'},
+          {id:'sSno9rV8Rhg',title:'4.9 Longest Common Subsequence (LCS)',dur:'23:35'}
+        ]},
+        {name:'Branch and Bound',items:[
+          {id:'3RBNPc0_Q6g',title:'7. Branch and Bound Introduction',dur:'9:40'},
+          {id:'yV1d-b_NeK8',title:'7.2 0/1 Knapsack using Branch and Bound',dur:'10:48'},
+          {id:'1FEP_sNb62k',title:'7.3 Traveling Salesman Problem — Branch and Bound',dur:'24:42'}
+        ]}
+      ]
+    },
+    {
+      title:'Unit IV: String Matching & Computational Complexity',
+      meta:'~1.5 hrs',
+      open:false,
+      cats:[
+        {name:'String Matching',items:[
+          {id:'V5-7GzOfADQ',title:'9.1 Knuth-Morris-Pratt (KMP) Algorithm',dur:'18:56',note:'Also covers Naïve String Matching & its drawbacks'},
+          {id:'qQ8vS2btsxI',title:'9.2 Rabin-Karp String Matching Algorithm',dur:'23:50'}
+        ]},
+        {name:'Computational Complexity',items:[
+          {id:'e2cF8a5aAhE',title:'8. NP-Hard and NP-Complete Problems',dur:'31:53'},
+          {id:'qZs767KQcvE',title:'8.1 NP-Hard Graph Problem — Clique Decision Problem',dur:'17:14'}
+        ]}
+      ]
+    }
+  ];
+
+  const storeKey='ggsipu_daa_watch';
+  let watched={};
+  try{watched=JSON.parse(localStorage.getItem(storeKey)||'{}')||{};}catch(e){watched={};}
+  const flat=[];
+  UNITS.forEach((u,ui)=>u.cats.forEach(c=>c.items.forEach(it=>{flat.push({...it,unit:u.title,cat:c.name,ui});})));
+
+  let mode='nocookie';
+  let activeIdx=-1;
+
+  const countEl=document.getElementById('daa-watch-count');
+  const playerBox=document.getElementById('daa-watch-player');
+  const wpTitle=document.getElementById('daa-wp-title');
+  const wpFrame=document.getElementById('daa-wp-frame');
+  const wpPrev=document.getElementById('daa-wp-prev');
+  const wpNext=document.getElementById('daa-wp-next');
+  const wpDone=document.getElementById('daa-wp-done');
+  const wpYt=document.getElementById('daa-wp-yt');
+  const wpClose=document.getElementById('daa-wp-close');
+
+  function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+  function saveWatched(){try{localStorage.setItem(storeKey,JSON.stringify(watched));}catch(e){}}
+
+  function embedUrl(id){
+    if(mode==='invidious')return 'https://yewtu.be/embed/'+encodeURIComponent(id)+'?autoplay=1';
+    return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1';
+  }
+
+  function updateCounts(){
+    const total=flat.length;
+    const doneCount=flat.filter(it=>!!watched[it.id]).length;
+    if(countEl)countEl.textContent=doneCount+' / '+total+' watched';
+    listEl.querySelectorAll('.watch-unit').forEach((det,ui)=>{
+      const items=UNITS[ui].cats.reduce((a,c)=>a.concat(c.items),[]);
+      const uDone=items.filter(it=>!!watched[it.id]).length;
+      const badge=det.querySelector('[data-uprog]');
+      if(badge)badge.textContent=uDone+'/'+items.length+' watched · '+UNITS[ui].meta;
+    });
+    listEl.querySelectorAll('.watch-row').forEach(row=>{
+      const id=row.getAttribute('data-vid');
+      row.classList.toggle('watched',!!watched[id]);
+      row.classList.toggle('active',activeIdx>=0&&flat[activeIdx].id===id);
+      const cb=row.querySelector('input[type="checkbox"]');
+      if(cb)cb.checked=!!watched[id];
+    });
+    if(activeIdx>=0){
+      const cur=flat[activeIdx];
+      wpDone.textContent=watched[cur.id]?'✓ Watched':'Mark Watched';
+    }
+  }
+
+  function loadVideo(idx){
+    if(idx<0||idx>=flat.length)return;
+    activeIdx=idx;
+    const item=flat[idx];
+    playerBox.hidden=false;
+    wpTitle.innerHTML=esc(item.title)+'<small>'+esc(item.unit)+' · '+esc(item.cat)+' · '+esc(item.dur)+'</small>';
+    wpYt.href='https://www.youtube.com/watch?v='+encodeURIComponent(item.id);
+    wpPrev.disabled=(idx===0);
+    wpNext.disabled=(idx===flat.length-1);
+    wpFrame.innerHTML='<iframe src="'+embedUrl(item.id)+'" title="'+esc(item.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    updateCounts();
+    playerBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+
+  let html='';
+  let idxCounter=0;
+  UNITS.forEach((u,ui)=>{
+    html+='<details class="watch-unit"'+(u.open?' open':'')+'><summary><span>'+esc(u.title)+'</span><small data-uprog="'+ui+'"></small></summary><div class="watch-unit-body">';
+    u.cats.forEach(c=>{
+      html+='<div class="watch-cat">'+esc(c.name)+'</div>';
+      c.items.forEach(it=>{
+        const idx=idxCounter++;
+        html+='<div class="watch-row" data-vid="'+esc(it.id)+'">'+
+          '<input type="checkbox" aria-label="Mark watched: '+esc(it.title)+'"/>'+
+          '<div class="watch-name">'+esc(it.title)+(it.note?'<small>'+esc(it.note)+'</small>':'')+'</div>'+
+          '<span class="watch-dur">'+esc(it.dur)+'</span>'+
+          '<button type="button" class="watch-btn" data-play="'+idx+'">▶ Watch</button>'+
+        '</div>';
+      });
+    });
+    html+='</div></details>';
+  });
+  listEl.innerHTML=html;
+
+  listEl.addEventListener('click',function(e){
+    const btn=e.target.closest('button[data-play]');
+    if(btn){loadVideo(Number(btn.getAttribute('data-play')));return;}
+  });
+  listEl.addEventListener('change',function(e){
+    const cb=e.target;
+    if(cb&&cb.type==='checkbox'){
+      const row=cb.closest('.watch-row');
+      if(!row)return;
+      const id=row.getAttribute('data-vid');
+      if(cb.checked)watched[id]=1;else delete watched[id];
+      saveWatched();
+      updateCounts();
+    }
+  });
+
+  document.querySelectorAll('.watch-mode button[data-wmode]').forEach(b=>{
+    b.addEventListener('click',function(){
+      mode=b.getAttribute('data-wmode');
+      document.querySelectorAll('.watch-mode button').forEach(x=>x.classList.toggle('on',x===b));
+      if(activeIdx>=0)loadVideo(activeIdx);
+    });
+  });
+
+  wpPrev.addEventListener('click',()=>{if(activeIdx>0)loadVideo(activeIdx-1);});
+  wpNext.addEventListener('click',()=>{if(activeIdx<flat.length-1)loadVideo(activeIdx+1);});
+  wpDone.addEventListener('click',()=>{
+    if(activeIdx<0)return;
+    const id=flat[activeIdx].id;
+    if(watched[id])delete watched[id];else watched[id]=1;
+    saveWatched();
+    updateCounts();
+  });
+  wpClose.addEventListener('click',()=>{
+    activeIdx=-1;
+    wpFrame.innerHTML='';
+    playerBox.hidden=true;
+    updateCounts();
+  });
+
+  updateCounts();
 })();
 </script>
 
