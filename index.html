@@ -2186,7 +2186,20 @@ int yywrap(){ return 1; }</pre>
 <section class="subject" data-code="CIC-307 / CIC-313" data-name="Computer Networks" id="cn">
 <h1>Computer Networks</h1>
 <p class="lead">Paper code CIC-307 / CIC-313. Unit I: layers, the physical layer, error codes and switching. Unit II: data link layer, medium access, LAN standards and devices.</p><div class="subject-map"><div class="map-caption"><span>THE BIG PICTURE</span><span>How the four units connect</span></div><div class="map-track"><a class="map-step" href="#cn-unit-1"><span class="map-unit">UNIT 1</span><b>Foundations</b><small>Signals, media, addressing and switching</small></a><span aria-hidden="true" class="map-arrow">→</span><a class="map-step" href="#cn-unit-2"><span class="map-unit">UNIT 2</span><b>Link layer</b><small>Framing → error/flow control → MAC → LANs</small></a><span aria-hidden="true" class="map-arrow">→</span><a class="map-step" href="#cn-unit-3"><span class="map-unit">UNIT 3</span><b>Network layer</b><small>Logical addressing → routing → congestion control</small></a><span aria-hidden="true" class="map-arrow">→</span><a class="map-step" href="#cn-unit-4"><span class="map-unit">UNIT 4</span><b>End systems</b><small>Ports → TCP/UDP → DNS, SMTP, FTP and HTTP</small></a></div></div>
-<div class="lab-hub"><div class="lab-hub-title"><span>⚡ Interactive Labs &amp; Animations · Computer Networks</span><span>Integrated directly into each unit below</span></div><div class="lab-hub-links"><a href="#cn-16">🔢 CRC Modulo-2 Lab</a><a href="#cn-21">📡 ARQ Sliding Window Lab</a><a href="#anim-cn-route-box">🎬 Routing Convergence Animator</a><a href="#cn-40">🗺️ Distance Vector Dry Run</a><a href="#cn-42">🌐 CIDR &amp; Subnetting Lab</a><a href="#anim-cn-tcp-box">🎬 TCP Handshake &amp; cwnd Animator</a></div></div><h2 class="unit" id="cn-unit-1">Unit I · Basics, physical layer, switching</h2><div class="unit-route v9-unit-route" id="v9-guide-cn-u1"><div class="ur-top"><span>COMPUTER NETWORKS · UNIT I · LEARNING ROUTE</span><span>Short first pass · expand only when needed</span></div><p class="ur-lead">Understand what is transmitted, where, and over which medium</p><ol><li>Separate application meaning from the bit stream: protocols define the rules, layers define responsibilities.</li><li>Relate signal properties to capacity: bandwidth, noise, bit rate and transmission medium constrain what is possible.</li><li>Compare circuit, packet and message switching by resource reservation, store-and-forward delay and path behaviour.</li></ol><p class="ur-takeaway"><b>Keep this mental model:</b> Keep three questions separate: what is the data, how is it encoded as a signal, and how is network capacity shared?</p></div>
+<div class="lab-hub">
+  <div class="lab-hub-title"><span>⚡ Interactive Labs &amp; Animations · Computer Networks</span><span>6 distinct visual animators + 2 calculators integrated into Units I–IV</span></div>
+  <div class="lab-hub-links">
+    <a href="#anim-cn-crc-box">🧮 CRC XOR Division Stepper</a>
+    <a href="#anim-cn-arq-box">⇄ GBN vs SR Ladder Diagram</a>
+    <a href="#anim-cn-aloha-box">📈 ALOHA Throughput Curve</a>
+    <a href="#dd-sub">🌐 CIDR Subnet Calculator</a>
+    <a href="#anim-cn-route-box">🗺️ Dijkstra / OSPF Graph</a>
+    <a href="#anim-cn-frag-box">✂️ IPv4 Fragmentation Builder</a>
+    <a href="#anim-cn-tcp-box">📊 TCP Sawtooth (cwnd) Graph</a>
+    <a href="#dd-tcp">⚡ TCP Window Lab</a>
+  </div>
+</div>
+<h2 class="unit" id="cn-unit-1">Unit I · Basics, physical layer, switching</h2><div class="unit-route v9-unit-route" id="v9-guide-cn-u1"><div class="ur-top"><span>COMPUTER NETWORKS · UNIT I · LEARNING ROUTE</span><span>Short first pass · expand only when needed</span></div><p class="ur-lead">Understand what is transmitted, where, and over which medium</p><ol><li>Separate application meaning from the bit stream: protocols define the rules, layers define responsibilities.</li><li>Relate signal properties to capacity: bandwidth, noise, bit rate and transmission medium constrain what is possible.</li><li>Compare circuit, packet and message switching by resource reservation, store-and-forward delay and path behaviour.</li></ol><p class="ur-takeaway"><b>Keep this mental model:</b> Keep three questions separate: what is the data, how is it encoded as a signal, and how is network capacity shared?</p></div>
 <article id="cn-1">
 <h3>Data communications: components</h3>
 <p>Data communication is the exchange of data between two devices through some transmission medium. Five things must be there, otherwise nothing works:</p>
@@ -2259,7 +2272,6 @@ int yywrap(){ return 1; }</pre>
 </article>
 <article id="cn-5">
 <h3>Network models: the OSI model</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p>OSI model ke 7 layers yaad rakhne ki trick: <b>"Please Do Not Throw Sausage Pizza Away"</b> (Physical, Data Link, Network, Transport, Session, Presentation, Application). Har layer niche jaate waqt apna <b>Header</b> chipkati hai (Encapsulation), aur receiver par upar jaate waqt header hatati hai (Decapsulation)!</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 140">
 <defs><marker id="cnah1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker></defs>
 <rect x="14" y="42" width="110" height="52" rx="10" class="ex-purple"/><text x="69" y="64" text-anchor="middle" font-weight="700">L7–L5 Data</text><text x="69" y="81" text-anchor="middle" class="sm">App Payload</text>
@@ -2300,7 +2312,7 @@ int yywrap(){ return 1; }</pre>
 <div class="pitfall"><b>Common trap</b><p>Encapsulation is not “every layer encrypts the data”. Headers carry control metadata; encryption is a separate security function that may occur at different layers.</p></div>
 </div></details></article>
 <article id="cn-6">
-<h3>Network models: TCP/IP protocol suite</h3><div class="hing"><b>🗣️ Hinglish mein samjho</b><p>Socho courier bhej rahe ho: letter (Application data) → usse envelope mein dala aur port number likha (Transport) → pe address likha (Internet/IP) → delivery truck mein load hua (Network Access). Receiver ke side pe ulta process: har layer apna header utaarti hai.</p></div><figure class="dg"><svg role="img" viewbox="0 0 640 228"><defs><marker id="h" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="nb" height="42" rx="8" width="400" x="120" y="10"></rect><text text-anchor="middle" x="320.0" y="36.0">Application (HTTP, DNS, SMTP)</text><rect class="ng" height="42" rx="8" width="400" x="120" y="62"></rect><text text-anchor="middle" x="320.0" y="88.0">Transport (TCP / UDP)</text><rect class="nb" height="42" rx="8" width="400" x="120" y="114"></rect><text text-anchor="middle" x="320.0" y="140.0">Internet (IP, ICMP)</text><rect class="ng" height="42" rx="8" width="400" x="120" y="166"></rect><text text-anchor="middle" x="320.0" y="192.0">Network Access (Ethernet, Wi-Fi)</text></svg><figcaption>TCP/IP 4 layers. Upar se neeche data pe headers lagte jaate hain (encapsulation).</figcaption></figure>
+<h3>Network models: TCP/IP protocol suite</h3><figure class="dg"><svg role="img" viewbox="0 0 640 228"><defs><marker id="cn-mh-1" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="nb" height="42" rx="8" width="400" x="120" y="10"></rect><text text-anchor="middle" x="320.0" y="36.0">Application (HTTP, DNS, SMTP)</text><rect class="ng" height="42" rx="8" width="400" x="120" y="62"></rect><text text-anchor="middle" x="320.0" y="88.0">Transport (TCP / UDP)</text><rect class="nb" height="42" rx="8" width="400" x="120" y="114"></rect><text text-anchor="middle" x="320.0" y="140.0">Internet (IP, ICMP)</text><rect class="ng" height="42" rx="8" width="400" x="120" y="166"></rect><text text-anchor="middle" x="320.0" y="192.0">Network Access (Ethernet, Wi-Fi)</text></svg><figcaption>TCP/IP 4 layers. Upar se neeche data pe headers lagte jaate hain (encapsulation).</figcaption></figure>
 <p>TCP/IP came before OSI, and is what the Internet actually runs on. It has four (sometimes five) layers, and its layers map loosely to OSI:</p>
 <div class="table-scroll"><table><tr><th>TCP/IP layer</th><th>Roughly OSI</th><th>Protocols</th></tr>
 <tr><td>Application</td><td>Session + Presentation + Application</td><td>HTTP, FTP, SMTP, DNS, DHCP, Telnet, SNMP</td></tr>
@@ -2366,7 +2378,6 @@ int yywrap(){ return 1; }</pre>
 </div></details></article>
 <article id="cn-9">
 <h3>Physical layer: analog and digital signals</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p><b>Bit Rate</b> matlab har second kitne <code>0/1</code> ja rahe hain (bps); <b>Baud Rate</b> matlab signal kitni baar badal raha hai (symbols/sec). Agar 1 symbol = 4 bits (16-QAM), toh Bit Rate = 4 × Baud Rate!<br/><b>Nyquist</b> bina noise waale channel ki max speed batata hai (<code>2B log₂M</code>), aur <b>Shannon</b> asli noisy channel ki hard limit batata hai (<code>B log₂(1 + SNR)</code>).</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 185">
 <text x="16" y="24" font-weight="700" font-size="12">Bits:       1         0         1         1         0</text>
 <line x1="120" y1="35" x2="120" y2="175" class="ex-dash"/><line x1="220" y1="35" x2="220" y2="175" class="ex-dash"/><line x1="320" y1="35" x2="320" y2="175" class="ex-dash"/><line x1="420" y1="35" x2="420" y2="175" class="ex-dash"/><line x1="520" y1="35" x2="520" y2="175" class="ex-dash"/><line x1="620" y1="35" x2="620" y2="175" class="ex-dash"/>
@@ -2473,7 +2484,6 @@ int yywrap(){ return 1; }</pre>
 </article>
 <article id="cn-13">
 <h3>Review of error detection and correction codes</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p><b>CRC</b> sirf error <i>detect</i> karta hai (modulo-2 XOR division se remainder nikal kar). <b>Hamming Code</b> 1-bit error <i>correct</i> bhi kar sakta hai! Parity bits hamesha powers of 2 par baithte hain: <code>1, 2, 4, 8...</code> — aur har parity bit unhi positions ko check karta hai jinke binary mein uska bit <code>1</code> ho!</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 125">
 <rect x="25" y="18" width="80" height="44" rx="8" class="ex-amber"/><text x="65" y="38" text-anchor="middle" font-weight="700">P₁ (pos 1)</text><text x="65" y="54" text-anchor="middle" class="sm">001</text>
 <rect x="115" y="18" width="80" height="44" rx="8" class="ex-amber"/><text x="155" y="38" text-anchor="middle" font-weight="700">P₂ (pos 2)</text><text x="155" y="54" text-anchor="middle" class="sm">010</text>
@@ -2528,7 +2538,9 @@ Remainder left after the last bit: 1110</pre>
 <p><b>Worked CRC:</b> data <code>1101</code>, generator <code>1011</code> (degree 3). Append three zeros: <code>1101000</code>. XOR long division by <code>1011</code> gives remainder <code>001</code>; transmit <code>1101001</code>. Dividing that complete codeword by the same generator gives remainder <code>000</code>. The receiver has detected no error under this CRC check; it has not proved that every possible corruption is impossible.</p>
 <p>For a generator of degree r, the transmitted remainder has r bits. A good generator is selected for useful burst-error detection properties.</p>
 <div class="pitfall"><b>Common trap</b><p>CRC is primarily an error-detection code, not a correction algorithm. A zero syndrome/remainder does not prove the frame is authentic or error-free against every possible pattern.</p></div>
-</div></details></article>
+</div></details>
+<div class="anim-box" id="anim-cn-crc-box" data-anim="cn_crc"></div>
+</article>
 <article id="cn-14">
 <h3>Switching: circuit switching</h3>
 <p>Switching is how the data gets from one node to another through a network of intermediate nodes. In <b>circuit switching</b> a dedicated path is set up end to end for the whole call, in three phases: <b>setup</b>, <b>data transfer</b>, <b>teardown</b>. Resources stay reserved even when nobody is talking. Good for constant flows like voice (no delay variation, no reordering); bad for bursty data (wasted capacity, call-setup delay, and you can be blocked).</p>
@@ -2565,7 +2577,6 @@ Remainder left after the last bit: 1110</pre>
 </article>
 <article id="cn-15">
 <h3>Switching: packet switching (virtual circuit and datagram approach)</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p><b>Circuit Switching</b> purane telephone jaisa hai — pehle dedicated line book karo (setup delay), phir bina rukawat baat karo. <b>Packet Switching (Datagram)</b> courier jaisa hai — har packet par full address hota hai aur alag-alag raste se ja sakta hai (zero setup delay, best bandwidth sharing)!</p></div>
 <div class="core-box"><b>💎 Core CN Mastery · Error Detection (Hamming Distance)</b><p>To <b>detect</b> up to <i>d</i> bit errors, minimum Hamming distance required is <code>d + 1</code>. To <b>correct</b> up to <i>t</i> bit errors, minimum Hamming distance required is <code>2t + 1</code>.</p></div>
 
 <p>Data is cut into small <b>packets</b>, each routed independently or along a setup path, sharing links on demand (statistical multiplexing). No reserved bandwidth. Good for bursty data.</p>
@@ -2615,7 +2626,6 @@ Remainder left after the last bit: 1110</pre>
 <h2 class="unit" id="cn-unit-2">Unit II · Data link layer, MAC and LANs</h2><div class="unit-route v9-unit-route" id="v9-guide-cn-u2"><div class="ur-top"><span>COMPUTER NETWORKS · UNIT II · LEARNING ROUTE</span><span>Short first pass · expand only when needed</span></div><p class="ur-lead">Turn a raw link into framed, controlled delivery</p><ol><li>Framing gives boundaries; error detection identifies corruption; ARQ uses ACKs, timers and sequence numbers to recover.</li><li>Sliding windows allow multiple outstanding frames; the sequence-number space limits the safe window size.</li><li>MAC protocols decide who may transmit on a shared medium; Ethernet, Wi‑Fi and point-to-point links make different trade-offs.</li></ol><p class="ur-takeaway"><b>Keep this mental model:</b> Flow control protects the receiver; error control handles loss/corruption; medium access decides who gets the shared channel. They solve different problems.</p></div>
 <article id="cn-17">
 <h3>Data link layer: design issues</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p>Physical layer sirf raw bits bhejta hai; Data Link Layer unhe <b>Frames</b> mein baandhta hai. Agar frame ke start/end par special flag <code>01111110</code> lagaya, aur data ke andar hi galti se <code>01111110</code> aa gaya toh receiver confuse ho jayega! Isliye <b>Bit Stuffing</b> mein har lagataar 5 ones (<code>11111</code>) ke baad ek extra <code>0</code> daal dete hain!</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 115">
 <defs><marker id="cnahf" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker></defs>
 <rect x="18" y="22" width="270" height="50" rx="10" class="ex-amber"/><text x="153" y="43" text-anchor="middle" font-weight="700">Original Data</text><text x="153" y="61" text-anchor="middle" class="sm">0 1 1 1 1 1 1 0</text>
@@ -2705,7 +2715,6 @@ Remainder left after the last bit: 1110</pre>
 </div></details></article>
 <article id="cn-21">
 <h3>Go-Back-N ARQ</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p><b>Go-Back-N</b> mein agar frame #2 kho gaya aur #3, #4 aa gaye, toh receiver unhe bhi phenk deta hai (window size = 1) aur sender ko #2, #3, #4 sab dubara bhejne padte hain! <b>Selective Repeat</b> smart hai: woh #3, #4 ko buffer kar leta hai aur sirf #2 dubara mangwata hai.</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 155">
 <rect x="16" y="18" width="310" height="120" rx="12" class="ex-amber"/><text x="171" y="42" text-anchor="middle" font-weight="700">Go-Back-N (GBN)</text>
 <text x="171" y="66" text-anchor="middle" class="sm">Sender Window ≤ 2ᵐ − 1 · Receiver Window = 1</text>
@@ -2733,7 +2742,9 @@ Remainder left after the last bit: 1110</pre>
 <table><tr><th>Event</th><th>Go-Back-N</th><th>Selective Repeat</th></tr><tr><td>Frames 0,1 arrive</td><td>Accept in order; ACK next expected (often shown as ACK 2)</td><td>Accept and ACK individually/cumulatively per protocol convention</td></tr><tr><td>Frame 2 lost; 3,4 arrive</td><td>Discard 3 and 4 because receiver window is 1</td><td>Buffer 3 and 4; mark them received</td></tr><tr><td>Timer/recovery</td><td>Sender retransmits 2 and all later outstanding frames (2,3,4)</td><td>Only missing frame 2 is retransmitted</td></tr><tr><td>After 2 arrives</td><td>Receiver can then accept retransmitted 3 and 4</td><td>Buffered 3 and 4 can be delivered in order once gap is filled</td></tr></table>
 <p>GBN keeps receiver logic simple but can waste bandwidth retransmitting correct frames. SR saves retransmission bandwidth but needs receiver buffering, per-frame state/timers or equivalent selective acknowledgement logic, and a restricted window size.</p>
 <div class="pitfall"><b>Common trap</b><p>GBN does not mean “retransmit everything from frame 0”; it means retransmit from the missing/damaged frame onward within the outstanding window.</p></div>
-</div></details></article>
+</div></details>
+<div class="anim-box" id="anim-cn-arq-box" data-anim="cn_arq"></div>
+</article>
 <article id="cn-22">
 <h3>Selective Repeat ARQ</h3><aside class="intuition-panel"><div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Read this before memorising the steps</span></div><div class="mental-model"><b>Intuition</b><p>Selective Repeat keeps correctly received out-of-order frames in a buffer. The receiver can say “I have 0, 2 and 3; I am still missing 1”, so the sender retransmits only the missing frame. Better link efficiency costs more buffering and bookkeeping.</p></div><div class="walkthrough"><b>Follow one example / trace</b><p>Frames 0–3 are sent; frame 1 is lost. The receiver accepts 0, buffers 2 and 3, and selectively requests 1 (or repeats ACK information). When 1 arrives, it can deliver 1, 2 and 3 in order. Each frame needs its own timer/acknowledgement state in the common design.</p></div><div class="pitfall"><b>Common trap</b><p>Selective Repeat does not deliver frame 2 to the network layer before frame 1; it buffers out-of-order frames and releases them in order once the gap closes.</p></div><div class="related"><b>Connect this to</b><div><a href="#cn-21">Go-Back-N ARQ</a><a href="#cn-20">Sliding window protocol</a><a href="#cn-19">Stop-and-wait ARQ</a></div></div></aside>
 <p>Fixes GBN's waste. The receiver has a window larger than 1 and <b>accepts and buffers out-of-order frames</b> inside its window. It sends an individual ACK (or a NAK for the missing frame). The sender retransmits <b>only the frame that was lost</b>. When the missing one arrives, the receiver delivers the whole in-order block to the network layer.</p>
@@ -2829,7 +2840,6 @@ Remainder left after the last bit: 1110</pre>
 </article>
 <article id="cn-27">
 <h3>Multiple access protocols</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p>Sabhi stations ek hi wire/air share kar rahe hain. <b>Pure ALOHA</b> mein jab mann kiya bhej do (max efficiency sirf <b>18.4%</b>). <b>Slotted ALOHA</b> mein sirf slot ki shuruat mein bhejo (efficiency double = <b>36.8%</b>). <b>CSMA/CD</b> mein pehle suno ("carrier sense"), aur agar takkar (collision) ho toh turant ruk kar random backoff karo!</p></div>
 <div class="core-box"><b>💎 Core CN Mastery · CSMA/CD Minimum Frame Size Rule</b><p>For collision detection to work before a sender finishes transmitting, <code>T_trans ≥ 2 · T_prop</code> (Round-Trip Propagation Time). Thus minimum frame size <code>L_min = 2 · (Distance / Speed) × Bandwidth</code>. For 10 Mbps Ethernet (2500m), this gives <b>64 bytes (512 bits)</b>!</p></div>
 
 <h4>ALOHA</h4>
@@ -2866,7 +2876,27 @@ Remainder left after the last bit: 1110</pre>
 <p>Pure ALOHA transmits whenever a frame is ready; the vulnerable period is 2 frame times and maximum theoretical throughput is <code>1/(2e)≈0.184</code>. Slotted ALOHA restricts starts to slot boundaries; vulnerable period becomes one frame time and maximum throughput is <code>1/e≈0.368</code>. CSMA listens before transmitting, reducing collisions but not eliminating them because propagation delay means two stations may both observe an idle channel.</p>
 <p>Ethernet’s historical CSMA/CD detects collisions on a shared wired medium; Wi‑Fi uses CSMA/CA because a wireless station cannot reliably detect a collision while transmitting and must use avoidance/ACK/backoff mechanisms.</p>
 <div class="pitfall"><b>Common trap</b><p>CSMA “listens first” but cannot guarantee collision-free operation. CSMA/CD and CSMA/CA are not interchangeable names.</p></div>
-</div></details></article>
+</div></details>
+
+<h4>Differentiate: Pure ALOHA vs Slotted ALOHA vs CSMA/CD vs CSMA/CA</h4>
+<div class="table-scroll"><table>
+<tr><th>Protocol</th><th>Rule / Mechanism</th><th>Max Throughput / Formula</th><th>Vulnerable Time</th></tr>
+<tr><td><b>Pure ALOHA</b></td><td>Transmit anytime; resend after random backoff on collision.</td><td><code>S = G·e<sup>−2G</sup></code> → <b>18.4%</b> (<code>G=0.5</code>)</td><td><code>2·T<sub>fr</sub></code></td></tr>
+<tr><td><b>Slotted ALOHA</b></td><td>Transmit only at start of synchronized time slot.</td><td><code>S = G·e<sup>−G</sup></code> → <b>36.8%</b> (<code>G=1.0</code>)</td><td><code>1·T<sub>fr</sub></code></td></tr>
+<tr><td><b>CSMA/CD (802.3)</b></td><td>Listen before talk + abort immediately on collision + jam signal.</td><td>High (~90%+ on low <code>a</code>); needs <code>L ≥ 2·T<sub>prop</sub>·B</code></td><td><code>T<sub>prop</sub></code></td></tr>
+<tr><td><b>CSMA/CA (802.11)</b></td><td>Avoid collision via IFS + random backoff + RTS/CTS + ACK.</td><td>Lower than CD (wireless overhead), solves hidden node</td><td>Backoff + SIFS/DIFS</td></tr>
+</table></div>
+
+<sol><b>Solved Numerical · Pure vs Slotted ALOHA Throughput</b>
+<p>A shared <b>1 Mbps</b> channel carries <b>1000-bit</b> frames. If the system attempts <b>500 frames/sec</b> on average, compute traffic load <code>G</code> and effective throughput (in frames/sec and %) for both <b>Pure ALOHA</b> and <b>Slotted ALOHA</b>.</p>
+<ul class="b">
+  <li>Frame transmission time <code>T<sub>fr</sub> = 1000 / 10<sup>6</sup> = 1 ms</code>.</li>
+  <li>Attempted load per frame time: <code>G = 500 × 0.001 = <b>0.5</b></code>.</li>
+  <li><b>Pure ALOHA:</b> <code>S = G·e<sup>−2G</sup> = 0.5 × e<sup>−1</sup> = 0.5 × 0.3679 = <b>0.1839 (18.4%)</b></code> → <b>184 frames/sec</b> (exact peak!).</li>
+  <li><b>Slotted ALOHA:</b> <code>S = G·e<sup>−G</sup> = 0.5 × e<sup>−0.5</sup> = 0.5 × 0.6065 = <b>0.3033 (30.3%)</b></code> → <b>303 frames/sec</b>.</li>
+</ul></sol>
+<div class="anim-box" id="anim-cn-aloha-box" data-anim="cn_aloha"></div>
+</article>
 <article id="cn-28">
 <h3>Controlled access</h3>
 <p>Stations consult each other, and only the one who has permission transmits. No collisions at all.</p>
@@ -2882,7 +2912,6 @@ Remainder left after the last bit: 1110</pre>
 </article>
 <article id="cn-29">
 <h3>Channelization</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p>Ek hi highway par 4 gaadiyan kaise chalengi? <b>FDMA</b> = alag-alag lanes (frequency bands). <b>TDMA</b> = ek hi lane, par alag-alag time slots. <b>CDMA</b> = sab ek hi waqt par ek hi frequency par bol rahe hain, par har koi apni alag <i>orthogonal code language</i> mein bolta hai — receiver sirf apne dost ka code multiply karke uski awaaz nikal leta hai!</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 125">
 <rect x="16" y="18" width="200" height="88" rx="11" class="ex-blue"/><text x="116" y="42" text-anchor="middle" font-weight="700">FDMA (Frequency)</text><text x="116" y="64" text-anchor="middle" class="sm">Band 1 | Band 2 | Band 3</text><text x="116" y="84" text-anchor="middle" class="sm">All times, split freq</text>
 <rect x="240" y="18" width="200" height="88" rx="11" class="ex-green"/><text x="340" y="42" text-anchor="middle" font-weight="700">TDMA (Time)</text><text x="340" y="64" text-anchor="middle" class="sm">Slot 1 | Slot 2 | Slot 3</text><text x="340" y="84" text-anchor="middle" class="sm">Full freq, split time</text>
@@ -2922,7 +2951,6 @@ Remainder left after the last bit: 1110</pre>
 </article>
 <article id="cn-31">
 <h3>IEEE 802.11 (Wireless LAN)</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p>Wi-Fi mein <b>CSMA/CD</b> kaam nahi karta kyunki wireless mein transmit karte waqt aap apna hi signal itna tez sunte ho ki door wale ka collision detect hi nahi kar sakte! Aur doosri dikkat: <b>Hidden Terminal Problem</b> — A aur C dono B ko bhej sakte hain par ek doosre ko nahi sun sakte! Iska solution hai <b>CSMA/CA + RTS/CTS</b> handshake.</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 130">
 <defs><marker id="cnahw" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker></defs>
 <circle cx="95" cy="58" r="28" class="ex-blue"/><text x="95" y="63" text-anchor="middle" font-weight="700">Node A</text>
@@ -3019,7 +3047,6 @@ Remainder left after the last bit: 1110</pre>
 </article>
 <article id="cn-36">
 <h3>Network devices: repeaters, hubs, switches, bridges</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p><b>Hub (L1)</b> sabko chillakar sab kuch bhejta hai (1 Collision Domain, 1 Broadcast Domain). <b>Switch (L2)</b> MAC table dekh kar sirf sahi port par bhejta hai (har port = alag Collision Domain, lekin Broadcast Domain 1 hi). <b>Router (L3)</b> Broadcast ko bhi rok deta hai (har interface = alag Broadcast Domain)!</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 130">
 <rect x="16" y="22" width="195" height="86" rx="11" class="ex-red"/><text x="113" y="48" text-anchor="middle" font-weight="700">L1 Hub / Repeater</text><text x="113" y="70" text-anchor="middle" class="sm">1 Collision Domain</text><text x="113" y="88" text-anchor="middle" class="sm">1 Broadcast Domain</text>
 <rect x="242" y="22" width="195" height="86" rx="11" class="ex-amber"/><text x="339" y="48" text-anchor="middle" font-weight="700">L2 Switch / Bridge</text><text x="339" y="70" text-anchor="middle" class="sm">N Collision Domains (per port)</text><text x="339" y="88" text-anchor="middle" class="sm">1 Broadcast Domain</text>
@@ -3091,7 +3118,7 @@ def dijkstra(g, src):
                 d[v] = du + w; heapq.heappush(pq, (d[v], v))
     <b>return</b> d
 print(dijkstra({"A":[("B",2),("C",5)],"B":[("C",1)],"C":[]}, "A"))  <i># C = 3 via B</i></pre></div><div class="anim-box" id="anim-cn-route-box" data-anim="cn_route"></div></article>
-<article id="cn-41"><h3>Congestion control algorithms</h3><figure class="dg"><svg viewbox="0 0 640 230"><defs><marker id="h" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="ah" d="M0 0L10 5L0 10z"></path></marker></defs><line class="ax" x1="60" x2="60" y1="20" y2="200"></line><line class="ax" x1="60" x2="610" y1="200" y2="200"></line><polyline class="sl" fill="none" points="60,190 110,170 160,140 210,100 260,60 270,120 330,115 380,110 430,70 440,125 500,120 560,115"></polyline><text class="sm" x="270" y="50">timeout / loss → cwnd/2</text><text class="sm" x="70" y="160">slow start</text><text class="sm" x="300" y="100">AIMD</text><text class="sm" x="15" y="30">cwnd</text><text class="sm" x="580" y="218">time</text></svg><figcaption>TCP cwnd: exponential growth (slow start), then +1 per RTT, halve on loss.</figcaption></figure><key><b>📐 TCP rules</b>Slow start: cwnd doubles every RTT until ssthresh. Congestion avoidance: cwnd += 1 MSS per RTT. On loss: ssthresh = cwnd/2. Throughput ≈ cwnd / RTT.</key><p><b>Congestion</b> occurs when offered traffic exceeds available network resources, causing queue growth, delay and packet loss. It is not identical to flow control: flow control protects a receiver; congestion control protects the network.</p><p>Open-loop approaches attempt to prevent congestion through admission control, traffic shaping, retransmission policy and resource allocation. Closed-loop approaches detect congestion and react using feedback (for example, explicit notification, load shedding or rate reduction).</p><div class="table-scroll"><table><tr><th>Technique</th><th>How it works</th></tr><tr><td>Leaky bucket</td><td>Emits at a relatively fixed rate; bursts are smoothed, and excess traffic may be queued/dropped.</td></tr><tr><td>Token bucket</td><td>Tokens accumulate up to a limit; a packet may transmit when enough tokens exist, allowing controlled bursts.</td></tr><tr><td>Admission control</td><td>Rejects a new flow if accepting it would violate resource/QoS commitments.</td></tr><tr><td>Load shedding</td><td>Drops selected packets when the network is overloaded.</td></tr></table></div><p>When drawing a leaky/token bucket, label bucket capacity, arrival rate, service rate and what happens on overflow.</p><details class="guided-detail" id="v8-deep-cn-u3-14"><summary><span>Work through the logic</span><small>Optional deeper read · worked reasoning</small></summary><div class="gd-body"><h4>Congestion is a network-wide resource problem</h4>
+<article id="cn-41"><h3>Congestion control algorithms</h3><figure class="dg"><svg viewbox="0 0 640 230"><defs><marker id="cn-mh-2" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="ah" d="M0 0L10 5L0 10z"></path></marker></defs><line class="ax" x1="60" x2="60" y1="20" y2="200"></line><line class="ax" x1="60" x2="610" y1="200" y2="200"></line><polyline class="sl" fill="none" points="60,190 110,170 160,140 210,100 260,60 270,120 330,115 380,110 430,70 440,125 500,120 560,115"></polyline><text class="sm" x="270" y="50">timeout / loss → cwnd/2</text><text class="sm" x="70" y="160">slow start</text><text class="sm" x="300" y="100">AIMD</text><text class="sm" x="15" y="30">cwnd</text><text class="sm" x="580" y="218">time</text></svg><figcaption>TCP cwnd: exponential growth (slow start), then +1 per RTT, halve on loss.</figcaption></figure><key><b>📐 TCP rules</b>Slow start: cwnd doubles every RTT until ssthresh. Congestion avoidance: cwnd += 1 MSS per RTT. On loss: ssthresh = cwnd/2. Throughput ≈ cwnd / RTT.</key><p><b>Congestion</b> occurs when offered traffic exceeds available network resources, causing queue growth, delay and packet loss. It is not identical to flow control: flow control protects a receiver; congestion control protects the network.</p><p>Open-loop approaches attempt to prevent congestion through admission control, traffic shaping, retransmission policy and resource allocation. Closed-loop approaches detect congestion and react using feedback (for example, explicit notification, load shedding or rate reduction).</p><div class="table-scroll"><table><tr><th>Technique</th><th>How it works</th></tr><tr><td>Leaky bucket</td><td>Emits at a relatively fixed rate; bursts are smoothed, and excess traffic may be queued/dropped.</td></tr><tr><td>Token bucket</td><td>Tokens accumulate up to a limit; a packet may transmit when enough tokens exist, allowing controlled bursts.</td></tr><tr><td>Admission control</td><td>Rejects a new flow if accepting it would violate resource/QoS commitments.</td></tr><tr><td>Load shedding</td><td>Drops selected packets when the network is overloaded.</td></tr></table></div><p>When drawing a leaky/token bucket, label bucket capacity, arrival rate, service rate and what happens on overflow.</p><details class="guided-detail" id="v8-deep-cn-u3-14"><summary><span>Work through the logic</span><small>Optional deeper read · worked reasoning</small></summary><div class="gd-body"><h4>Congestion is a network-wide resource problem</h4>
 <p>When the offered packet rate approaches or exceeds a link/router’s service capacity, queues grow. Delay rises first; if buffers fill, packets are dropped. Retransmissions can then add more traffic and worsen congestion. This is different from receiver flow control: a receiver may be slow even when the network is empty.</p>
 <h4>Two broad control styles</h4>
 <table><tr><th>Approach</th><th>When it acts</th><th>Example idea</th></tr><tr><td>Open-loop prevention</td><td>Before congestion occurs</td><td>Admission policy, traffic shaping, resource reservation, sensible retransmission policy</td></tr><tr><td>Closed-loop feedback</td><td>After detecting congestion signals</td><td>Backpressure, choke/explicit notification, adaptive rate reduction</td></tr></table>
@@ -3099,7 +3126,7 @@ print(dijkstra({"A":[("B",2),("C",5)],"B":[("C",1)],"C":[]}, "A"))  <i># C = 3 v
 <p><b>Leaky bucket</b> emits traffic at a controlled, roughly constant rate; bursts wait in a queue and can overflow. <b>Token bucket</b> adds tokens at rate r up to bucket capacity B. Sending a packet consumes tokens. It constrains long-term average traffic while permitting a burst up to the stored-token budget. Thus token bucket is useful when short bursts are acceptable but sustained overload is not.</p>
 <p>For a token bucket with capacity 12 KB and token rate 3 KB/s, an idle bucket can accumulate 12 KB. A sender may transmit that burst immediately (if enough tokens are present), but over a long interval T the sent amount is bounded approximately by <code>B + rT</code>.</p>
 <div class="pitfall"><b>Common trap</b><p>Shaping smooths traffic; congestion control adapts to network load. They are related but not identical. TCP congestion control is specifically covered again in Unit IV because it operates at the transport layer.</p></div></div></details></article>
-<article id="cn-42"><h3>IPv4 addressing: classful, classless and subnetting</h3><div class="hing"><b>🗣️ Hinglish mein samjho</b><p>IP address 32 bits ka hota hai = <b>Network part + Host part</b>, jaise PIN code (area) + ghar number. Subnet mask batata hai kahan tak network hai: <code>/24</code> = pehle 24 bits network, baaki 8 bits host → 2<sup>8</sup>−2 = 254 usable hosts (all-0 = network address, all-1 = broadcast).</p></div><key><b>📐 Subnet formulas</b>Usable hosts = 2<sup>h</sup> − 2 (h = host bits)<br/>Subnets = 2<sup>s</sup> (s = borrowed bits)<br/>Block size = 256 − mask octet<br/><b>Eg:</b> 192.168.1.0/26 → mask 255.255.255.192, 4 subnets, 62 hosts each, block 64 (0, 64, 128, 192).</key><figure class="dg"><svg viewbox="0 0 640 120"><defs><marker id="h" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="nb" height="44" rx="6" width="145" x="20" y="30"></rect><text text-anchor="middle" x="92.5" y="57.0">Network: 24 bits</text><rect class="ng" height="44" rx="6" width="145" x="175" y="30"></rect><text text-anchor="middle" x="247.5" y="57.0">Subnet: 2 bits</text><rect class="nb" height="44" rx="6" width="145" x="330" y="30"></rect><text text-anchor="middle" x="402.5" y="57.0">Host: 6 bits</text><text class="sm" x="20" y="100">/26 = 24 + 2 borrowed bits; 6 bits left for hosts</text></svg><figcaption>IP = Network + Subnet + Host.</figcaption></figure><aside class="intuition-panel"><div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Read this before memorising the steps</span></div><div class="mental-model"><b>Intuition</b><p>A prefix says how many leading bits identify the network. The remaining bits identify hosts inside that network. Subnetting borrows bits from the host part, creating more smaller networks; it does not create more addresses overall.</p></div><div class="walkthrough"><b>Follow one example / trace</b><p><b>Worked example:</b> divide <code>192.168.10.0/24</code> into <code>/27</code> subnets. You borrow 3 bits, so there are 2³ = 8 subnets. Each /27 has 5 host bits: 2⁵ = 32 addresses, usually 30 usable host addresses. The block size is 32 in the last octet. First subnet: network <code>.0</code>, hosts <code>.1–.30</code>, broadcast <code>.31</code>. Next network starts at <code>.32</code>.</p><ol><li>Find prefix length and host bits.</li><li>Calculate addresses per subnet.</li><li>Find block size in the changing octet.</li><li>Locate the network boundary; first/last address are network/broadcast for ordinary IPv4 subnets.</li></ol></div><div class="pitfall"><b>Common trap</b><p>A /27 is not “27 hosts”; it means 27 network bits. Also remember special cases such as /31 point-to-point links and /32 host routes; the common usable-host formula 2^h−2 assumes an ordinary subnet.</p></div><div class="related"><b>Connect this to</b><div><a href="#cn-8">Addressing</a><a href="#cn-43">ARP, IPv4, ICMP, IPv6 and ICMPv6</a><a href="#cn-40">Routing algorithms: shortest path, distance vector and link state</a></div></div></aside><p>IPv4 addresses are 32 bits. Historically, classful addressing divided unicast ranges into Class A, B and C networks with fixed default prefixes (/8, /16 and /24); Class D was multicast and Class E reserved. Modern networks use <b>CIDR</b>, where the prefix length is written as <code>/p</code>.</p><p>For a prefix <code>/p</code>, host bits are <code>h=32−p</code>, and the block contains <code>2^h</code> addresses. In a conventional subnet, the network and directed-broadcast addresses are not assigned to hosts, so usable hosts are usually <code>2^h−2</code> (special cases such as /31 point-to-point links differ).</p><sol><b>Worked subnet example</b><p>Split <code>192.168.10.0/24</code> into /27 subnets. Borrowed bits = 27−24=3, so there are <code>2^3=8</code> subnets. Host bits = 5, so each block has 32 addresses and normally 30 usable hosts. The first blocks begin .0, .32, .64, .96, .128, .160, .192 and .224.</p></sol><p>Classless routing supports variable-length prefixes and route aggregation. A routing table uses longest-prefix match to select the most specific matching route.</p><div class="dd"><h4>Solved: subnetting 192.168.10.0/24 into 4 equal subnets</h4><p><b>Steps:</b> subnets needed 4 = 2², so borrow 2 bits → new prefix /26, mask 255.255.255.192. Block size = 256 − 192 = 64. Hosts per subnet = 2⁶ − 2 = 62.</p><div class="table-scroll"><table><tr><th>Subnet</th><th>Network</th><th>Usable hosts</th><th>Broadcast</th></tr><tr><td>1</td><td>192.168.10.0</td><td>.1 – .62</td><td>.63</td></tr><tr><td>2</td><td>192.168.10.64</td><td>.65 – .126</td><td>.127</td></tr><tr><td>3</td><td>192.168.10.128</td><td>.129 – .190</td><td>.191</td></tr><tr><td>4</td><td>192.168.10.192</td><td>.193 – .254</td><td>.255</td></tr></table></div><tip><b>Common mistakes</b><p>Forgetting to subtract 2 (network + broadcast address). With <b>VLSM</b>, always allocate the largest subnet first.</p></tip></div><aside class="intuition-panel">
+<article id="cn-42"><h3>IPv4 addressing: classful, classless and subnetting</h3><key><b>📐 Subnet formulas</b>Usable hosts = 2<sup>h</sup> − 2 (h = host bits)<br/>Subnets = 2<sup>s</sup> (s = borrowed bits)<br/>Block size = 256 − mask octet<br/><b>Eg:</b> 192.168.1.0/26 → mask 255.255.255.192, 4 subnets, 62 hosts each, block 64 (0, 64, 128, 192).</key><figure class="dg"><svg viewbox="0 0 640 120"><defs><marker id="cn-mh-3" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="nb" height="44" rx="6" width="145" x="20" y="30"></rect><text text-anchor="middle" x="92.5" y="57.0">Network: 24 bits</text><rect class="ng" height="44" rx="6" width="145" x="175" y="30"></rect><text text-anchor="middle" x="247.5" y="57.0">Subnet: 2 bits</text><rect class="nb" height="44" rx="6" width="145" x="330" y="30"></rect><text text-anchor="middle" x="402.5" y="57.0">Host: 6 bits</text><text class="sm" x="20" y="100">/26 = 24 + 2 borrowed bits; 6 bits left for hosts</text></svg><figcaption>IP = Network + Subnet + Host.</figcaption></figure><aside class="intuition-panel"><div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Read this before memorising the steps</span></div><div class="mental-model"><b>Intuition</b><p>A prefix says how many leading bits identify the network. The remaining bits identify hosts inside that network. Subnetting borrows bits from the host part, creating more smaller networks; it does not create more addresses overall.</p></div><div class="walkthrough"><b>Follow one example / trace</b><p><b>Worked example:</b> divide <code>192.168.10.0/24</code> into <code>/27</code> subnets. You borrow 3 bits, so there are 2³ = 8 subnets. Each /27 has 5 host bits: 2⁵ = 32 addresses, usually 30 usable host addresses. The block size is 32 in the last octet. First subnet: network <code>.0</code>, hosts <code>.1–.30</code>, broadcast <code>.31</code>. Next network starts at <code>.32</code>.</p><ol><li>Find prefix length and host bits.</li><li>Calculate addresses per subnet.</li><li>Find block size in the changing octet.</li><li>Locate the network boundary; first/last address are network/broadcast for ordinary IPv4 subnets.</li></ol></div><div class="pitfall"><b>Common trap</b><p>A /27 is not “27 hosts”; it means 27 network bits. Also remember special cases such as /31 point-to-point links and /32 host routes; the common usable-host formula 2^h−2 assumes an ordinary subnet.</p></div><div class="related"><b>Connect this to</b><div><a href="#cn-8">Addressing</a><a href="#cn-43">ARP, IPv4, ICMP, IPv6 and ICMPv6</a><a href="#cn-40">Routing algorithms: shortest path, distance vector and link state</a></div></div></aside><p>IPv4 addresses are 32 bits. Historically, classful addressing divided unicast ranges into Class A, B and C networks with fixed default prefixes (/8, /16 and /24); Class D was multicast and Class E reserved. Modern networks use <b>CIDR</b>, where the prefix length is written as <code>/p</code>.</p><p>For a prefix <code>/p</code>, host bits are <code>h=32−p</code>, and the block contains <code>2^h</code> addresses. In a conventional subnet, the network and directed-broadcast addresses are not assigned to hosts, so usable hosts are usually <code>2^h−2</code> (special cases such as /31 point-to-point links differ).</p><sol><b>Worked subnet example</b><p>Split <code>192.168.10.0/24</code> into /27 subnets. Borrowed bits = 27−24=3, so there are <code>2^3=8</code> subnets. Host bits = 5, so each block has 32 addresses and normally 30 usable hosts. The first blocks begin .0, .32, .64, .96, .128, .160, .192 and .224.</p></sol><p>Classless routing supports variable-length prefixes and route aggregation. A routing table uses longest-prefix match to select the most specific matching route.</p><div class="dd"><h4>Solved: subnetting 192.168.10.0/24 into 4 equal subnets</h4><p><b>Steps:</b> subnets needed 4 = 2², so borrow 2 bits → new prefix /26, mask 255.255.255.192. Block size = 256 − 192 = 64. Hosts per subnet = 2⁶ − 2 = 62.</p><div class="table-scroll"><table><tr><th>Subnet</th><th>Network</th><th>Usable hosts</th><th>Broadcast</th></tr><tr><td>1</td><td>192.168.10.0</td><td>.1 – .62</td><td>.63</td></tr><tr><td>2</td><td>192.168.10.64</td><td>.65 – .126</td><td>.127</td></tr><tr><td>3</td><td>192.168.10.128</td><td>.129 – .190</td><td>.191</td></tr><tr><td>4</td><td>192.168.10.192</td><td>.193 – .254</td><td>.255</td></tr></table></div><tip><b>Common mistakes</b><p>Forgetting to subtract 2 (network + broadcast address). With <b>VLSM</b>, always allocate the largest subnet first.</p></tip></div><aside class="intuition-panel">
 <div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Subnetting: derive the block instead of memorising address ranges</span></div>
 <div class="mental-model"><b>Intuition</b><p>A prefix /p fixes the first p bits as the network portion. The remaining <code>32−p</code> bits identify addresses inside that block. The block size is <code>2^(32−p)</code>. The network address is the first aligned address in the block; the broadcast address is the last. CIDR makes the boundary bit-based, not tied to old class A/B/C categories.</p></div>
 <div class="walkthrough"><b>Follow one example / trace</b><p>For <code>192.168.10.77/26</code>, host bits = 6, so each block has 64 addresses. The last octet’s block boundaries are 0, 64, 128, 192. Address 77 lies in 64–127: network <code>192.168.10.64</code>, broadcast <code>192.168.10.127</code>, and ordinary usable hosts 65–126 (62 hosts). The mask is <code>255.255.255.192</code>.</p></div>
@@ -3114,7 +3141,6 @@ print(dijkstra({"A":[("B",2),("C",5)],"B":[("C",1)],"C":[]}, "A"))  <i># C = 3 v
 <ol class="b"><li>Read the prefix and calculate host bits: <code>32 − prefix</code>.</li><li>Find block size: <code>2^(host bits)</code> addresses per subnet (or use the interesting-octet increment).</li><li>Locate the address’s containing block.</li><li>Network = first address; broadcast = last address.</li><li>For ordinary IPv4 LAN questions, usable hosts = total − 2. Check special /31 and /32 cases rather than blindly applying this rule.</li></ol>
 <div class="pitfall"><b>Common trap</b><p>Subnet count and host count are different. Borrowed bits from the old prefix determine how many subnets; remaining host bits determine addresses per subnet.</p></div></div></details><div class="lab-intro"><b>Interactive CIDR &amp; Binary Subnet Lab</b> — edit IP, prefix, or subnet count to see binary network/host bit splits.</div><div class="dd" id="dd-sub"></div></article>
 <article id="cn-43"><h3>ARP, IPv4, ICMP, IPv6 and ICMPv6</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p><b>ARP</b> puchta hai: "Bhai 192.168.1.10 kaun hai? Apna MAC address batao!" — yeh sawaal <b>Broadcast (FF:FF:FF:FF:FF:FF)</b> hota hai, aur jawab <b>Unicast</b> aata hai.<br/><b>ICMP</b> network ka doctor hai (<code>ping</code> = Echo Request/Reply, <code>traceroute</code> = TTL Exceeded).<br/><b>IPv6</b> ne 128-bit address diya aur header ko super clean <b>40-byte fixed</b> kar diya (no checksum, no router fragmentation!).</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 125">
 <defs><marker id="cnah3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker></defs>
 <rect x="20" y="25" width="120" height="64" rx="10" class="ex-blue"/><text x="80" y="52" text-anchor="middle" font-weight="700">Host A</text><text x="80" y="70" text-anchor="middle" class="sm">IP .1 · MAC AA</text>
@@ -3127,10 +3153,20 @@ print(dijkstra({"A":[("B",2),("C",5)],"B":[("C",1)],"C":[]}, "A"))  <i># C = 3 v
 <h4>IPv6 notation</h4>
 <p><code>2001:0db8:0000:0000:0000:ff00:0042:8329</code> can be written <code>2001:db8::ff00:42:8329</code>. Leading zeroes in a hextet may be omitted; one longest run of consecutive zero hextets can be compressed with <code>::</code> once in an address.</p>
 <p>IPv6 does not use broadcast; multicast and anycast serve related group/nearest-destination roles. Neighbour Discovery (ICMPv6) replaces ARP’s role for IPv6 neighbour resolution and also supports router discovery and address configuration functions.</p>
-<div class="pitfall"><b>Common trap</b><p>ICMP reports network-layer conditions, but it does not make IP reliable. A successful ping only proves that an ICMP echo exchange worked at that moment; it does not prove that every application port is reachable.</p></div></div></details></article>
+<div class="pitfall"><b>Common trap</b><p>ICMP reports network-layer conditions, but it does not make IP reliable. A successful ping only proves that an ICMP echo exchange worked at that moment; it does not prove that every application port is reachable.</p></div></div></details>
+
+<h4>Differentiate: IPv4 vs IPv6 (Exam-ready)</h4>
+<div class="table-scroll"><table>
+<tr><th>Basis</th><th>IPv4</th><th>IPv6</th></tr>
+<tr><td><b>Address length</b></td><td><b>32 bits</b> (~4.3 billion addresses, dotted decimal).</td><td><b>128 bits</b> (3.4×10<sup>38</sup> addresses, colon hex).</td></tr>
+<tr><td><b>Header format</b></td><td><b>Variable 20–60 bytes</b> (with options &amp; checksum).</td><td><b>Fixed 40 bytes</b> (simplified, no header checksum, extension headers).</td></tr>
+<tr><td><b>Fragmentation</b></td><td>Performed by <b>both sender and intermediate routers</b>.</td><td>Performed by <b>sender only</b> (uses Path MTU Discovery).</td></tr>
+<tr><td><b>Broadcast / ARP</b></td><td>Supports Broadcast · uses ARP for MAC resolution.</td><td><b>No broadcast</b> (uses Multicast + Anycast) · uses NDP (ICMPv6).</td></tr>
+<tr><td><b>Security &amp; Config</b></td><td>IPsec optional · manual or DHCP.</td><td>IPsec built-in · SLAAC auto-config + DHCPv6.</td></tr>
+</table></div>
+</article>
 
 <article id="cn-43b"><h3>IPv4 header format, fragmentation and NAT</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p>Har packet ek lifafa (envelope) hai. IPv4 header uska 20-byte ka address label hai. Agar aage ki link chhoti hai (chhota MTU), toh router lifafe ko chhote tukdon mein baant deta hai (<b>Fragmentation</b>) aur <b>Fragment Offset</b> likh deta hai taaki receiver unhe wapas jod sake!</p></div>
 <p>The minimum IPv4 header is <b>20 bytes</b> (up to 60 bytes with options). Key fields:</p>
 <div class="table-scroll"><table><tr><th>Field</th><th>Bits</th><th>Purpose</th></tr>
 <tr><td><b>Version / IHL</b></td><td>4 + 4</td><td>Version = 4; IHL = header length in 32-bit (4-byte) words (min 5 → 20B)</td></tr>
@@ -3159,6 +3195,16 @@ print(dijkstra({"A":[("B",2),("C",5)],"B":[("C",1)],"C":[]}, "A"))  <i># C = 3 v
 <rect x="20" y="136" width="640" height="28" class="ex-green"/><text x="340" y="154" text-anchor="middle" class="sm" font-weight="700">Destination IP Address (32 bits)</text>
 <text x="340" y="178" text-anchor="middle" class="sm">Flags = [0 | DF | MF]. Options (0–40 bytes) follow if IHL &gt; 5.</text>
 </svg><figcaption>Complete 20-byte IPv4 Header layout: know row 2 (Fragmentation) and row 3 (TTL, Protocol, Checksum) cold for exams.</figcaption></figure>
+
+<sol><b>Solved Numerical · IPv4 Fragmentation (8-Byte Alignment Rule)</b>
+<p>An IPv4 datagram of <b>Total Length = 4000 bytes</b> (20-byte header + 3980-byte payload) enters a network with <b>MTU = 1500 bytes</b>. Find Total Length, Payload, MF bit, and Fragment Offset for each fragment.</p>
+<ul class="b">
+  <li>Max payload per fragment = <code>1500 − 20 = 1480 bytes</code>. Check divisibility by 8: <code>1480 / 8 = 185</code> (exact!).</li>
+  <li><b>Fragment 1:</b> Payload <code>1480 B</code> (bytes 0–1479), Total = <b>1500 B</b>, <b>MF = 1</b>, Offset = <code>0 ÷ 8 = <b>0</b></code>.</li>
+  <li><b>Fragment 2:</b> Payload <code>1480 B</code> (bytes 1480–2959), Total = <b>1500 B</b>, <b>MF = 1</b>, Offset = <code>1480 ÷ 8 = <b>185</b></code>.</li>
+  <li><b>Fragment 3:</b> Payload <code>3980 − 2960 = 1020 B</code> (bytes 2960–3979), Total = <b>1040 B</b>, <b>MF = 0</b>, Offset = <code>2960 ÷ 8 = <b>370</b></code>.</li>
+</ul></sol>
+<div class="anim-box" id="anim-cn-frag-box" data-anim="cn_frag"></div>
 </article>
 
 <article id="cn-43c"><h3>Interior &amp; exterior routing: RIP, OSPF, BGP and count-to-infinity</h3>
@@ -3168,8 +3214,6 @@ print(dijkstra({"A":[("B",2),("C",5)],"B":[("C",1)],"C":[]}, "A"))  <i># C = 3 v
 <tr><td><b>BGP</b></td><td>Path Vector</td><td>AS-Path + policy attributes</td><td>TCP port 179</td><td>Inter-AS (the Internet!)</td></tr>
 </table></div>
 <p><b>Count-to-Infinity Problem (Distance Vector):</b> Good news (link up) propagates fast, but bad news (link down) causes routers to bounce increasing hop counts back and forth until hitting infinity (16 in RIP). Mitigations: <b>Split Horizon</b> (never advertise a route back on the interface it was learned from) and <b>Poison Reverse</b> (advertise it back with metric ∞).</p>
-
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p>Poora Internet ek single routing table mein fit nahi ho sakta! Isliye networks ko <b>Autonomous Systems (AS)</b> mein baanta gaya hai. AS ke <i>andar</i> <b>IGP</b> chalta hai (jaise <b>OSPF</b> ya <b>RIP</b>), aur do AS ke <i>beech</i> <b>EGP</b> chalta hai — jiska ek hi raja hai: <b>BGP</b>!</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 135">
 <defs><marker id="cnah4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker></defs>
 <rect x="18" y="18" width="240" height="98" rx="14" class="ex-blue"/><text x="138" y="42" text-anchor="middle" font-weight="700">AS 100 (e.g., IIT/ISP)</text><text x="138" y="64" text-anchor="middle" class="sm">Interior: OSPF / RIP (IGP)</text><text x="138" y="86" text-anchor="middle" class="sm">iBGP inside AS</text>
@@ -3186,8 +3230,6 @@ print(dijkstra({"A":[("B",2),("C",5)],"B":[("C",1)],"C":[]}, "A"))  <i># C = 3 v
 <li><b>RED (Random Early Detection):</b> Drops/marks packets probabilistically <i>before</i> the router queue completely fills up, signaling TCP senders to slow down early and avoiding global synchronization.</li>
 </ul>
 <div class="core-box"><b>💎 Core CN Mastery · Token Bucket Burst Formula</b><p>If bucket capacity = <i>B</i> bytes, token fill rate = <i>r</i> B/s, and max physical link rate = <i>M</i> B/s (where <i>M &gt; r</i>), the maximum burst duration at full speed <i>M</i> is <code>t = B / (M − r)</code> seconds.</p></div>
-
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p><b>Leaky Bucket</b> ek chhed waali baalti hai — chahe upar se kitna bhi tez paani daalo, niche se ek hi fixed speed par boond-boond niklega (zero burst!). <b>Token Bucket</b> mein pehle tokens jama hote hain — agar bucket bhara hai toh achanak burst bhej sakte ho!</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 140">
 <rect x="24" y="18" width="290" height="106" rx="12" class="ex-blue"/><text x="169" y="42" text-anchor="middle" font-weight="700">Leaky Bucket</text><text x="169" y="64" text-anchor="middle" class="sm">Bursty Input → Finite Queue → Constant Rate r</text><text x="169" y="88" text-anchor="middle" class="sm">Drops packets if queue full · No bursts allowed</text>
 <rect x="366" y="18" width="290" height="106" rx="12" class="ex-green"/><text x="511" y="42" text-anchor="middle" font-weight="700">Token Bucket</text><text x="511" y="64" text-anchor="middle" class="sm">Tokens added at rate r (cap B)</text><text x="511" y="88" text-anchor="middle" class="sm">Permits bursts up to B + r·t · Used in APIs/QoS</text>
@@ -3196,7 +3238,7 @@ print(dijkstra({"A":[("B",2),("C",5)],"B":[("C",1)],"C":[]}, "A"))  <i># C = 3 v
 </article>
 
 <h2 class="unit" id="cn-unit-4">Unit IV · Transport and application layers</h2><div class="unit-route" id="v8-guide-cn-u4"><div class="ur-top"><span>UNIT 4 · READING ROUTE</span><span>Start with the model, then test it</span></div><p class="ur-lead">The transport layer delivers data to the correct application; the application layer defines the conversations those applications speak.</p><ol><li>Ports multiplex many applications over one host; UDP and TCP provide different delivery contracts.</li><li>TCP sequence numbers, acknowledgements, windows and congestion control explain reliable transfer.</li><li>DNS, SMTP, FTP and HTTP are application protocols built on transport services.</li></ol><p class="ur-takeaway"><b>Connect the ideas:</b> Always distinguish three kinds of control: reliability (sequence/ACK/retransmission), receiver protection (flow control), and network protection (congestion control).</p></div>
-<article id="cn-44"><h3>Process-to-process delivery: ports, UDP and TCP</h3><div class="hing"><b>🗣️ Hinglish mein samjho</b><p>IP sirf <b>machine</b> tak pahunchata hai, par machine ke andar kaunsi app ko data dena hai? Wahi kaam <b>port</b> karta hai (building ka address = IP, flat number = port). <b>UDP</b> = postcard (fast, no guarantee). <b>TCP</b> = registered post (pehle handshake, phir ACK, retransmit).</p></div><figure class="dg"><svg role="img" viewbox="0 0 640 230"><defs><marker id="h" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="nb" height="40" rx="8" width="130" x="40" y="20"></rect><text text-anchor="middle" x="105.0" y="45.0">Client</text><rect class="ng" height="40" rx="8" width="130" x="470" y="20"></rect><text text-anchor="middle" x="535.0" y="45.0">Server</text><line class="gl" x1="105" x2="105" y1="60" y2="210"></line><line class="gl" x1="535" x2="535" y1="60" y2="210"></line><line class="ar" marker-end="url(#h)" x1="105" x2="535" y1="90" y2="120"></line><text class="sm" text-anchor="middle" x="320" y="95">1. SYN</text><line class="ar" marker-end="url(#h)" x1="535" x2="105" y1="130" y2="160"></line><text class="sm" text-anchor="middle" x="320" y="135">2. SYN + ACK</text><line class="ar" marker-end="url(#h)" x1="105" x2="535" y1="170" y2="200"></line><text class="sm" text-anchor="middle" x="320" y="175">3. ACK</text></svg><figcaption>TCP 3-way handshake: connection ready, ab data bhej sakte hain.</figcaption></figure><p>The transport layer provides <b>process-to-process</b> communication. IP delivers packets to a host; port numbers identify the application endpoint on that host. A socket endpoint is commonly described by an IP address and port.</p><div class="table-scroll"><table><tr><th>UDP</th><th>TCP</th></tr><tr><td>Connectionless; no handshake.</td><td>Connection-oriented; establishes a connection.</td></tr><tr><td>Message-oriented; preserves datagram boundaries.</td><td>Byte stream; application framing is required.</td></tr><tr><td>No built-in retransmission or ordered delivery.</td><td>Reliable, ordered delivery using sequence numbers, ACKs and retransmission.</td></tr><tr><td>Small header; low protocol overhead.</td><td>Larger header; flow and congestion control.</td></tr><tr><td>Useful for DNS queries, real-time media, simple request/reply.</td><td>Useful for web, file transfer, email and other reliable streams.</td></tr></table></div><p>TCP uses a three-way handshake (SYN, SYN-ACK, ACK) to establish sequence state. Connection termination uses FIN/ACK exchanges; RST aborts a connection.</p><aside class="intuition-panel">
+<article id="cn-44"><h3>Process-to-process delivery: ports, UDP and TCP</h3><figure class="dg"><svg role="img" viewbox="0 0 640 230"><defs><marker id="cn-mh-4" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="nb" height="40" rx="8" width="130" x="40" y="20"></rect><text text-anchor="middle" x="105.0" y="45.0">Client</text><rect class="ng" height="40" rx="8" width="130" x="470" y="20"></rect><text text-anchor="middle" x="535.0" y="45.0">Server</text><line class="gl" x1="105" x2="105" y1="60" y2="210"></line><line class="gl" x1="535" x2="535" y1="60" y2="210"></line><line class="ar" marker-end="url(#cn-mh-4)" x1="105" x2="535" y1="90" y2="120"></line><text class="sm" text-anchor="middle" x="320" y="95">1. SYN</text><line class="ar" marker-end="url(#cn-mh-4)" x1="535" x2="105" y1="130" y2="160"></line><text class="sm" text-anchor="middle" x="320" y="135">2. SYN + ACK</text><line class="ar" marker-end="url(#cn-mh-4)" x1="105" x2="535" y1="170" y2="200"></line><text class="sm" text-anchor="middle" x="320" y="175">3. ACK</text></svg><figcaption>TCP 3-way handshake: connection ready, ab data bhej sakte hain.</figcaption></figure><p>The transport layer provides <b>process-to-process</b> communication. IP delivers packets to a host; port numbers identify the application endpoint on that host. A socket endpoint is commonly described by an IP address and port.</p><div class="table-scroll"><table><tr><th>UDP</th><th>TCP</th></tr><tr><td>Connectionless; no handshake.</td><td>Connection-oriented; establishes a connection.</td></tr><tr><td>Message-oriented; preserves datagram boundaries.</td><td>Byte stream; application framing is required.</td></tr><tr><td>No built-in retransmission or ordered delivery.</td><td>Reliable, ordered delivery using sequence numbers, ACKs and retransmission.</td></tr><tr><td>Small header; low protocol overhead.</td><td>Larger header; flow and congestion control.</td></tr><tr><td>Useful for DNS queries, real-time media, simple request/reply.</td><td>Useful for web, file transfer, email and other reliable streams.</td></tr></table></div><p>TCP uses a three-way handshake (SYN, SYN-ACK, ACK) to establish sequence state. Connection termination uses FIN/ACK exchanges; RST aborts a connection.</p><aside class="intuition-panel">
 <div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>TCP: acknowledgements, flow control and congestion control are not synonyms</span></div>
 <div class="mental-model"><b>Intuition</b><p>TCP sequence numbers count bytes, not packets. An ACK number usually names the next byte expected, so ACK=501 means bytes through 500 have been cumulatively received. Flow control protects the receiver using its advertised receive window. Congestion control protects the network using the sender’s congestion window. The usable in-flight limit is constrained by both.</p></div>
 <div class="walkthrough"><b>Follow one example / trace</b><p>If a sender transmits bytes 1–500 and the receiver returns ACK=501, the next expected byte is 501. If the receiver buffer has room for 2,000 more bytes, it advertises a receive window of 2,000. The sender still may not send all 2,000 if its congestion window is smaller. Thus <code>send window ≤ min(rwnd,cwnd)</code> in the simplified model.</p></div>
@@ -3228,9 +3270,19 @@ print(dijkstra({"A":[("B",2),("C",5)],"B":[("C",1)],"C":[]}, "A"))  <i># C = 3 v
 <tr><td><code>25</code></td><td>SMTP (Email send)</td><td>TCP</td><td><code>80 / 443</code></td><td>HTTP / HTTPS</td><td>TCP (HTTP/3: UDP)</td></tr>
 <tr><td><code>110 / 143</code></td><td>POP3 / IMAP</td><td>TCP</td><td><code>161</code></td><td>SNMP</td><td>UDP</td></tr>
 </table></div>
+
+<h4>Differentiate: TCP vs UDP (Exam-ready)</h4>
+<div class="table-scroll"><table>
+<tr><th>Basis</th><th>TCP (Transmission Control Protocol)</th><th>UDP (User Datagram Protocol)</th></tr>
+<tr><td><b>Connection</b></td><td><b>Connection-oriented</b> (3-way handshake before data).</td><td><b>Connectionless</b> (fire-and-forget datagrams).</td></tr>
+<tr><td><b>Reliability &amp; Order</b></td><td>Guaranteed delivery, in-order bytes, retransmissions, ACK.</td><td>Best-effort; packets may be lost, duplicated, or reordered.</td></tr>
+<tr><td><b>Header size</b></td><td><b>20–60 bytes</b> (heavy).</td><td><b>8 bytes</b> fixed (lightweight).</td></tr>
+<tr><td><b>Flow &amp; Congestion control</b></td><td>Both present (<code>rwnd</code> + <code>cwnd</code>).</td><td>None built-in (handled by app if needed).</td></tr>
+<tr><td><b>Data unit &amp; Speed</b></td><td>Byte stream · slower due to overhead.</td><td>Message/datagram boundary · very fast, low latency.</td></tr>
+<tr><td><b>Typical protocols</b></td><td>HTTP/HTTPS, FTP, SMTP, SSH, Telnet.</td><td>DNS, DHCP, VoIP, Video streaming, Online gaming, QUIC.</td></tr>
+</table></div>
 </article>
 <article id="cn-45"><h3>TCP flow control, congestion control and quality of service</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p><b>Flow Control (<code>rwnd</code>)</b> receiver ko bachata hai (taaki slow receiver ka buffer overflow na ho). <b>Congestion Control (<code>cwnd</code>)</b> beech ke routers/network ko bachata hai! Sender hamesha <code>min(rwnd, cwnd)</code> bytes hi hawa mein rakh sakta hai.<br/><b>Nagle's Algorithm</b> chhote-chhote 1-byte packets bhejne se rokta hai jab tak pichla ACK na aa jaye (bandwidth bachane ke liye).</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 145">
 <defs><marker id="cnah5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker></defs>
 <rect x="20" y="38" width="175" height="68" rx="12" class="ex-blue"/><text x="107" y="64" text-anchor="middle" font-weight="700">Slow Start</text><text x="107" y="83" text-anchor="middle" class="sm">cwnd *= 2 per RTT</text><text x="107" y="98" text-anchor="middle" class="sm">(Exponential)</text>
@@ -3252,7 +3304,6 @@ print(dijkstra({"A":[("B",2),("C",5)],"B":[("C",1)],"C":[]}, "A"))  <i># C = 3 v
 <p>QoS describes service characteristics such as bandwidth, delay, jitter and loss. A voice call may tolerate a small amount of loss but is sensitive to delay and jitter; bulk file transfer values correctness and throughput. QoS mechanisms may classify, queue, shape, police or reserve resources, but they cannot create capacity where none exists.</p>
 <div class="pitfall"><b>Common trap</b><p>rwnd is advertised by the receiver; cwnd is maintained by the sender’s congestion-control algorithm. A large receive buffer does not prove the network can safely carry a large burst.</p></div></div></details><div class="lab-intro"><b>Interactive TCP Congestion Sawtooth (Tahoe vs Reno)</b> — compare slow start, AIMD, and fast recovery.</div><div class="dd" id="dd-tcp"></div><div class="anim-box" id="anim-cn-tcp-box" data-anim="cn_tcp"></div></article>
 <article id="cn-46"><h3>Client-server model and socket interface</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p><b>Socket</b> ek IP + Port ka endpoint hai. Server pehle <code>socket()</code> banata hai, <code>bind()</code> se port pakadta hai, <code>listen()</code> se wait karta hai, aur <code>accept()</code> se client ko andar bulata hai. Client bas <code>socket()</code> aur <code>connect()</code> karta hai!</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 125">
 <defs><marker id="cnah6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker></defs>
 <rect x="16" y="14" width="648" height="44" rx="10" class="ex-green"/><text x="72" y="40" font-weight="700">Server:</text>
@@ -3273,7 +3324,6 @@ UDP client: socket → sendto/recvfrom → close</pre>
 <p>For TCP, the application writes bytes to a stream and must frame its own messages. For UDP, each datagram is a distinct message but can be lost, duplicated or reordered. Socket APIs expose these transport semantics; they do not erase them.</p>
 <div class="pitfall"><b>Common trap</b><p>Do not say that a TCP server’s listening socket is the same socket used for every client’s data exchange. The listening socket accepts; the returned connected socket carries that client’s stream.</p></div></div></details></article>
 <article id="cn-47"><h3>DNS and electronic mail using SMTP</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p><b>DNS</b> Internet ki phonebook hai (<code>google.com → 142.250.x.x</code>).<br/>Email mein <b>SMTP</b> sirf letter <i>bhejne (push)</i> ka kaam karta hai (client → mail server aur server → server), jabki letter <i>padhne (pull)</i> ke liye <b>POP3</b> (download &amp; delete) ya <b>IMAP</b> (sync across devices) use hota hai!</p></div>
 <figure class="dg excali"><svg viewBox="0 0 680 130">
 <defs><marker id="cnah7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7" fill="none" stroke="var(--ink)" stroke-width="1.8"/></marker></defs>
 <rect x="16" y="22" width="110" height="46" rx="9" class="ex-blue"/><text x="71" y="49" text-anchor="middle" font-weight="700">Client</text>
@@ -3310,7 +3360,6 @@ Accept: text/html</pre>
 <div class="pitfall"><b>Common trap</b><p>HTTP is not the same thing as the entire World Wide Web. HTTP is an application protocol used by the Web; HTML is a document format; a browser is a client application.</p></div></div></details></article>
 
 <article id="cn-49"><h3>TCP header, 3-way handshake, 4-way teardown and TIME_WAIT</h3>
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p>TCP phone call jaisa hai: pehle "Hello" (SYN), phir "Haan sun raha hoon, tum suno" (SYN-ACK), phir "Haan main bhi" (ACK) — uske baad asli baat shuru hoti hai!</p></div>
 <p>TCP provides a <b>reliable, full-duplex, byte-stream</b> service with a 20-byte minimum header containing: Source/Dest Ports (16b each), Sequence Number (32b), Acknowledgment Number (32b), Data Offset, Flags (<code>SYN, ACK, FIN, RST, PSH, URG</code>), Receive Window (16b for flow control), and Checksum.</p>
 <figure class="dg"><svg viewBox="0 0 640 215">
 <rect x="30" y="15" width="90" height="32" rx="7" class="nb"/><text x="75" y="36" text-anchor="middle" font-weight="700">Client</text>
@@ -3337,8 +3386,6 @@ Accept: text/html</pre>
   <li><b>HTTP/3 (QUIC):</b> Runs over <b>UDP</b> with built-in TLS 1.3 and independent stream recovery — eliminates TCP HoL blocking and supports 0-RTT / connection migration!</li></ul>
 </li>
 </ul>
-
-<div class="hing"><b>🗣️ Hinglish mein samjho</b><p><b>DHCP DORA</b> yaad rakho: Wi-Fi se judte hi phone chillata hai "Koi hai? IP do!" (<b>D</b>iscover) → Router bolta hai "Yeh le 192.168.1.42" (<b>O</b>ffer) → Phone bolta hai "Done, main yahi lunga" (<b>R</b>equest) → Router confirm karta hai (<b>A</b>cknowledge)!</p></div>
 <div class="table-scroll"><table><tr><th>HTTP Status</th><th>Meaning</th><th>Key Methods &amp; Idempotency</th></tr>
 <tr><td><code>200 / 201</code></td><td>OK / Created</td><td><code>GET, HEAD, PUT, DELETE</code> are <b>Idempotent</b> (repeating gives same state)</td></tr>
 <tr><td><code>301 / 302</code></td><td>Moved Permanently / Found</td><td><code>POST</code> is <b>NOT idempotent</b> (creates new resource each time)</td></tr>
@@ -5129,7 +5176,7 @@ E_d = 30/(−20) = −1.5</pre>
 </section>
 <section class="subject" data-code="CIC-305 / OCSE-409" data-name="Operating Systems" id="os">
 <h1>Operating Systems</h1>
-<p class="lead">Paper code CIC-305 / OCSE-409 · Complete Units I–IV with <b>deep conceptual notes</b>, <b>naturally blended Hinglish + technical prose</b>, <b>26 Excalidraw diagrams</b>, <b>differentiation tables</b>, <b>60+ solved numericals</b>, <b>8 live animators</b>, and all <b>41 solved PYQs</b>.</p>
+<p class="lead">Paper code CIC-305 / OCSE-409 · Complete Units I–IV with <b>deep conceptual notes</b>, <b>seamless Hinglish + technical prose</b>, <b>25 unique diagrams</b> (zero duplicates), <b>55 comparison/differentiation tables</b>, <b>59 solved numericals</b>, <b>8 live animators</b>, and all <b>41 solved PYQs</b>.</p>
 <div class="subject-map">
   <div class="map-caption"><span>THE BIG PICTURE</span><span>How the four units connect</span></div>
   <div class="map-track">
@@ -5172,8 +5219,7 @@ E_d = 30/(−20) = −1.5</pre>
 
 <article id="os-1">
 <h3>What is an operating system</h3>
-<p><em>Core idea (tech + Hinglish):</em> Simple words mein, <b>OS ek hotel manager</b> ki tarah kaam karta hai — hardware (CPU, RAM, disk) resources hain aur user programs (Chrome, Spotify, compiler) guests hain. Koi bhi user program seedha hardware ko touch nahi kar sakta; usse <b>system call</b> (trap) ke through OS se permission maangni padti hai, taaki <b>protection, fairness, aur efficiency</b> maintain rahe.</p>
-<p>An operating system (OS) is the program that sits between the hardware and everything else. Without it, every program would have to know how to drive the disk, the screen, the keyboard and share the CPU politely with other programs. The OS does that once, for everyone.</p>
+<p>An <b>Operating System (OS)</b> woh system software hai jo hardware aur user programs ke beech bridge (ek tarah ka <b>hotel manager</b>) ka kaam karta hai. Bina OS ke har program ko khud disk, screen, keyboard drive karna padta aur CPU politeness se share karna padta — OS yeh sab ek hi baar, sabke liye handle karta hai, using <b>dual-mode protection</b> (User mode bit=1 vs Kernel mode bit=0) aur <b>system calls (trap)</b> taaki koi user app seedha hardware touch na kar sake.</p>
 <p>Two roles, both asked in exams:</p>
 <ul class="b">
 <li><b>Extended machine (top-down view):</b> it hides ugly hardware details and gives programmers clean abstractions: files instead of disk sectors, processes instead of CPU registers, windows instead of pixels.</li>
@@ -5225,8 +5271,7 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-2">
 <h3>Simple batch systems</h3>
-<p><em>Core idea:</em> Simple batch system ek <b>xerox shop ki purani queue</b> jaisa tha — operator similar jobs ka bundle (batch) bana ke machine ko deta tha, user aur computer ke beech koi direct interaction nahi tha. Problem yeh thi ki jab koi job I/O ke liye wait karti thi, <b>CPU poora idle baith jaata tha</b>.</p>
-<p>In early computers (1950s to 60s), you submitted a deck of punched cards and came back hours later for the printout. To avoid wasting CPU time between jobs, the operator <b>grouped similar jobs into a batch</b> (all FORTRAN jobs together) and ran them one after another. A small program called the <b>resident monitor</b> sat in memory and automatically moved control from one job to the next.</p>
+<p>Early computers (1950s–60s) mein user punched cards dekar ghanton baad printout leta tha — ek <b>xerox shop ki purani queue</b> jaisa! Operator similar jobs ko ek batch mein bundle karke run karta tha taaki setup time bache, par kyunki koi multiprogramming nahi thi, I/O wait ke dauran <b>CPU poora idle baith jaata tha</b>.</p>
 <ul class="b">
 <li><b>No user interaction</b> while the job runs. You find a typo hours later.</li>
 <li><b>One job in memory at a time.</b> When it waits for the slow card reader or printer, the CPU sits idle.</li>
@@ -5240,8 +5285,7 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-3">
 <h3>Multiprogrammed batch systems</h3>
-<p><em>Core idea:</em> Multiprogramming ka funda hai <b>"ek wait kare to doosra kaam shuru"</b> — jaise chef chai ubalne rakhte hi toast sekne lagta hai. Multiple jobs ek saath RAM mein rehti hain; jaise hi running job I/O pe jaati hai, OS CPU ko ready job pe switch kar deta hai, isse <b>CPU utilization dramatically badh jaata hai</b>.</p>
-<p>Keep <b>several jobs in memory at the same time</b>. When the running job waits for I/O, the OS switches the CPU to another ready job rather than sit idle. The CPU is busy as long as at least one job is ready.</p>
+<p>Multiprogramming ka core funda hai <b>"ek wait kare to doosra kaam shuru"</b> — matlab <b>several jobs RAM mein ek saath</b> rehti hain. Jaise hi running job I/O operation pe wait karti hai, OS CPU ko turant kisi doosri ready job pe switch kar deta hai (context switch), taaki CPU tab tak busy rahe jab tak kam se kam ek job ready ho.</p>
 <p>New requirements this brought: <b>memory management</b> (several jobs in memory, protect them from each other), <b>CPU scheduling</b> (which job next?), <b>I/O management</b>, and <b>job scheduling</b> (which jobs to bring from disk). The number of jobs in memory is the <b>degree of multiprogramming</b>.</p>
 <p><b>CPU utilization estimate:</b> if each process spends a fraction p of its time waiting for I/O, and there are n processes, then the CPU is idle only when all are waiting: utilization = 1 − pⁿ.</p>
 <ex><b>Example</b><p>Job A reads a file (I/O), CPU idle. The OS runs Job B. B asks for the printer, the OS runs Job C. When A's read completes, an interrupt makes A ready again.</p></ex>
@@ -5269,8 +5313,7 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-4">
 <h3>Time-sharing systems</h3>
-<p><em>Core idea:</em> Time-sharing (multitasking) multiprogramming ka interactive version hai — CPU har process ko ek chhota <b>time slice (quantum, ~10–100 ms)</b> deta hai aur itni fast Round-Robin switch karta hai ki har user ko lagta hai poora CPU sirf uska hai.</p>
-<p>Time sharing (multitasking) extends multiprogramming for <b>interactive</b> use. The CPU is switched among jobs so rapidly (every 10 to 100 ms, the <b>time quantum</b> or time slice) that each user feels he has the whole machine. The aim is a short <b>response time</b>, not just high CPU utilization.</p>
+<p><b>Time-sharing (multitasking)</b> multiprogramming ko <b>interactive</b> banaata hai: CPU har job ke beech itni rapidly switch karta hai (har 10–100 ms ke <i>time quantum</i> pe) ki har user ko lagta hai poora machine sirf usi ke liye chal raha hai — low response time iski main strength hai.</p>
 <ul class="b">
 <li>A <b>timer interrupt</b> forces the running process to give up the CPU when its quantum ends (this makes it preemptive).</li>
 <li>Needs <b>virtual memory / swapping</b>, since there may be more processes than will fit in memory.</li>
@@ -5307,7 +5350,6 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-5">
 <h3>Personal-computer systems</h3>
-<p><em>Core idea:</em> PC OS (Windows/macOS/Linux) ka primary goal <b>CPU utilization maximize karna nahi, balki user convenience aur responsiveness</b> hai — kyunki CPU ek hi user ko serve kar raha hai.</p>
 <p>A PC OS serves <b>one user at a time</b>. Early PC systems (CP/M, MS-DOS) were deliberately simple: single-user, single-tasking, little protection, since the machine was private and cheap. Priority was <b>user convenience and responsiveness</b>, not maximum CPU utilization (the CPU is idle most of the time anyway, waiting for keystrokes).</p>
 <p>Over time PC systems adopted features from big machines: multitasking, virtual memory, protection, networking (Windows, Linux desktop, macOS). Today the line is blurred. Key features: GUI, plug-and-play, file system with long names, device drivers, networking and internet, and security (user accounts, firewalls).</p>
 <ex><b>Example</b><p>MS-DOS could run one program at a time and had no memory protection: a faulty program could overwrite the OS and crash the machine. Windows 11 isolates every application in its own address space.</p></ex>
@@ -5317,7 +5359,6 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-6">
 <h3>Parallel systems</h3>
-<p><em>Core idea:</em> Jab ek CPU se kaam slow pade to <b>tightly coupled multiple CPUs</b> ek shared memory aur clock use karte hain. Isse <b>throughput badhta hai, cost per core ghatta hai (economy of scale), aur ek core fail hone pe system zinda rehta hai (graceful degradation)</b>.</p>
 <p>Parallel (multiprocessor, tightly coupled) systems have <b>two or more CPUs sharing the memory, the bus and the clock</b>, under one OS. Reasons: higher <b>throughput</b>, <b>economy of scale</b> (cheaper than several separate computers), and higher <b>reliability</b> (graceful degradation: if one CPU fails, the rest continue, slower).</p>
 <ul class="b">
 <li><b>Asymmetric multiprocessing (AMP):</b> a master CPU runs the OS and assigns work to slave CPUs. Simple, but the master is a bottleneck and a single point of failure.</li>
@@ -5332,7 +5373,6 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-7">
 <h3>Distributed systems</h3>
-<p><em>Core idea:</em> Distributed system mein har machine ke paas apna CPU aur RAM hota hai (<b>loosely coupled</b>) aur woh network pe message passing se cooperate karte hain — jaise ek company ke alag-alag cities ke offices jo email/API se milke ek hi product chalate hain.</p>
 <p>A distributed system is a collection of <b>independent computers, each with its own memory and clock, connected by a network</b>, that appears to the user as a single coherent system. They are <b>loosely coupled</b>: they communicate by messages.</p>
 <p><b>Why:</b> <b>resource sharing</b> (printers, files, databases anywhere), <b>computation speedup</b> (split a job across nodes, load sharing), <b>reliability</b> (a failed node doesn't stop the system), <b>communication</b> (email, chat).</p>
 <ul class="b">
@@ -5353,7 +5393,6 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-8">
 <h3>Real-time systems</h3>
-<p><em>Core idea:</em> Real-time OS mein sirf <i>sahi answer</i> kaafi nahi hota — <b>sahi answer deadline ke andar</b> aana zaroori hai. <b>Hard RT</b> (airbag, pacemaker) mein ek miss = catastrophe; <b>Soft RT</b> (video streaming) mein miss = thodi quality drop.</p>
 <p>In a real-time system, the <b>correctness depends not only on the result but also on the time at which it is produced</b>. Each task has a <b>deadline</b>.</p>
 <ul class="b">
 <li><b>Hard real-time:</b> missing a deadline is a failure, possibly catastrophic. Airbag controller, pacemaker, flight control, ABS brakes. Guarantees needed, so virtual memory and unpredictable delays (disk) are avoided.</li>
@@ -5368,7 +5407,6 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-9">
 <h3>OS: a resource manager</h3>
-<p><em>Core idea:</em> Socho OS ek <b>traffic police + accountant</b> hai: CPU cycles, RAM frames, disk blocks, aur I/O devices limited hain, aur saare processes unhe ek saath maangte hain. OS <b>space-multiplexing</b> (RAM ko baantna) aur <b>time-multiplexing</b> (CPU turns dena) se fairness aur isolation guarantee karta hai.</p>
 <p>A computer has limited resources (CPU time, memory, disk space, I/O devices, network bandwidth) and many programs wanting them. The OS acts like a government or traffic police, deciding <b>who gets what, when, and for how long</b>.</p>
 <div class="table-scroll"><table><tr><th>Resource</th><th>What the OS decides</th></tr>
 <tr><td>Processor</td><td>Which process runs, for how long (scheduling)</td></tr>
@@ -5384,8 +5422,7 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-10">
 <h3>Processes: introduction</h3>
-<p><em>Core idea:</em> <b>Program</b> disk pe rakhi ek passive file hai (jaise recipe book). Jab aap use double-click karke chalate ho aur woh RAM mein load hoti hai with its own <b>Text, Data, Heap, Stack, aur PCB</b>, tab woh ek active <b>Process</b> ban jaati hai (jaise kitchen mein actually khana banna).</p>
-<p>A <b>program</b> is a passive file on disk. A <b>process</b> is a program in execution: an active entity with its own CPU state and memory. Two processes can run the same program (two Chrome windows) and still be different processes.</p>
+<p>A <b>program</b> disk pe rakhi ek <b>passive file</b> hai (jaise recipe book), jabki a <b>process</b> ek program in execution hai — ek <b>active entity</b> jiska apna CPU state, memory layout (<b>Text, Data, Heap, Stack</b>), aur <b>PCB</b> hota hai. Same program ke do instances (do Chrome windows) bhi do alag-alag processes hain.</p>
 <p>Memory layout of a process:</p>
 <div class="table-scroll"><table><tr><th>Section</th><th>Contents</th></tr>
 <tr><td>Text</td><td>The program code (read-only)</td></tr>
@@ -5409,8 +5446,7 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-11">
 <h3>Process states</h3>
-<p><em>Core idea:</em> Ek process apni life mein states ke beech ghoomta hai — <b>New</b> (admission ban raha hai) → <b>Ready</b> (RAM mein CPU ka wait) → <b>Running</b> (CPU pe execute) → <b>Waiting/Blocked</b> (I/O ka wait) → <b>Terminated</b> (kaam khatam). Jab RAM bhar jaati hai, OS kuch processes ko disk pe bhej deta hai (<b>Suspended Ready / Suspended Blocked</b>).</p><figure class="dg"><svg role="img" viewbox="0 0 640 230"><defs><marker id="os-mh-1" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="nb" height="40" rx="8" width="100" x="20" y="60"></rect><text text-anchor="middle" x="70.0" y="85.0">New</text><rect class="ng" height="40" rx="8" width="100" x="170" y="60"></rect><text text-anchor="middle" x="220.0" y="85.0">Ready</text><rect class="nb" height="40" rx="8" width="100" x="340" y="60"></rect><text text-anchor="middle" x="390.0" y="85.0">Running</text><rect class="ng" height="40" rx="8" width="100" x="520" y="60"></rect><text text-anchor="middle" x="570.0" y="85.0">Exit</text><rect class="ng" height="40" rx="8" width="100" x="340" y="170"></rect><text text-anchor="middle" x="390.0" y="195.0">Waiting</text><line class="ar" marker-end="url(#os-mh-1)" x1="120" x2="170" y1="80" y2="80"></line><line class="ar" marker-end="url(#os-mh-1)" x1="270" x2="340" y1="70" y2="70"></line><line class="ar" marker-end="url(#os-mh-1)" x1="340" x2="270" y1="90" y2="90"></line><line class="ar" marker-end="url(#os-mh-1)" x1="440" x2="520" y1="80" y2="80"></line><line class="ar" marker-end="url(#os-mh-1)" x1="410" x2="410" y1="100" y2="170"></line><line class="ar" marker-end="url(#os-mh-1)" x1="370" x2="230" y1="170" y2="100"></line><text class="sm" x="305" y="62">dispatch</text><text class="sm" x="290" y="108">timeout</text><text class="sm" x="420" y="140">I/O wait</text><text class="sm" x="255" y="160">I/O done</text></svg><figcaption>Process state diagram: sirf Ready → Running ka kaam scheduler karta hai.</figcaption></figure>
-<p>As a process runs it changes state. The standard five-state model:</p>
+<p>Execute hote waqt har process alag-alag states se guzarta hai (<b>New → Ready → Running → Waiting/Blocked → Terminated</b>). Yaad rakho: sirf <i>Ready → Running</i> transition scheduler karta hai, aur RAM bharne par processes disk pe swap-out ho jaate hain (7-state model mein <i>Suspended Ready / Suspended Blocked</i>).</p>
 <div class="table-scroll"><table><tr><th>State</th><th>Meaning</th></tr>
 <tr><td>New</td><td>Being created</td></tr>
 <tr><td>Ready</td><td>In memory, waiting for the CPU</td></tr>
@@ -5473,8 +5509,7 @@ E_d = 30/(−20) = −1.5</pre>
 </div></details></article>
 <article id="os-12">
 <h3>Process management</h3>
-<p><em>Core idea:</em> Har process ka Aadhaar card uska <b>PCB (Process Control Block)</b> hai — PID, state, Program Counter, registers, priority, aur memory info isme store rehta hai. Jab CPU P1 se P2 pe jaata hai (<b>Context Switch</b>), P1 ka PCB save hota hai aur P2 ka load hota hai — yeh <b>pure overhead</b> hai (is time mein koi useful kaam nahi hota).</p>
-<p>The OS needs a record of everything about each process. That's the <b>Process Control Block (PCB)</b>, one per process:</p>
+<p>Har process ka poora record (ek tarah ka <b>Aadhaar card</b>) OS <b>Process Control Block (PCB)</b> mein rakhta hai — PID, state, Program Counter, registers, priority, memory tables, aur open files. Context switch ke waqt puraana PCB save aur naya load hota hai, jo <b>pure overhead</b> hai (useful CPU work zero).</p>
 <ul class="b">
 <li>Process ID (PID), parent PID, user.</li>
 <li>Process state.</li>
@@ -5554,7 +5589,6 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-13">
 <h3>Interrupts</h3>
-<p><em>Core idea:</em> CPU har baar device se "kaam hua kya?" poochne (polling) ke bajay apna kaam karta rehta hai. Jaise hi keyboard press ya disk I/O complete hota hai, device ek <b>interrupt signal</b> bhejta hai — CPU current kaam pause karke <b>IVT (Interrupt Vector Table)</b> se matching <b>ISR</b> chalata hai aur phir wapas resume karta hai.</p>
 <p>An <b>interrupt</b> is a signal that makes the CPU stop what it's doing, run a special routine, and then resume. Without interrupts the CPU would have to keep checking ("polling") every device. With them, the CPU gets on with work and devices call for attention when needed.</p>
 <h4>Kinds</h4>
 <ul class="b">
@@ -5600,8 +5634,7 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-14">
 <h3>Interprocess communication (IPC)</h3>
-<p><em>Core idea:</em> Independent processes ek doosre ko affect nahi karte, par cooperating processes ko data share karna padta hai. Do standard tareeke hain: <b>Shared Memory</b> (ek common whiteboard — super fast, par sync khud handle karo) aur <b>Message Passing</b> (kernel ke through letters bhejna — safe aur easy, par copy overhead zyada).</p>
-<p>Processes are isolated, so to cooperate they need IPC. Cooperation is useful for information sharing, speedup, modularity and convenience. Two basic models:</p>
+<p>Processes by default isolated hote hain, isliye data sharing, speedup, aur modularity ke liye <b>IPC (Interprocess Communication)</b> chahiye. Do main tareeke hain: <b>Shared Memory</b> (common whiteboard — super fast, par sync khud handle karo) aur <b>Message Passing</b> (kernel ke through messages — safe aur easy, par copy overhead).</p>
 <ul class="b">
 <li><b>Shared memory:</b> processes agree on a memory region and read/write to it. Fast (no kernel involvement after setup) but they must <b>synchronize</b> themselves.</li>
 <li><b>Message passing:</b> processes exchange messages through <code>send(dest, msg)</code> and <code>receive(src, msg)</code>. Slower, easier to get right, works across machines.</li>
@@ -5623,8 +5656,7 @@ E_d = 30/(−20) = −1.5</pre>
 </div></details></article>
 <article id="os-15">
 <h3>Threads: introduction</h3>
-<p><em>Core idea:</em> Ek process ko ek factory samjho aur <b>threads</b> ko uske andar kaam karne wale workers. Saare workers ek hi roof (<b>code, data, heap, open files</b>) share karte hain, par har worker ka apna notebook (<b>PC, registers, stack</b>) alag hota hai — isliye thread switching process switching se kaafi sasti hoti hai.</p>
-<p>A <b>thread</b> is a lightweight unit of execution inside a process. A process can have many threads, all sharing the same <b>code, data, heap, open files</b>, but each with its own <b>program counter, registers and stack</b>. A classic process = one thread.</p>
+<p>Ek <b>thread</b> process ke andar ki lightweight execution unit hai — socho process ek factory hai aur threads uske andar ke workers. Saare threads same <b>code, data, heap, aur open files</b> share karte hain, par har thread ka apna <b>Program Counter (PC), registers, aur stack</b> alag hota hai — isliye thread context switch process switch se kaafi fast hota hai.</p>
 <div class="table-scroll"><table><tr><th>Process</th><th>Thread</th></tr>
 <tr><td>Heavy, own address space</td><td>Light, shares the address space</td></tr>
 <tr><td>Creation and context switch are costly</td><td>Cheap and fast</td></tr>
@@ -5655,7 +5687,6 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-16">
 <h3>Thread states</h3>
-<p><em>Core idea:</em> Thread ki states process jaisi hi hoti hain (<b>New, Ready, Running, Blocked, Terminated</b>), kyunki scheduling unit modern OS mein thread hi hai — jab ek thread I/O pe block hota hai to same process ka doosra thread CPU use kar sakta hai (KLT mein).</p>
 <p>Threads follow almost the same life cycle as processes:</p>
 <ul class="b">
 <li><b>Born / new:</b> created, not yet started.</li>
@@ -5673,7 +5704,6 @@ E_d = 30/(−20) = −1.5</pre>
 </article>
 <article id="os-17">
 <h3>Thread operations</h3>
-<p><em>Core idea:</em> <code>create</code>, <code>exit</code>, <code>join</code> (parent waits for child thread), aur <code>yield</code> (CPU khud chhod dena) threads ke basic lifecycle calls hain — bina poora address space clone kiye.</p>
 <p>A thread library (POSIX Pthreads, Java threads, Windows threads) provides:</p>
 <div class="table-scroll"><table><tr><th>Operation</th><th>Pthreads call</th><th>What it does</th></tr>
 <tr><td>Create</td><td><code>pthread_create</code></td><td>Start a new thread running a function</td></tr>
@@ -5702,7 +5732,6 @@ int main() {
 </article>
 <article id="os-18">
 <h3>Threading models</h3>
-<p><em>Core idea:</em> User-level threads (ULT) ko kernel dekh nahi pata, isliye OS mapping decides how fast and parallel they run: <b>Many-to-One</b> (ek block = sab block), <b>One-to-One</b> (true parallelism, par kernel overhead), aur <b>Many-to-Many</b> (best of both worlds).</p>
 
 <p>Threads can be managed by a <b>user-level library</b> (the kernel doesn't know about them) or by the <b>kernel</b> itself.</p>
 <div class="table-scroll"><table><tr><th>Level</th><th>Pros</th><th>Cons</th></tr>
@@ -5762,8 +5791,7 @@ int main() {
 </article>
 <article id="os-19">
 <h3>Processor scheduling: scheduling levels</h3>
-<p><em>Core idea:</em> Scheduling teen levels pe hoti hai: <b>Long-term</b> decide karta hai kitne processes RAM mein aayenge (<i>degree of multiprogramming</i>), <b>Medium-term</b> RAM bharne pe swap-out/in karta hai, aur <b>Short-term</b> har millisecond tay karta hai ki Ready queue se agla process CPU pe kaun jayega.</p>
-<p>Scheduling means deciding which process gets the CPU (and which gets into memory in the first place). Three levels:</p>
+<p>Scheduling ka matlab decide karna hai ki kaun sa process kab memory mein aayega aur kab CPU lega — yeh <b>teen levels</b> pe hoti hai: <b>Long-term</b> (RAM admission / degree of multiprogramming), <b>Medium-term</b> (swapping in/out when RAM is tight), aur <b>Short-term</b> (har millisecond Ready queue se next CPU process pick karna).</p>
 <ul class="b">
 <li><b>Long-term (job) scheduler:</b> picks which jobs from the pool on disk are admitted to memory. Controls the <b>degree of multiprogramming</b> and the mix of CPU-bound and I/O-bound jobs. Runs rarely (seconds to minutes). Absent in time-sharing systems.</li>
 <li><b>Medium-term scheduler:</b> <b>swaps</b> processes out of memory and later back in, reducing multiprogramming when memory is overloaded.</li>
@@ -5811,8 +5839,7 @@ int main() {
 </article>
 <article id="os-20">
 <h3>Preemptive vs non-preemptive scheduling</h3>
-<p><em>Core idea:</em> <b>Non-preemptive</b> mein jo process ek baar CPU le le, jab tak khud khatam na ho ya I/O pe na jaaye, koi usse utha nahi sakta. <b>Preemptive</b> mein OS time quantum expire hone ya high-priority process aane pe CPU beech mein se chheen sakta hai — interactive systems ke liye must hai, par race conditions ka risk badhta hai.</p>
-<p>CPU scheduling decisions are made when a process: (1) goes from running to waiting; (2) goes from running to ready (interrupt/quantum); (3) goes from waiting to ready (I/O done); (4) terminates. If scheduling happens only in cases 1 and 4, it's <b>non-preemptive</b>; if also 2 and 3, it's <b>preemptive</b>.</p>
+<p>CPU scheduling decisions 4 points pe hote hain: <i>(1)</i> Running → Waiting (I/O), <i>(2)</i> Running → Ready (interrupt/quantum), <i>(3)</i> Waiting → Ready (I/O done), aur <i>(4)</i> Terminate. Sirf (1) aur (4) pe scheduling ho to <b>non-preemptive</b> (process khud CPU chhode); agar (2) aur (3) pe bhi CPU chheen sake to <b>preemptive</b> (interactivity better, par race condition ka risk).</p>
 <div class="table-scroll"><table><tr><th>Non-preemptive</th><th>Preemptive</th></tr>
 <tr><td>A running process keeps the CPU until it finishes or blocks</td><td>The OS can take the CPU away (timer, higher priority arrival)</td></tr>
 <tr><td>Low overhead, simple</td><td>More context switches</td></tr>
@@ -5859,7 +5886,6 @@ int main() {
 </article>
 <article id="os-23">
 <h3>Scheduling criteria</h3>
-<p><em>Core idea:</em> Scheduling algorithm achha hai ya bura, yeh 5 metrics se judge hota hai — <b>Utilization</b> aur <b>Throughput</b> max honi chahiye; <b>Turnaround Time (TAT = CT − AT)</b>, <b>Waiting Time (WT = TAT − BT)</b>, aur <b>Response Time (RT = First Start − AT)</b> min honi chahiye.</p>
 <p>To compare algorithms we measure:</p>
 <div class="table-scroll"><table><tr><th>Criterion</th><th>Meaning</th><th>Aim</th></tr>
 <tr><td>CPU utilization</td><td>% of time the CPU is busy</td><td>Maximize</td></tr>
@@ -5880,8 +5906,7 @@ int main() {
 <div class="related"><b>Connect this to</b><div><a href="#os-23">Scheduling criteria</a><a href="#os-24">Scheduling algorithms</a><a href="#os-20">Preemptive vs non-preemptive scheduling</a><a href="#os-22">Scheduling objectives</a></div></div>
 </aside></article>
 <article id="os-24">
-<h3>Scheduling algorithms</h3>
-<p><em>Core idea:</em> Exam mein sabse zyada numericals yahin se aate hain! <b>FCFS</b> simple hai par <i>convoy effect</i> deta hai; <b>SJF/SRTF</b> optimal average WT deta hai par <i>starvation</i> aur burst prediction issue hai; <b>Priority</b> urgent kaam pehle karta hai (<i>aging</i> se starvation roko); <b>Round Robin</b> time quantum <code>q</code> ke saath fair interactivity deta hai.</p><figure class="dg"><svg viewbox="0 0 640 110"><defs><marker id="os-mh-2" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="nb" height="44" rx="6" width="187.5" x="20" y="30"></rect><text text-anchor="middle" x="113.75" y="57.0">P1</text><text class="sm" x="20" y="96">0</text><rect class="ng" height="44" rx="6" width="112.5" x="207.5" y="30"></rect><text text-anchor="middle" x="263.75" y="57.0">P2</text><text class="sm" x="207.5" y="96">5</text><rect class="nb" height="44" rx="6" width="300.0" x="320.0" y="30"></rect><text text-anchor="middle" x="470.0" y="57.0">P3</text><text class="sm" x="320.0" y="96">8</text><text class="sm" x="616.0" y="96">16</text></svg><figcaption>FCFS Gantt (burst 5, 3, 8)</figcaption></figure><key><b>📐 Formulas</b>Turnaround = Completion − Arrival<br/>Waiting = Turnaround − Burst<br/>Response = First CPU − Arrival<br/>FCFS example: WT = 0, 5, 8 → avg = 4.33<br/>SJF gives minimum avg waiting time. RR: quantum q, context-switch overhead ↑ when q small.</key><aside class="intuition-panel"><div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Read this before memorising the steps</span></div><div class="mental-model"><b>Intuition</b><p>Scheduling changes the order in which ready processes receive the CPU. The Gantt chart is the source of truth: first mark every execution interval, then read completion times from the chart, and only then calculate waiting and turnaround time.</p></div><div class="walkthrough"><b>Follow one example / trace</b><p>Use these relationships consistently: <code>TAT = CT − AT</code>; <code>WT = TAT − BT</code>; <code>RT = first CPU start − AT</code>. A useful check is <code>TAT = WT + BT</code> for each process. SJF reduces average waiting when burst lengths are known; SRTF is its preemptive version; Round Robin trades some throughput for responsiveness by limiting each turn to a quantum.</p><p>For a preemptive algorithm, do not calculate WT as “first start minus arrival”: that is response time. A process can wait again after being preempted.</p></div><div class="pitfall"><b>Common trap</b><p>Completion time is the time a process finishes, not its total CPU burst. Always include arrival times when a process set has non-zero arrival values.</p></div><div class="related"><b>Connect this to</b><div><a href="#os-20">Preemptive vs non-preemptive scheduling</a><a href="#os-23">Scheduling criteria</a><a href="#os-25">Demand scheduling</a></div></div></aside>
+<h3>Scheduling algorithms</h3><key><b>📐 Formulas</b>Turnaround = Completion − Arrival<br/>Waiting = Turnaround − Burst<br/>Response = First CPU − Arrival<br/>FCFS example: WT = 0, 5, 8 → avg = 4.33<br/>SJF gives minimum avg waiting time. RR: quantum q, context-switch overhead ↑ when q small.</key><aside class="intuition-panel"><div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Read this before memorising the steps</span></div><div class="mental-model"><b>Intuition</b><p>Scheduling changes the order in which ready processes receive the CPU. The Gantt chart is the source of truth: first mark every execution interval, then read completion times from the chart, and only then calculate waiting and turnaround time.</p></div><div class="walkthrough"><b>Follow one example / trace</b><p>Use these relationships consistently: <code>TAT = CT − AT</code>; <code>WT = TAT − BT</code>; <code>RT = first CPU start − AT</code>. A useful check is <code>TAT = WT + BT</code> for each process. SJF reduces average waiting when burst lengths are known; SRTF is its preemptive version; Round Robin trades some throughput for responsiveness by limiting each turn to a quantum.</p><p>For a preemptive algorithm, do not calculate WT as “first start minus arrival”: that is response time. A process can wait again after being preempted.</p></div><div class="pitfall"><b>Common trap</b><p>Completion time is the time a process finishes, not its total CPU burst. Always include arrival times when a process set has non-zero arrival values.</p></div><div class="related"><b>Connect this to</b><div><a href="#os-20">Preemptive vs non-preemptive scheduling</a><a href="#os-23">Scheduling criteria</a><a href="#os-25">Demand scheduling</a></div></div></aside>
 <p>All problems below use this process set: P1 (arrival 0, burst 8), P2 (1, 4), P3 (2, 9), P4 (3, 5).</p>
 <h4>1. FCFS (First Come First Served)</h4>
 <p>Non-preemptive; a FIFO queue. Simple, but suffers from the convoy effect.</p>
@@ -5962,14 +5987,13 @@ int main() {
 </div></details></article>
 <h2 class="unit" id="os-unit-2">Unit II · Synchronization and memory management</h2><div class="unit-route v9-unit-route" id="v9-guide-os-u2"><div class="ur-top"><span>OPERATING SYSTEMS · UNIT II · LEARNING ROUTE</span><span>Short first pass · expand only when needed</span></div><p class="ur-lead">Coordinate concurrent work and map addresses safely</p><ol><li>Synchronization controls interleavings around shared state; mutual exclusion alone is not enough without progress and bounded waiting.</li><li>Memory management maps logical addresses to physical locations using partitions, paging or segmentation.</li><li>Virtual memory loads pages on demand; replacement, locality and working-set size determine whether paging is efficient or thrashing.</li></ol><p class="ur-takeaway"><b>Keep this mental model:</b> Concurrency is about ordering; memory management is about mapping and protecting addresses. A page fault is not automatically an error—it may be the normal path of demand paging.</p></div>
 <article id="os-27">
-<h3>Process synchronization: mutual exclusion</h3>
-<p><em>Core idea:</em> Jab do processes ek hi shared variable (jaise bank balance) ko ek saath update karte hain, final result execution order pe depend karta hai — isse <b>Race Condition</b> kehte hain. Isse bachne ke liye <b>Critical Section</b> ke 3 golden rules hain: <b>Mutual Exclusion</b> (ek time pe ek), <b>Progress</b> (no unfair blocking), aur <b>Bounded Waiting</b> (no starvation).</p><div class="cd"><b>💻 Peterson's solution (2 processes)</b><pre><code>flag = [False, False]; turn = 0
+<h3>Process synchronization: mutual exclusion</h3><div class="cd"><b>💻 Peterson's solution (2 processes)</b><pre><code>flag = [False, False]; turn = 0
 # Process i (j = 1 - i)
 flag[i] = True; turn = j
 while flag[j] and turn == j: pass   # busy wait
 # ---- critical section ----
 flag[i] = False</code></pre></div><key><b>📐 3 conditions</b>Mutual exclusion, Progress, Bounded waiting. Peterson satisfies all three (software only).</key>
-<p>When several processes or threads touch shared data, the result can depend on who gets the CPU when (a <b>race condition</b>). The part of the code that accesses shared data is the <b>critical section</b>. The cure is <b>mutual exclusion</b>: at most one process may be inside its critical section at any moment.</p>
+<p>Jab multiple processes/threads ek hi shared data (jaise bank balance) touch karte hain, final result timing pe depend karta hai — isse <b>race condition</b> kehte hain. Jis code segment mein shared data modify hota hai woh <b>Critical Section (CS)</b> hai, aur usse protect karne ke liye 3 golden rules chahiye: <b>Mutual Exclusion, Progress, aur Bounded Waiting</b>.</p>
 <pre>do {
     entry section      // ask permission
         critical section
@@ -6022,7 +6046,6 @@ flag[i] = False</code></pre></div><key><b>📐 3 conditions</b>Mutual exclusion,
 </div></details></article>
 <article id="os-28">
 <h3>Software solutions to the mutual exclusion problem</h3>
-<p><em>Core idea:</em> Bina special hardware instruction ke, <b>Peterson’s Algorithm</b> do variables — <code>flag[i]</code> (meri ichha hai andar jaane ki) aur <code>turn</code> (pehle tum jao) — se Mutual Exclusion, Progress, aur Bounded Waiting teeno satisfy karta hai, par CPU busy-waiting mein waste hota hai.</p>
 <p>Solutions with only ordinary instructions and shared variables, no special hardware. Look at the failures first; they explain why Peterson's design looks the way it does.</p>
 <h4>Attempt 1: strict alternation (a shared variable <code>turn</code>)</h4>
 <pre>// Process i
@@ -6055,7 +6078,6 @@ flag[i] = false;
 </article>
 <article id="os-29">
 <h3>Hardware solutions to the mutual exclusion problem</h3>
-<p><em>Core idea:</em> Modern CPUs <code>TestAndSet</code> aur <code>CompareAndSwap</code> jaisi <b>atomic instructions</b> dete hain jo read-modify-write ko ek indivisible hardware cycle mein complete karti hain — interrupt disable sirf uniprocessor pe safe hai, multicore pe atomic instructions zaroori hain.</p>
 <p><b>1. Disabling interrupts.</b> On a single CPU, a process that disables interrupts can't be preempted, so nothing else will run in its critical section. Simple, but dangerous (a user program could hog the system), doesn't work on multiprocessors (other CPUs aren't affected), and delays important interrupts. Used only inside the kernel for very short sections.</p>
 <p><b>2. Atomic instructions.</b> Special instructions that read and modify a memory word <b>as one uninterruptible operation</b>.</p>
 <pre>boolean TestAndSet(boolean *target) {   // executed ATOMICALLY
@@ -6091,8 +6113,7 @@ lock = false;</pre>
 <div class="pitfall"><b>Common trap</b><p>Atomicity provides indivisible updates, but a simple test-and-set spinlock does not automatically provide bounded waiting or fairness. Starvation is still possible.</p></div>
 </div></details></article>
 <article id="os-30">
-<h3>Semaphores</h3>
-<p><em>Core idea:</em> Semaphore ko <b>parking lot ke empty-slot counter</b> ki tarah samjho: <code>wait(S) / P(S)</code> slot leta hai (<code>S--</code>; 0 ho to wait), aur <code>signal(S) / V(S)</code> slot chhodta hai (<code>S++</code>). <b>Binary semaphore (0/1)</b> aur <b>Mutex</b> alag hain — mutex mein <i>ownership</i> hoti hai (jisne lock kiya wahi unlock karega), jabki semaphore signaling ke liye koi bhi process signal kar sakta hai.</p><div class="cd"><b>💻 Producer-Consumer</b><pre><code>mutex = Semaphore(1); empty = Semaphore(N); full = Semaphore(0)
+<h3>Semaphores</h3><div class="cd"><b>💻 Producer-Consumer</b><pre><code>mutex = Semaphore(1); empty = Semaphore(N); full = Semaphore(0)
 # Producer              # Consumer
 wait(empty)             wait(full)
 wait(mutex)             wait(mutex)
@@ -6205,7 +6226,6 @@ flag[i] = false;</pre>
 </article>
 <article id="os-32">
 <h3>Case study: the dining philosophers problem</h3>
-<p><em>Core idea:</em> 5 philosophers ek round table pe baithe hain aur unke beech 5 chopsticks hain — khaane ke liye dono chahiye. Agar sab ek saath apni left chopstick utha lein to <b>deadlock</b> ho jaata hai (circular wait!). Asymmetric picking (even/odd) ya max 4 seated allow karke circular wait toot jaata hai.</p>
 <p>Five philosophers sit at a round table, with a bowl of rice each and <b>one chopstick between each pair</b> (5 chopsticks). A philosopher alternates thinking and eating. To eat, she needs <b>both</b> neighbouring chopsticks. Two neighbours can't eat at once. It models how several processes compete for several shared resources, with deadlock and starvation risks.</p>
 <h4>Naive solution (deadlocks)</h4>
 <pre>semaphore chopstick[5] = {1,1,1,1,1};
@@ -6264,7 +6284,6 @@ test(i):    if (state[(i+4)%5] != EATING &amp;&amp; state[i] == HUNGRY &amp;&amp
 </div></details></article>
 <article id="os-33">
 <h3>Case study: the sleeping barber problem</h3>
-<p><em>Core idea:</em> Yeh classic IPC pattern hai jisme 3 semaphores milke kaam karte hain: <code>customers</code> (waiting count), <code>barbers</code> (barber ready signal), aur <code>mutex</code> (waiting chairs count ko safely update karne ke liye).</p>
 <p>A barber shop has one barber, one barber chair, and <b>N waiting chairs</b>. If there are no customers, the barber sleeps in his chair. A customer arriving: if the barber is asleep, wakes him; if the barber is busy and there is a free waiting chair, sits and waits; if all chairs are full, <b>leaves</b>. The problem is to coordinate barber and customers without races (two customers taking the same chair, the barber sleeping while someone waits).</p>
 <pre>semaphore customers = 0;   // number of waiting customers
 semaphore barber    = 0;   // barber ready to cut (signalled to a customer)
@@ -6359,7 +6378,6 @@ Customer:
 </article>
 <article id="os-37">
 <h3>Contiguous versus non-contiguous memory allocation</h3>
-<p><em>Core idea:</em> <b>Contiguous</b> mein poora process RAM ke ek hi continuous tukde mein jaata hai (simple, fast, par <i>external fragmentation</i>). <b>Non-contiguous</b> (paging/segmentation) mein process ko tukdon mein baant ke RAM ke kisi bhi free slots mein rakh dete hain — external fragmentation khatam!</p>
 <p><b>Contiguous:</b> each process occupies one single block of consecutive memory. <b>Non-contiguous:</b> a process is split into pieces (pages or segments) that can be scattered across memory.</p>
 <div class="table-scroll"><table><tr><th></th><th>Contiguous</th><th>Non-contiguous</th></tr>
 <tr><td>Layout</td><td>One continuous block</td><td>Scattered parts</td></tr>
@@ -6376,9 +6394,8 @@ Customer:
 </article>
 <article id="os-38">
 <h3>Partition management techniques</h3>
-<p><em>Core idea:</em> Fixed partitioning (MFT) mein holes ka size fix rehta hai isliye <b>internal fragmentation</b> hoti hai; Variable partitioning (MVT) mein exact fit diya jaata hai par free space bikhra reh jaata hai (<b>external fragmentation</b>). Free hole choose karne ke liye <b>First Fit</b> (fastest), <b>Best Fit</b> (smallest leftover), aur <b>Worst Fit</b> (largest leftover) use hote hain.</p>
 <h4>Fixed (static) partitions</h4>
-<p>Memory is divided at boot time into fixed partitions (equal or unequal sizes). Each process gets one partition large enough. Easy, but suffers <b>internal fragmentation</b> (the unused part inside an allocated partition) and the degree of multiprogramming is capped by the number of partitions.</p>
+<p><b>Fixed partitioning (MFT)</b> mein boot time pe RAM ko fixed slots (equal ya unequal) mein baant diya jaata hai — simple hai, par process slot se chhota ho to bachi jagah waste jaati hai (<b>internal fragmentation</b>). Iske opposite, <b>Variable partitioning (MVT)</b> exact fit deta hai par alloc/free ke baad bikhre holes (<b>external fragmentation</b>) ban jaate hain.</p>
 <h4>Variable (dynamic) partitions</h4>
 <p>Partitions are created at exactly the size a process asks for. No internal fragmentation, but over time free memory splits into scattered small <b>holes</b>: <b>external fragmentation</b> (enough total free memory but not contiguous). The 50-percent rule: for N allocated blocks, about N/2 blocks are lost to fragmentation under first fit. Remedy: <b>compaction</b> (slide all processes together to merge holes; costly, requires execution-time binding), or use non-contiguous allocation.</p>
 <h4>Placement algorithms</h4>
@@ -6425,8 +6442,7 @@ Customer:
 </article>
 <article id="os-39">
 <h3>Logical versus physical address space</h3>
-<p><em>Core idea:</em> CPU jo address generate karta hai woh <b>Logical (Virtual) address</b> hai; RAM pe actually jo cell access hota hai woh <b>Physical address</b> hai. Run-time pe <b>MMU (Memory Management Unit)</b> in dono ke beech translation karta hai.</p>
-<p>The CPU generates <b>logical (virtual) addresses</b>: what the program sees, starting from 0. The memory hardware uses <b>physical addresses</b>: real locations in RAM. The set of all logical addresses is the <b>logical address space</b>; all physical addresses form the <b>physical address space</b>. With compile-time and load-time binding they're the same; with execution-time binding they differ, and a hardware unit translates at runtime: the <b>Memory Management Unit (MMU)</b>.</p>
+<p>CPU aur program hamesha <b>logical (virtual) addresses</b> generate karte hain (0 se start hote hue), jabki RAM hardware actually <b>physical addresses</b> pe read/write karta hai. Run-time pe <b>MMU (Memory Management Unit)</b> in dono ka translation handle karta hai.</p>
 <p>The simplest MMU: a <b>relocation register</b> (base) added to every logical address, and a <b>limit register</b> to check bounds. Why this separation is valuable: (1) a process can be loaded anywhere or moved while running, (2) each process has its own private address space, (3) protection (a process can only generate addresses in its own space), (4) makes virtual memory possible.</p>
 <div class="table-scroll"><table><tr><th>Logical address</th><th>Physical address</th></tr>
 <tr><td>Generated by the CPU</td><td>Seen by the memory unit</td></tr>
@@ -6446,7 +6462,6 @@ Customer:
 </aside></article>
 <article id="os-40">
 <h3>Swapping</h3>
-<p><em>Core idea:</em> Jab RAM full ho jaaye, OS kam-active process ko temporary disk (backing store/swap space) pe bhej deta hai (<b>swap-out</b>) aur zaroorat padne pe wapas laata hai (<b>swap-in</b>) — isse degree of multiprogramming badhti hai par disk transfer ka heavy cost lagta hai.</p>
 <p><b>Swapping</b> temporarily moves a process out of main memory to a fast <b>backing store</b> (disk/SSD) and brings it back later, so the total memory demand of all processes can exceed physical memory. It is done by the medium-term scheduler. Swap out (roll out) a lower-priority or blocked process to let a higher-priority one in (<b>roll out, roll in</b>).</p>
 <ul class="b">
 <li>The backing store must be fast and large enough to hold copies of memory images of all processes.</li>
@@ -6461,8 +6476,7 @@ Customer:
 </article>
 <article id="os-41">
 <h3>Paging</h3>
-<p><em>Core idea:</em> Paging process ko fixed-size <b>pages</b> mein aur RAM ko same-size <b>frames</b> mein todta hai. Page Table <code>(page p → frame f)</code> map karta hai, offset <code>d</code> unchanged rehta hai. Kyunki har access mein 2 RAM reads lagte (page table + data), isliye <b>TLB</b> (fast associative cache) lagaya jaata hai.</p>
-<div class="core-box"><b>💎 Core OS Mastery · EMAT (Effective Memory Access Time) Formula</b><p>If TLB hit ratio = <i>h</i>, TLB lookup = <i>c</i>, RAM access = <i>m</i>:<br/><code>EMAT = h(c + m) + (1 − h)(c + 2m) = c + (2 − h)m</code>.<br/><i>Multi-level Page Tables</i> exist because a 32-bit or 64-bit flat page table would consume MBs/GBs per process!</p></div><figure class="dg"><svg role="img" viewbox="0 0 640 190"><defs><marker id="os-mh-3" markerheight="7" markerwidth="7" orient="auto" refx="8" refy="5" viewbox="0 0 10 10"><path class="ah" d="M0 0L10 5L0 10z"></path></marker></defs><rect class="nb" height="40" rx="8" width="130" x="30" y="30"></rect><text text-anchor="middle" x="95.0" y="55.0">Logical addr: p | d</text><rect class="ng" height="150" rx="8" width="120" x="240" y="20"></rect><text text-anchor="middle" x="300.0" y="100.0">Page Table</text><text class="sm" text-anchor="middle" x="300" y="60">p0 → f5</text><text class="sm" text-anchor="middle" x="300" y="90">p1 → f2</text><text class="sm" text-anchor="middle" x="300" y="120">p2 → f7</text><rect class="nb" height="150" rx="8" width="130" x="470" y="20"></rect><text text-anchor="middle" x="535.0" y="100.0">Physical RAM</text><text class="sm" text-anchor="middle" x="535" y="100">frame f | d</text><line class="ar" marker-end="url(#os-mh-3)" x1="160" x2="240" y1="50" y2="50"></line><line class="ar" marker-end="url(#os-mh-3)" x1="360" x2="470" y1="95" y2="95"></line></svg><figcaption>Page number se frame number nikalo, offset d same rehta hai.</figcaption></figure><key><b>📐 Address translation</b>Page size = 2<sup>d</sup>. Logical address = (p, d). Physical = frame(p) × page_size + d.<br/>Pages = Process size / Page size. Page table size = pages × entry size.<br/>EAT (with TLB) = h×(t+m) + (1−h)×(t+2m)  [t=TLB, m=memory time, h=hit ratio]<br/>Page-fault EAT = (1−p)×m + p×fault_time.</key>
+<div class="core-box"><b>💎 Core OS Mastery · EMAT (Effective Memory Access Time) Formula</b><p>If TLB hit ratio = <i>h</i>, TLB lookup = <i>c</i>, RAM access = <i>m</i>:<br/><code>EMAT = h(c + m) + (1 − h)(c + 2m) = c + (2 − h)m</code>.<br/><i>Multi-level Page Tables</i> exist because a 32-bit or 64-bit flat page table would consume MBs/GBs per process!</p></div><key><b>📐 Address translation</b>Page size = 2<sup>d</sup>. Logical address = (p, d). Physical = frame(p) × page_size + d.<br/>Pages = Process size / Page size. Page table size = pages × entry size.<br/>EAT (with TLB) = h×(t+m) + (1−h)×(t+2m)  [t=TLB, m=memory time, h=hit ratio]<br/>Page-fault EAT = (1−p)×m + p×fault_time.</key>
 <p>Paging cuts <b>physical memory into fixed-size blocks called frames</b>, and <b>logical memory into blocks of the same size called pages</b>. Any page can go in any free frame, so a process needn't be contiguous: <b>no external fragmentation</b>. A <b>page table</b> (one per process) maps page number → frame number.</p>
 <p>A logical address (m bits) splits into <b>page number p</b> (high bits) and <b>offset d</b> (low bits, n bits for a page size of 2ⁿ). Physical address = frame number × page size + offset.</p>
 <ul class="b">
@@ -6523,8 +6537,7 @@ Customer:
 </article>
 <article id="os-42">
 <h3>Segmentation</h3>
-<p><em>Core idea:</em> Paging hardware ki nazar se fixed tukde karta hai; <b>Segmentation</b> programmer ki nazar se logical tukde karta hai — <code>code</code>, <code>stack</code>, <code>heap</code>, <code>data</code> alag-alag variable-size segments mein! Translation: agar <code>offset d &lt; limit</code> hai to <code>PA = base + d</code>, warna <b>Segmentation Fault (trap)</b>.</p>
-<p>Segmentation divides a program into <b>logical units of varying length</b>: main program, each function, stack, heap, symbol table, array. That's how programmers think, so it matches the <b>user's view</b> of memory. A logical address is a pair <b>(segment number s, offset d)</b>. The <b>segment table</b> has an entry per segment: <b>base</b> (starting physical address) and <b>limit</b> (length). Translation: if d &lt; limit[s], physical = base[s] + d; else trap.</p>
+<p>Paging fixed tukde blind kaatta hai, par <b>Segmentation</b> program ko programmer ki nazar se <b>variable-size logical units</b> mein todta hai (main code, functions, stack, heap, arrays). Har address <code>(s, d)</code> pe check hota hai ki <code>d &lt; limit[s]</code> ho — warna hardware <b>Segmentation Fault (trap)</b> maarta hai.</p>
 <ul class="b">
 <li><b>Pros:</b> matches program structure, easy sharing and protection per segment (code segment read-only, data segment writable), segments can grow (stack).</li>
 <li><b>Cons:</b> <b>external fragmentation</b> (variable sizes → holes), allocation needs placement algorithms, compaction.</li>
@@ -6572,8 +6585,7 @@ Customer:
 </article>
 <article id="os-44">
 <h3>Virtual memory</h3>
-<p><em>Core idea:</em> Virtual memory ka magic yeh hai ki program poora RAM mein hona zaroori nahi — jitne pages abhi execute ho rahe hain sirf woh RAM mein rehte hain, baaki disk pe. Isse 16 GB ka game bhi 8 GB RAM pe chal sakta hai!</p>
-<p><b>Virtual memory</b> separates the <b>logical memory the programmer sees</b> from the <b>physical memory available</b>, allowing a process to run even when only part of it is in RAM. The rest stays on disk and comes in when needed. So the program can be larger than physical memory, and the logical address space can be enormous (e.g. 2⁶⁴ bytes) compared to RAM.</p>
+<p><b>Virtual memory</b> programmer ko dikhne wali <b>logical memory</b> ko actual <b>physical RAM</b> se alag kar deti hai — sirf active pages RAM mein rehte hain aur baaki disk pe. Isi magic se 16 GB ka program bhi 8 GB RAM pe smoothly chal sakta hai!</p>
 <p><b>Why it works:</b> locality of reference. At any moment a program uses only a small portion of its code and data. Many routines (error handlers) are rarely used, and arrays are often declared larger than needed.</p>
 <p><b>Benefits:</b> programs not bounded by RAM size; more processes in memory at once (higher CPU utilization); less I/O to start a program; simpler programming; sharing of pages (shared libraries, copy-on-write for <code>fork</code>).</p>
 <p>It's implemented with <b>demand paging</b> (usual) or demand segmentation. Costs: complexity, page-fault overhead, and the risk of thrashing.</p>
@@ -6584,8 +6596,7 @@ Customer:
 </article>
 <article id="os-45">
 <h3>Demand paging</h3>
-<p><em>Core idea:</em> Demand paging ek <b>lazy loader</b> hai: "jab maango tab RAM mein laao." Har PTE mein ek <b>Valid–Invalid bit</b> hota hai; invalid page access karne pe <b>Page Fault</b> trap fire hota hai aur OS disk se woh page RAM mein load karke instruction restart karta hai.</p>
-<p>Load a page into memory <b>only when it's actually referenced</b> (a "lazy swapper", or pager). <b>Pure demand paging</b> starts a process with <i>no</i> pages in memory. The page table has a <b>valid-invalid bit</b>: valid = page is in memory; invalid = not in memory (or illegal address).</p>
+<p><b>Demand paging</b> ek <b>lazy loader</b> hai: page ko RAM mein tabhi laaya jaata hai jab woh actually access ho. <b>Pure demand paging</b> process ko zero pages se start karta hai — invalid PTE bit milte hi <b>Page Fault trap</b> fire hota hai aur OS disk se page load karke instruction restart karta hai.</p>
 <h4>Page fault handling</h4>
 <ol class="b">
 <li>The process references a page marked invalid: hardware traps to the OS (<b>page fault</b>).</li>
@@ -6640,8 +6651,7 @@ Customer:
 <div class="related"><b>Connect this to</b><div><a href="#os-46">Page replacement</a><a href="#os-47">Page-replacement algorithms</a><a href="#os-48">Performance of demand paging</a><a href="#os-49">Thrashing</a></div></div>
 </aside></article>
 <article id="os-47">
-<h3>Page-replacement algorithms</h3>
-<p><em>Core idea:</em> Jab RAM ke saare frames bhare hon aur naya page aaye, kisko bahar nikaalein? <b>FIFO</b> sabse purane ko (risk: <i>Belady’s Anomaly</i>!), <b>Optimal</b> usko jo future mein sabse late aaye (theoretical benchmark), aur <b>LRU</b> usko jo past mein sabse lambe time se use nahi hua (best practical approximation).</p><aside class="intuition-panel"><div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Read this before memorising the steps</span></div><div class="mental-model"><b>Intuition</b><p>A page fault occurs when the referenced page is not in memory. If all frames are occupied, the OS must choose a victim page. The policies differ only in the evidence they use: FIFO uses arrival age, LRU uses recent past, and OPT uses the future as an ideal benchmark.</p></div><div class="walkthrough"><b>Follow one example / trace</b><ol><li>Start with all frames empty.</li><li>Read the reference string left to right.</li><li>If the page is already present, mark a hit and update recency for LRU.</li><li>If absent, count a fault; use a free frame or choose a victim by the policy.</li><li>For FIFO, victim is the oldest loaded page; for LRU, the least recently used page; for OPT, the page whose next use is farthest away.</li></ol><p>FIFO can show Belady’s anomaly: more frames can sometimes produce more faults. LRU and OPT are stack algorithms and do not have that anomaly.</p></div><div class="pitfall"><b>Common trap</b><p>Do not update FIFO order on a hit; FIFO order tracks load time. LRU order does change on every reference. OPT is not implementable in a live OS because it needs future references.</p></div><div class="related"><b>Connect this to</b><div><a href="#os-41">Paging</a><a href="#os-45">Demand paging</a><a href="#os-49">Thrashing</a></div></div></aside>
+<h3>Page-replacement algorithms</h3><aside class="intuition-panel"><div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Read this before memorising the steps</span></div><div class="mental-model"><b>Intuition</b><p>A page fault occurs when the referenced page is not in memory. If all frames are occupied, the OS must choose a victim page. The policies differ only in the evidence they use: FIFO uses arrival age, LRU uses recent past, and OPT uses the future as an ideal benchmark.</p></div><div class="walkthrough"><b>Follow one example / trace</b><ol><li>Start with all frames empty.</li><li>Read the reference string left to right.</li><li>If the page is already present, mark a hit and update recency for LRU.</li><li>If absent, count a fault; use a free frame or choose a victim by the policy.</li><li>For FIFO, victim is the oldest loaded page; for LRU, the least recently used page; for OPT, the page whose next use is farthest away.</li></ol><p>FIFO can show Belady’s anomaly: more frames can sometimes produce more faults. LRU and OPT are stack algorithms and do not have that anomaly.</p></div><div class="pitfall"><b>Common trap</b><p>Do not update FIFO order on a hit; FIFO order tracks load time. LRU order does change on every reference. OPT is not implementable in a live OS because it needs future references.</p></div><div class="related"><b>Connect this to</b><div><a href="#os-41">Paging</a><a href="#os-45">Demand paging</a><a href="#os-49">Thrashing</a></div></div></aside>
 <p>Reference string: <code>7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1</code> with <b>3 frames</b>.</p>
 <h4>1. FIFO</h4>
 <p>Replace the page that has been in memory the longest. Simple (a queue), but may evict a heavily used page, and suffers from <b>Belady's anomaly</b>.</p>
@@ -6717,8 +6727,7 @@ for (i = 0; i &lt; 1024; i++) for (j = 0; j &lt; 1024; j++) A[i][j] = 0;   // ro
 </article>
 <article id="os-49">
 <h3>Thrashing</h3>
-<p><em>Core idea:</em> Jab bahut saare processes ko kam frames milte hain, woh apna poora time execute karne ke bajay <b>pages swap-in / swap-out</b> karne mein laga dete hain — CPU utilization sudden drop ho jaata hai! Working-Set model aur Page-Fault Frequency (PFF) se isse control karte hain.</p>
-<p><b>Thrashing</b> happens when a process (or the whole system) spends <b>more time paging than executing</b>. If a process doesn't have enough frames for its active pages (its <b>locality</b>), it faults, replaces a page it'll need immediately, faults again, and so on.</p>
+<p><b>Thrashing</b> tab hoti hai jab process ya system actual execution se zyada time <b>pages swap-in / swap-out</b> karne mein laga deta hai. Frames kam hone se page faults explode ho jaate hain aur CPU utilization achanak gir jaata hai — Working-Set model ya Page-Fault Frequency (PFF) se isse control karte hain.</p>
 <p><b>How a system spirals:</b> CPU utilization drops (processes wait for the paging device) → the OS thinks the CPU is underused and admits more processes → each has even fewer frames → even more faults → utilization falls further. Plot CPU utilization against the degree of multiprogramming: it rises, peaks, then collapses.</p>
 <h4>Prevention and cure</h4>
 <ul class="b">
@@ -6757,8 +6766,7 @@ for (i = 0; i &lt; 1024; i++) for (j = 0; j &lt; 1024; j++) A[i][j] = 0;   // ro
 <article id="os-52"><h3>Unit I checkpoint · Process scheduling calculation template</h3><p>For a scheduling numerical, draw the Gantt chart first. Then calculate each process separately.</p><ul class="b"><li><b>Completion time (CT):</b> time at which the process finishes.</li><li><b>Turnaround time (TAT):</b> <code>CT − Arrival Time</code>.</li><li><b>Waiting time (WT):</b> <code>TAT − Burst Time</code>.</li><li><b>Response time:</b> first CPU start − arrival time.</li></ul><ex><b>Mini example · FCFS</b><p>P1 arrives at 0 with burst 4; P2 arrives at 1 with burst 3. Gantt chart: P1 [0–4], P2 [4–7]. CTs are 4 and 7; TATs are 4 and 6; WTs are 0 and 3. Average WT = 1.5 time units.</p></ex><tip><b>Common mistakes</b><p>Do not calculate waiting time as completion minus burst unless arrival time is zero. For Round Robin, include context-switch overhead only when the question specifies it.</p></tip></article>
 <article id="os-53"><h3>Unit II checkpoint · Synchronization and memory revision</h3><div class="table-scroll"><table><tr><th>Topic</th><th>What to verify</th></tr><tr><td>Critical section</td><td>Mutual exclusion, progress and bounded waiting.</td></tr><tr><td>Semaphore</td><td><code>wait(P)</code> decrements/blocks; <code>signal(V)</code> increments/wakes a waiter (conceptual definition).</td></tr><tr><td>Paging</td><td>Page number indexes the page table; offset is preserved. Physical address = frame base + offset.</td></tr><tr><td>Page fault</td><td>Occurs when the referenced page is not currently resident; OS brings it in and updates tables.</td></tr><tr><td>Replacement</td><td>FIFO uses arrival order; LRU uses recent history; Optimal uses future references and is a benchmark.</td></tr><tr><td>Thrashing</td><td>Excessive paging leaves too little time for useful CPU execution.</td></tr></table></div><tip><b>Common mistakes</b><p>A semaphore is not simply a Boolean lock. Internal fragmentation is wasted space inside an allocated block; external fragmentation is free memory split into small non-contiguous holes.</p></tip></article>
 <h2 class="unit" id="os-unit-3">Unit III · Deadlocks and device management</h2><div class="unit-route" id="v8-guide-os-u3"><div class="ur-top"><span>UNIT 3 · READING ROUTE</span><span>Start with the model, then test it</span></div><p class="ur-lead">This unit studies two scarce resources: reusable system resources and disk service time. Deadlock theory explains unsafe resource dependencies; disk scheduling decides which pending I/O request to serve next.</p><ol><li>A resource-allocation graph shows who holds and who waits for resources.</li><li>Prevention removes a necessary condition; avoidance checks whether the next allocation preserves a safe completion order.</li><li>Detection/recovery handles deadlocks that were allowed to arise; disk algorithms reduce head movement and service delay.</li></ol><p class="ur-takeaway"><b>Connect the ideas:</b> Safe does not mean “no process is waiting”; it means there exists at least one order in which every process can finish with the available resources plus releases from earlier finishes.</p></div>
-<article id="os-54"><h3>Deadlock: resource concepts, examples and necessary conditions</h3>
-<p><em>Core idea:</em> Deadlock ek <b>permanent traffic jam</b> hai — P1 ko chahiye P2 ka resource aur P2 ko P1 ka, dono forever wait karte rehte hain. Isko hone ke liye Coffman ki chaaron conditions <b>ek saath</b> true honi chahiye: <i>Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait</i>.</p><p>A <b>deadlock</b> is a situation in which a set of processes is permanently blocked because each is waiting for a resource or event that can be provided only by another process in the set.</p><p>Resources may be reusable (CPU, memory blocks, files, devices) or consumable (messages, signals). A resource-allocation graph uses process nodes, resource nodes, request edges and assignment edges to show who is waiting for or holding each resource.</p><p>The four Coffman conditions must all hold for deadlock to be possible:</p><ol class="b"><li><b>Mutual exclusion:</b> at least one resource is non-shareable.</li><li><b>Hold and wait:</b> a process holds resources while requesting more.</li><li><b>No preemption:</b> resources cannot be forcibly taken away.</li><li><b>Circular wait:</b> a cycle of processes exists, each waiting for a resource held by the next.</li></ol><p>Breaking any one of these necessary conditions prevents deadlock.</p>
+<article id="os-54"><h3>Deadlock: resource concepts, examples and necessary conditions</h3><p><b>Deadlock</b> ek permanent traffic jam hai jisme processes ka ek set forever blocked rehta hai kyunki har process kisi doosre process ka resource pakde hue uske resource ka wait kar raha hota hai. Deadlock hone ke liye Coffman ki chaaron conditions <b>simultaneously</b> hold karni chahiye: <i>Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait</i>.</p><p>Resources may be reusable (CPU, memory blocks, files, devices) or consumable (messages, signals). A resource-allocation graph uses process nodes, resource nodes, request edges and assignment edges to show who is waiting for or holding each resource.</p><p>The four Coffman conditions must all hold for deadlock to be possible:</p><ol class="b"><li><b>Mutual exclusion:</b> at least one resource is non-shareable.</li><li><b>Hold and wait:</b> a process holds resources while requesting more.</li><li><b>No preemption:</b> resources cannot be forcibly taken away.</li><li><b>Circular wait:</b> a cycle of processes exists, each waiting for a resource held by the next.</li></ol><p>Breaking any one of these necessary conditions prevents deadlock.</p>
 <figure class="dg excali"><svg viewBox="0 0 680 165" role="img" aria-label="Resource Allocation Graph Single vs Multi Instance">
   <defs><marker id="os-ar11" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="currentColor"/></marker></defs>
   <rect class="ex-red" x="15" y="14" width="315" height="138" rx="10"/>
@@ -6800,7 +6808,6 @@ for (i = 0; i &lt; 1024; i++) for (j = 0; j &lt; 1024; j++) A[i][j] = 0;   // ro
 </table></div>
 </article>
 <article id="os-55"><h3>Deadlock prevention and avoidance</h3>
-<p><em>Core idea:</em> <b>Prevention</b> pehle hi 4 mein se kisi 1 condition ko tod deta hai (no deadlock possible, par resource utilization kam). <b>Avoidance (Banker’s)</b> har allocation se pehle check karta hai: "kya yeh dene ke baad bhi koi safe sequence bachega?"</p>
 <figure class="dg excali"><svg viewBox="0 0 680 120" role="img" aria-label="Deadlock Handling Strategies">
   <rect class="ex-red" x="12" y="22" width="152" height="74" rx="9"/>
   <text x="88" y="47" text-anchor="middle" font-weight="700" font-size="12">Prevention</text>
@@ -6819,33 +6826,13 @@ for (i = 0; i &lt; 1024; i++) for (j = 0; j &lt; 1024; j++) A[i][j] = 0;   // ro
   <text x="592" y="66" text-anchor="middle" font-size="10">Pretend it never</text>
   <text x="592" y="82" text-anchor="middle" font-size="9.5">happens (Linux/Win)</text>
 </svg><figcaption>Comparison of the four deadlock handling paradigms from strictest (left) to practical default (right).</figcaption></figure>
-<aside class="intuition-panel"><div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Read this before memorising the steps</span></div><div class="mental-model"><b>Intuition</b><p>Deadlock prevention changes the rules so at least one necessary Coffman condition can never hold. Avoidance allows the conditions in principle but checks each allocation so the system stays in a safe state. Detection allows deadlock to occur and looks for it afterwards.</p></div><div class="walkthrough"><b>Follow one example / trace</b><p>Map the four conditions to the strategy: mutual exclusion → make a resource sharable where possible; hold-and-wait → request all resources together or release before requesting more; no preemption → preempt suitable resources; circular wait → impose a global resource ordering. Banker’s algorithm is an avoidance method because it tests whether a proposed grant keeps a safe sequence available.</p></div><div class="pitfall"><b>Common trap</b><p>Avoidance requires maximum resource claims in advance. Prevention can be simpler but may reduce utilisation or impose restrictive resource-use rules.</p></div><div class="related"><b>Connect this to</b><div><a href="#os-54">Deadlock: resource concepts, examples and necessary conditions</a><a href="#os-56">Banker’s algorithm: safety and resource-request tests</a><a href="#os-57">Deadlock detection and recovery</a></div></div></aside><p><b>Prevention</b> designs the system so that at least one Coffman condition cannot hold. Examples: make resources sharable where possible; require a process to request all resources at once (break hold-and-wait); allow preemption for suitable resources; impose a total order on resource types (break circular wait).</p><p><b>Avoidance</b> examines each request and grants it only if the resulting state remains safe. The system must know maximum resource claims in advance. A <b>safe state</b> has at least one sequence in which every process can obtain its remaining resources, finish, and release what it holds.</p><p>Prevention is restrictive and structural; avoidance is dynamic and depends on current allocation and maximum claims. An unsafe state is not necessarily already deadlocked, but it may lead to deadlock.</p><details class="guided-detail" id="v8-deep-os-u3-40"><summary><span>Work through the logic</span><small>Optional deeper read · worked reasoning</small></summary><div class="gd-body"><h4>Prevention changes the rules; avoidance checks each proposed allocation</h4>
+<aside class="intuition-panel"><div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Read this before memorising the steps</span></div><div class="mental-model"><b>Intuition</b><p><b>Deadlock prevention</b> rules aise badal deta hai ki Coffman ki 4 conditions mein se kam se kam ek kabhi true hi na ho (zero deadlock, par utilization kam). <b>Avoidance (Banker’s)</b> conditions allow karta hai par har allocation se pehle check karta hai: <i>"kya system abhi bhi safe state mein rahega?"</i></p></div><div class="walkthrough"><b>Follow one example / trace</b><p>Map the four conditions to the strategy: mutual exclusion → make a resource sharable where possible; hold-and-wait → request all resources together or release before requesting more; no preemption → preempt suitable resources; circular wait → impose a global resource ordering. Banker’s algorithm is an avoidance method because it tests whether a proposed grant keeps a safe sequence available.</p></div><div class="pitfall"><b>Common trap</b><p>Avoidance requires maximum resource claims in advance. Prevention can be simpler but may reduce utilisation or impose restrictive resource-use rules.</p></div><div class="related"><b>Connect this to</b><div><a href="#os-54">Deadlock: resource concepts, examples and necessary conditions</a><a href="#os-56">Banker’s algorithm: safety and resource-request tests</a><a href="#os-57">Deadlock detection and recovery</a></div></div></aside><p><b>Prevention</b> designs the system so that at least one Coffman condition cannot hold. Examples: make resources sharable where possible; require a process to request all resources at once (break hold-and-wait); allow preemption for suitable resources; impose a total order on resource types (break circular wait).</p><p><b>Avoidance</b> examines each request and grants it only if the resulting state remains safe. The system must know maximum resource claims in advance. A <b>safe state</b> has at least one sequence in which every process can obtain its remaining resources, finish, and release what it holds.</p><p>Prevention is restrictive and structural; avoidance is dynamic and depends on current allocation and maximum claims. An unsafe state is not necessarily already deadlocked, but it may lead to deadlock.</p><details class="guided-detail" id="v8-deep-os-u3-40"><summary><span>Work through the logic</span><small>Optional deeper read · worked reasoning</small></summary><div class="gd-body"><h4>Prevention changes the rules; avoidance checks each proposed allocation</h4>
 <table><tr><th>Strategy</th><th>Core idea</th><th>Typical method</th></tr><tr><td>Prevention</td><td>Guarantee one Coffman condition can never hold.</td><td>Impose a global resource order to break circular wait; request all resources at once to break hold-and-wait (may reduce utilisation).</td></tr><tr><td>Avoidance</td><td>Grant a request only if the resulting state is safe.</td><td>Banker’s algorithm uses maximum claims and current allocation.</td></tr><tr><td>Detection/recovery</td><td>Allow allocation, periodically determine whether deadlock exists, then recover.</td><td>Wait-for graph or matrix-based detection; abort/preempt/rollback.</td></tr></table>
 <h4>Safe, unsafe and deadlocked are not synonyms</h4>
 <p>A safe state has at least one safe sequence: an order in which each process can obtain its remaining maximum need from currently available resources plus resources released by completed earlier processes. An unsafe state has no such guaranteed sequence. It is not necessarily already deadlocked; it means the OS can no longer guarantee avoidance using the declared maximum claims.</p>
 <p>Avoidance requires credible maximum demand information. Prevention does not need to predict the future request vector in the same way, but can be conservative and waste resources.</p>
 <div class="pitfall"><b>Common trap</b><p>“Unsafe means deadlocked” is false. Unsafe means a deadlock may become unavoidable under some future requests; processes may still be able to finish from the current state.</p></div></div></details></article>
 <article id="os-56"><h3>Banker’s algorithm: safety and resource-request tests</h3>
-<figure class="dg excali"><svg viewBox="0 0 680 120" role="img" aria-label="Bankers Safety Loop">
-  <defs><marker id="os-ar12" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7z" fill="currentColor"/></marker></defs>
-  <rect class="ex-purple" x="15" y="28" width="135" height="58" rx="9"/>
-  <text x="82" y="51" text-anchor="middle" font-weight="700" font-size="11.5">1. Need Matrix</text>
-  <text x="82" y="69" text-anchor="middle" font-size="10">Max − Allocation</text>
-  <rect class="ex-blue" x="178" y="28" width="135" height="58" rx="9"/>
-  <text x="245" y="51" text-anchor="middle" font-weight="700" font-size="11.5">2. Init Work</text>
-  <text x="245" y="69" text-anchor="middle" font-size="10">Work = Available</text>
-  <rect class="ex-amber" x="341" y="28" width="145" height="58" rx="9"/>
-  <text x="413" y="51" text-anchor="middle" font-weight="700" font-size="11.5">3. Find Pᵢ</text>
-  <text x="413" y="69" text-anchor="middle" font-size="10">Needᵢ ≤ Work (all cols!)</text>
-  <rect class="ex-green" x="514" y="28" width="150" height="58" rx="9"/>
-  <text x="589" y="51" text-anchor="middle" font-weight="700" font-size="11.5">4. Release Pᵢ</text>
-  <text x="589" y="69" text-anchor="middle" font-size="10">Work += Allocᵢ, Done</text>
-  <path class="ex-arr" d="M150 57 L176 57" marker-end="url(#os-ar12)"/>
-  <path class="ex-arr" d="M313 57 L339 57" marker-end="url(#os-ar12)"/>
-  <path class="ex-arr" d="M486 57 L512 57" marker-end="url(#os-ar12)"/>
-  <path class="ex-dash" d="M589 86 L589 108 L413 108 L413 88"/>
-  <text x="500" y="103" text-anchor="middle" font-size="10">repeat until all Finish = true → SAFE!</text>
-</svg><figcaption>Banker's Safety Test: component-wise comparison across every resource type (A, B, C).</figcaption></figure>
 <aside class="intuition-panel"><div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Read this before memorising the steps</span></div><div class="mental-model"><b>Intuition</b><p>Banker’s algorithm asks whether granting a request leaves the system with at least one safe completion order. A safe sequence is a proof: each process can finish with currently available resources plus resources released by earlier processes in that sequence.</p></div><div class="walkthrough"><b>Follow one example / trace</b><ol><li>Calculate <code>Need = Max − Allocation</code> for every process.</li><li>Set <code>Work = Available</code> and all Finish=false.</li><li>Find an unfinished process whose entire Need row is ≤ Work component-wise.</li><li>Assume it finishes; add its Allocation row to Work and mark it finished.</li><li>Repeat. If all finish, record the safe sequence. Otherwise the state is unsafe.</li></ol><p>For a new request, check Request ≤ Need, then Request ≤ Available, pretend to allocate, and rerun the safety test. Grant only if the resulting state is safe.</p></div><div class="pitfall"><b>Common trap</b><p>Unsafe does not mean deadlocked right now. It means the system cannot prove that every process can still finish under the declared maximum claims.</p></div><div class="related"><b>Connect this to</b><div><a href="#os-54">Deadlock: resource concepts, examples and necessary conditions</a><a href="#os-55">Deadlock prevention and avoidance</a><a href="#os-57">Deadlock detection and recovery</a></div></div></aside><p>For n processes and m resource types, maintain Available, Max, Allocation and Need, where <code>Need = Max − Allocation</code>.</p><ol class="b"><li>Set <code>Work = Available</code>; set Finish[i]=false for each process.</li><li>Find an unfinished process i with <code>Need[i] ≤ Work</code> component-wise.</li><li>Assume it finishes: set <code>Work = Work + Allocation[i]</code>; mark Finish[i]=true.</li><li>Repeat. If all processes can finish, the state is safe; otherwise it is unsafe.</li></ol><p>For a request by process i: check <code>Request[i] ≤ Need[i]</code>, then <code>Request[i] ≤ Available</code>. Temporarily allocate and run the safety test. Grant only if safe.</p><ex><b>How to present a numerical</b><p>Show the Need matrix first. Then write the Work vector at each step and list the process that can finish. Update Work by adding that process's Allocation row. End with a safe sequence or state that no eligible process exists.</p></ex><div class="dd"><h4>Solved: safety and request test (5 processes, resources A, B, C)</h4><div class="table-scroll"><table><tr><th></th><th>Allocation</th><th>Max</th><th>Need = Max − Alloc</th></tr><tr><td>P0</td><td>0 1 0</td><td>7 5 3</td><td>7 4 3</td></tr><tr><td>P1</td><td>2 0 0</td><td>3 2 2</td><td>1 2 2</td></tr><tr><td>P2</td><td>3 0 2</td><td>9 0 2</td><td>6 0 0</td></tr><tr><td>P3</td><td>2 1 1</td><td>2 2 2</td><td>0 1 1</td></tr><tr><td>P4</td><td>0 0 2</td><td>4 3 3</td><td>4 3 1</td></tr></table></div><p>Available = (3,3,2). <b>Safety:</b> Work = 332 → P1 (122 ≤ 332) → 532 → P3 → 743 → P4 → 745 → P2 → 1047 → P0 → 1057. Safe sequence <b>⟨P1, P3, P4, P2, P0⟩</b>.</p><sol><b>Request: P1 asks (1,0,2)</b><p>Check Request ≤ Need (122 ✓) and Request ≤ Available (332 ✓). Pretend to allocate: Available = 230, Alloc P1 = 302, Need P1 = 020. Run the safety test again: ⟨P1, P3, P4, P0, P2⟩ works, so the state is safe and the request is <b>granted</b>.</p></sol></div><aside class="intuition-panel">
 <div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Banker’s algorithm: a safe sequence is a constructive proof</span></div>
 <div class="mental-model"><b>Intuition</b><p>First compute <code>Need=Max−Allocation</code>. Set <code>Work=Available</code>. Find an unfinished process whose entire Need vector is ≤ Work. Pretend it finishes, then add its Allocation back to Work. Repeat. If all processes can finish, the state is safe; the recorded order is the proof. If no unfinished process fits before all finish, the state is unsafe.</p></div>
@@ -6871,7 +6858,6 @@ for (i = 0; i &lt; 1024; i++) for (j = 0; j &lt; 1024; j++) A[i][j] = 0;   // ro
 <p>Recovery policy must consider starvation: repeatedly choosing the same low-priority process as victim can prevent it from ever finishing.</p>
 <div class="pitfall"><b>Common trap</b><p>Deadlock detection is not the same as Banker’s avoidance. Detection looks for an existing deadlock after allocations; avoidance tests a proposed allocation against a safe-state condition before committing it.</p></div></div></details></article>
 <article id="os-58"><h3>Disk scheduling strategies</h3>
-<p><em>Core idea:</em> HDD mein sabse bada bottleneck read/write head ka cylinder-to-cylinder movement (<b>seek time</b>) hai. <b>FCFS</b> order follow karta hai, <b>SSTF</b> nearest request leta hai (risk: starvation), aur <b>SCAN/C-SCAN/LOOK/C-LOOK</b> elevator ki tarah sweeps karke total seek time aur starvation dono kam karte hain.</p>
 <figure class="dg excali"><svg viewBox="0 0 680 155" role="img" aria-label="HDD Platter Track Sector Cylinder Geometry">
   <circle class="ex-blue" cx="135" cy="80" r="62"/>
   <circle class="ex-amber" cx="135" cy="80" r="44"/>
@@ -7009,39 +6995,6 @@ for (i = 0; i &lt; 1024; i++) for (j = 0; j &lt; 1024; j++) A[i][j] = 0;   // ro
 </svg><figcaption>Each file system layer isolates metadata management from physical disk geometry.</figcaption></figure>
 </article>
 <article id="os-62"><h3>File allocation strategies: contiguous, linked and indexed</h3>
-<p><em>Core idea:</em> File ke blocks disk pe kaise rakhein? <b>Contiguous</b> (sequential + random fast, par external frag + growth hard), <b>Linked</b> (no frag + easy growth, par random access slow + pointer waste), <b>Indexed</b> (index block ke through fast random access + no external frag!).</p>
-<figure class="dg excali"><svg viewBox="0 0 680 155" role="img" aria-label="Contiguous vs Linked vs Indexed Allocation">
-  <rect class="ex-blue" x="15" y="18" width="205" height="118" rx="9"/>
-  <text x="117" y="38" text-anchor="middle" font-weight="700" font-size="12">Contiguous</text>
-  <rect class="ex-green" x="30" y="52" width="42" height="28" rx="4"/><text x="51" y="70" text-anchor="middle" font-size="10.5" font-weight="700">B4</text>
-  <rect class="ex-green" x="75" y="52" width="42" height="28" rx="4"/><text x="96" y="70" text-anchor="middle" font-size="10.5" font-weight="700">B5</text>
-  <rect class="ex-green" x="120" y="52" width="42" height="28" rx="4"/><text x="141" y="70" text-anchor="middle" font-size="10.5" font-weight="700">B6</text>
-  <rect class="ex-green" x="165" y="52" width="42" height="28" rx="4"/><text x="186" y="70" text-anchor="middle" font-size="10.5" font-weight="700">B7</text>
-  <text x="117" y="102" text-anchor="middle" font-size="10">Dir: (start=4, len=4)</text>
-  <text x="117" y="120" text-anchor="middle" font-size="9.5" font-weight="700">O(1) random · Ext. frag.!</text>
-
-  <rect class="ex-amber" x="237" y="18" width="205" height="118" rx="9"/>
-  <text x="339" y="38" text-anchor="middle" font-weight="700" font-size="12">Linked</text>
-  <rect class="ex-green" x="252" y="52" width="40" height="28" rx="4"/><text x="272" y="70" text-anchor="middle" font-size="10" font-weight="700">B2</text>
-  <text x="303" y="70" font-size="13" font-weight="700">→</text>
-  <rect class="ex-green" x="318" y="52" width="40" height="28" rx="4"/><text x="338" y="70" text-anchor="middle" font-size="10" font-weight="700">B9</text>
-  <text x="369" y="70" font-size="13" font-weight="700">→</text>
-  <rect class="ex-green" x="384" y="52" width="40" height="28" rx="4"/><text x="404" y="70" text-anchor="middle" font-size="10" font-weight="700">B14</text>
-  <text x="339" y="102" text-anchor="middle" font-size="10">Dir: (head=2, tail=14)</text>
-  <text x="339" y="120" text-anchor="middle" font-size="9.5" font-weight="700">No ext. frag · O(n) random!</text>
-
-  <rect class="ex-purple" x="459" y="18" width="205" height="118" rx="9"/>
-  <text x="561" y="38" text-anchor="middle" font-weight="700" font-size="12">Indexed</text>
-  <rect class="ex-amber" x="478" y="52" width="52" height="58" rx="4"/>
-  <text x="504" y="70" text-anchor="middle" font-size="9.5" font-weight="700">Index B5</text>
-  <text x="504" y="85" text-anchor="middle" font-size="9">2, 9, 14</text>
-  <text x="504" y="100" text-anchor="middle" font-size="9">1, −1</text>
-  <rect class="ex-green" x="556" y="48" width="40" height="20" rx="3"/><text x="576" y="62" text-anchor="middle" font-size="9" font-weight="700">B2</text>
-  <rect class="ex-green" x="606" y="48" width="40" height="20" rx="3"/><text x="626" y="62" text-anchor="middle" font-size="9" font-weight="700">B9</text>
-  <rect class="ex-green" x="556" y="78" width="40" height="20" rx="3"/><text x="576" y="92" text-anchor="middle" font-size="9" font-weight="700">B14</text>
-  <rect class="ex-green" x="606" y="78" width="40" height="20" rx="3"/><text x="626" y="92" text-anchor="middle" font-size="9" font-weight="700">B1</text>
-  <text x="561" y="124" text-anchor="middle" font-size="9.5" font-weight="700">O(1) random · Index overhead</text>
-</svg><figcaption>Comparison of the three core disk-block allocation strategies.</figcaption></figure>
 <aside class="intuition-panel"><div class="intuition-kicker"><span>BUILD THE LOGIC</span><span>Read this before memorising the steps</span></div><div class="mental-model"><b>Intuition</b><p>File allocation is a trade-off between finding a file’s blocks and growing the file. Contiguous allocation stores blocks together; linked allocation follows pointers; indexed allocation uses a separate index of block addresses.</p></div><div class="walkthrough"><b>Follow one example / trace</b><p><b>Contiguous:</b> starting block + length gives fast sequential and direct access, but file growth may require relocation and external fragmentation is possible. <b>Linked:</b> each block points to the next; growth is easy but random access is slow and a pointer can be lost/corrupted. <b>Indexed:</b> an index block stores the block addresses; direct access is easier, at the cost of index storage and pointer capacity.</p></div><div class="pitfall"><b>Common trap</b><p>Do not compare only access speed. State growth, fragmentation, metadata overhead and reliability trade-offs as well.</p></div><div class="related"><b>Connect this to</b><div><a href="#os-63">Free-space management</a><a href="#os-61">Logical and physical file systems</a><a href="#os-65">FAT32, NTFS and Ext2/Ext3 file-system case study</a></div></div></aside><div class="table-scroll"><table><tr><th>Method</th><th>How it works</th><th>Advantages</th><th>Limitations</th></tr><tr><td>Contiguous</td><td>File occupies consecutive blocks; directory stores start and length.</td><td>Excellent sequential and direct access.</td><td>External fragmentation; growth may require relocation.</td></tr><tr><td>Linked</td><td>Each block points to the next; directory stores first/last block.</td><td>Easy growth; no need for contiguous space.</td><td>Poor random access; pointer overhead and reliability concerns.</td></tr><tr><td>Indexed</td><td>An index block stores pointers to the file's data blocks.</td><td>Supports direct access and flexible placement.</td><td>Index overhead; large files may need multi-level indexing.</td></tr></table></div><p>Extent-based allocation stores groups of contiguous blocks and combines locality with growth flexibility. Inodes are a common indexed metadata structure in Unix-like file systems.</p><div class="dd"><h4>Compare and calculate</h4><div class="table-scroll"><table><tr><th></th><th>Contiguous</th><th>Linked</th><th>Indexed</th></tr><tr><td>Access</td><td>Sequential and direct, fast</td><td>Sequential only</td><td>Direct, fast</td></tr><tr><td>Weakness</td><td>External fragmentation, file growth</td><td>Pointer space, slow random access, fragile</td><td>Index block overhead</td></tr></table></div><sol><b>Solve it</b><p>Block = 1 KB, pointer = 4 B. Linked: usable data = 1020 B per block. Indexed: one index block holds 256 pointers, so the max file is 256 × 1 KB = 256 KB with single-level, and 256² KB = 64 MB with two-level indexing.</p></sol></div><details class="guided-detail" id="v8-deep-os-u4-47"><summary><span>Work through the logic</span><small>Optional deeper read · worked reasoning</small></summary><div class="gd-body"><h4>Allocation is a trade-off between access, growth and fragmentation</h4>
 <table><tr><th>Method</th><th>How it works</th><th>Strength</th><th>Weakness</th></tr><tr><td>Contiguous</td><td>File occupies consecutive blocks; metadata stores start + length.</td><td>Excellent sequential and direct access; simple mapping.</td><td>External fragmentation; growth may require relocation or preallocation.</td></tr><tr><td>Linked</td><td>Each block points to the next.</td><td>Easy growth; no need for contiguous free blocks.</td><td>Poor random access; pointer overhead and a damaged link can break the chain.</td></tr><tr><td>Indexed</td><td>An index block stores pointers to the file’s data blocks.</td><td>Supports direct access without requiring contiguous blocks.</td><td>Index overhead; large files may need multi-level indexing.</td></tr></table>
 <h4>Small mapping example</h4>
@@ -7114,8 +7067,7 @@ for (i = 0; i &lt; 1024; i++) for (j = 0; j &lt; 1024; j++) A[i][j] = 0;   // ro
 </article>
 
 <article id="os-67"><h3>Unix Inode architecture, hard vs soft links, and VFS</h3>
-<p><em>Core idea:</em> Linux/Unix mein filename sirf ek label hai — file ki asli pehchaan uska <b>Inode</b> hai (permissions, size, link count, aur <b>12 direct + single/double/triple indirect</b> block pointers). Isse chhoti files turant read hoti hain aur badi files TB tak scale kar sakti hain!</p>
-<p>In Unix/Linux (Ext2/Ext3/Ext4), every file is represented by an <b>inode (index node)</b> containing: file type, permissions, owner/group, timestamps, <b>link count</b>, size, and block pointers (typically <b>12 direct</b>, <b>1 single indirect</b>, <b>1 double indirect</b>, <b>1 triple indirect</b>).</p>
+<p>Unix/Linux (Ext2/Ext3/Ext4) mein filename sirf ek human label hai — file ki asli pehchaan uska <b>inode (index node)</b> hai, jisme file type, permissions, owner/group, timestamps, <b>link count</b>, size, aur <b>12 direct + single/double/triple indirect</b> block pointers stored hote hain. Isi hybrid indexing se chhoti files O(1) fast read hoti hain aur badi files TB tak scale karti hain.</p>
 <figure class="dg"><svg viewBox="0 0 640 205"><rect x="15" y="20" width="160" height="165" rx="8" class="nb"/><text x="95" y="42" text-anchor="middle" font-weight="700">Inode #421</text><text x="26" y="64" class="sm">mode, uid, size, links</text><text x="26" y="88" class="sm">Direct [0..11] ─────────▶</text><text x="26" y="114" class="sm">Single Indirect ────────▶</text><text x="26" y="140" class="sm">Double Indirect ────────▶</text><text x="26" y="166" class="sm">Triple Indirect ────────▶</text>
 <rect x="240" y="72" width="110" height="24" rx="5" class="ng"/><text x="295" y="88" text-anchor="middle" class="sm">Data Blocks</text>
 <rect x="240" y="102" width="110" height="24" rx="5" class="nb"/><text x="295" y="118" text-anchor="middle" class="sm">Ptr Block (B/p)</text>
@@ -9711,29 +9663,208 @@ o.innerHTML=D.lc(M.map(function(x){return{n:x[0],p:xs.map(function(k){return[k,x
     }
   );
 
-  /* 5. CN TCP 3-Way Handshake & Congestion Animator */
-  ANIMS.cn_tcp=(box)=>makePlayer(box,'TCP Handshake & Congestion Control Animator','Client ↔ Server packets + live cwnd window',
+
+  /* CN-A. CRC Modulo-2 XOR Division Stepper */
+  ANIMS.cn_crc=(box)=>makePlayer(box,'CRC Modulo-2 XOR Division Animator','Step-by-step bitwise division with generator polynomial G(x)',
+    '<label>Case <select data-rebuild="1" id="acrc_sel"><option value="1101011011|10011">1101011011 ÷ 10011 (x⁴+x+1)</option><option value="101110|1011">101110 ÷ 1011 (x³+x+1)</option><option value="11011|1101">11011 ÷ 1101 (x³+x²+1)</option></select></label>',
+    (b)=>{
+      const raw=(b.querySelector('#acrc_sel')||{value:'1101011011|10011'}).value;
+      const [data,gen]=raw.split('|');
+      const r=gen.length-1;
+      let work=(data+'0'.repeat(r)).split('');
+      const frames=[];
+      const renderTape=(pos,qbit,xorStr,note,done)=>{
+        const cells=work.map((bit,i)=>{
+          const inWin=!done && i>=pos && i<pos+gen.length;
+          const isCrc=i>=data.length;
+          const bg=inWin?'#f59e0b':isCrc?'var(--green-soft)':'var(--code)';
+          const fg=inWin?'#fff':isCrc?'var(--green)':'var(--ink)';
+          return '<rect x="'+(22+i*38)+'" y="26" width="34" height="34" rx="6" fill="'+bg+'" stroke="var(--line)" stroke-width="1.5"/>'+
+                 '<text x="'+(39+i*38)+'" y="48" text-anchor="middle" font-size="14" font-weight="800" font-family="monospace" fill="'+fg+'">'+bit+'</text>';
+        }).join('');
+        const w=Math.max(460, 48+work.length*38);
+        let genRow='';
+        if(!done && xorStr){
+          genRow=xorStr.split('').map((bit,j)=>
+            '<rect x="'+(22+(pos+j)*38)+'" y="72" width="34" height="30" rx="6" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5"/>'+
+            '<text x="'+(39+(pos+j)*38)+'" y="92" text-anchor="middle" font-size="13" font-weight="700" font-family="monospace" fill="var(--blue)">'+bit+'</text>'
+          ).join('')+'<text x="14" y="92" text-anchor="end" font-size="11" font-weight="700" fill="var(--blue)">⊕</text>';
+        }
+        const rem=work.slice(data.length).join('');
+        const badge=done
+          ?'<rect x="22" y="80" width="'+(w-44)+'" height="38" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/><text x="'+(w/2)+'" y="104" text-anchor="middle" font-size="13" font-weight="800" font-family="monospace" fill="var(--green)">CRC = '+rem+'  ·  Transmitted = '+data+' '+rem+'</text>'
+          :'<text x="22" y="124" font-size="12" font-weight="700" style="fill:var(--muted)">Generator G = '+gen+' (degree r='+r+')  ·  Quotient bit = '+qbit+'</text>';
+        return '<svg viewBox="0 0 '+w+' 138"><text x="22" y="16" font-size="11" font-weight="700" style="fill:var(--muted)">Data ('+data+') + '+r+' zero bits (amber = active XOR window)</text>'+cells+genRow+badge+'</svg>';
+      };
+      frames.push({html:renderTape(-1,'-','', '',false), note:'Append <b>'+r+' zeros</b> to data <code>'+data+'</code> before modulo-2 division by <code>'+gen+'</code>.'});
+      for(let i=0;i<=data.length-1;i++){
+        if(work[i]==='1'){
+          frames.push({html:renderTape(i,'1',gen,'',false), note:'Step '+(i+1)+': leading bit is <b>1</b> → XOR window with generator <code>'+gen+'</code>.'});
+          for(let j=0;j<gen.length;j++){ work[i+j]=(work[i+j]===gen[j])?'0':'1'; }
+        } else {
+          frames.push({html:renderTape(i,'0','0'.repeat(gen.length),'',false), note:'Step '+(i+1)+': leading bit is <b>0</b> → quotient bit 0 (shift right).'});
+        }
+      }
+      const rem=work.slice(data.length).join('');
+      frames.push({html:renderTape(data.length,'done','', '',true), note:'Done! Remainder <b>'+rem+'</b> replaces the '+r+' zeros. Receiver divides <code>'+data+rem+'</code> by <code>'+gen+'</code> → remainder <b>0</b> = error-free!'});
+      return frames;
+    }
+  );
+
+  /* CN-B. GBN vs Selective Repeat Space-Time Ladder Diagram Animator */
+  ANIMS.cn_arq=(box)=>makePlayer(box,'Go-Back-N vs Selective Repeat (Space-Time Ladder)','Compare how Frame 2 loss triggers 4 retransmissions in GBN vs only 1 in SR',
+    '<label>Protocol <select data-rebuild="1" id="aarq_mode"><option value="gbn">Go-Back-N (Ws=4, Wr=1)</option><option value="sr">Selective Repeat (Ws=4, Wr=4)</option></select></label>',
+    (b)=>{
+      const mode=(b.querySelector('#aarq_mode')||{value:'gbn'}).value;
+      const evs = mode==='gbn' ? [
+        {l:[['F0',30,52,'ok'],['F1',52,74,'ok'],['F2',74,96,'drop'],['F3',96,118,'ok']],note:'Window W=4 sends <b>F0, F1, F2, F3</b> pipelined. <b>F2 is LOST</b> on the channel!'},
+        {l:[['F0',30,52,'ok'],['F1',52,74,'ok'],['F2',74,96,'drop'],['F3',96,118,'disc'],['ACK0',52,74,'ack',1],['ACK1',74,96,'ack',1]],note:'Receiver gets F0, F1 (sends ACK0/1). When <b>F3 arrives out-of-order</b>, GBN <b>discards F3</b> because Wr=1!'},
+        {l:[['F0',30,52,'ok'],['F1',52,74,'ok'],['F2',74,96,'drop'],['F3',96,118,'disc'],['F2 (retry)',126,148,'ok'],['F3 (retry)',148,170,'ok']],note:'Timeout on F2! GBN goes back to N and <b>retransmits F2, F3 (and any newer frames)</b> → wasted bandwidth!'},
+      ] : [
+        {l:[['F0',30,52,'ok'],['F1',52,74,'ok'],['F2',74,96,'drop'],['F3',96,118,'ok']],note:'Window W=4 sends <b>F0, F1, F2, F3</b> pipelined. <b>F2 is LOST</b> on the channel!'},
+        {l:[['F0',30,52,'ok'],['F1',52,74,'ok'],['F2',74,96,'drop'],['F3',96,118,'buf'],['ACK0',52,74,'ack',1],['ACK3',118,140,'ack',1]],note:'SR has receiver buffer (Wr=4): <b>F3 is BUFFERED</b> (not discarded!), and receiver sends ACK3 / NAK2.'},
+        {l:[['F0',30,52,'ok'],['F1',52,74,'ok'],['F2',74,96,'drop'],['F3',96,118,'buf'],['F2 (ONLY)',132,154,'ok'],['Deliver 2+3',154,174,'ack',1]],note:'Sender retransmits <b>ONLY F2</b>! Receiver delivers F2 + buffered F3 in order → <b>much higher efficiency</b>!'},
+      ];
+      return evs.map(e=>{
+        const lines=e.l.map(it=>{
+          const [lbl,y1,y2,kind,rev]=it;
+          const x1=rev?420:100, x2=rev?100:420;
+          if(kind==='drop'){
+            const mx=(x1+x2)/2, my=(y1+y2)/2;
+            return '<line x1="'+x1+'" y1="'+y1+'" x2="'+mx+'" y2="'+my+'" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5,4"/>'+
+                   '<text x="'+mx+'" y="'+(my+5)+'" text-anchor="middle" font-size="14" font-weight="900" fill="#ef4444">✕ '+lbl+' LOST</text>';
+          }
+          const col=kind==='ok'?'#10b981':kind==='ack'?'#3b82f6':kind==='buf'?'#8b5cf6':'#f59e0b';
+          const tag=kind==='disc'?' (discarded!)':kind==='buf'?' (buffered!)':'';
+          return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="2.5"/>'+
+                 '<circle cx="'+x2+'" cy="'+y2+'" r="3.5" fill="'+col+'"/>'+
+                 '<text x="260" y="'+((y1+y2)/2-3)+'" text-anchor="middle" font-size="11" font-weight="800" fill="'+col+'">'+lbl+tag+'</text>';
+        }).join('');
+        const svg='<svg viewBox="0 0 520 190">'+
+          '<rect x="65" y="6" width="70" height="20" rx="5" fill="var(--blue-soft)" stroke="var(--blue)"/><text x="100" y="20" text-anchor="middle" font-size="11" font-weight="800" style="fill:var(--ink)">SENDER</text>'+
+          '<rect x="385" y="6" width="70" height="20" rx="5" fill="var(--green-soft)" stroke="var(--green)"/><text x="420" y="20" text-anchor="middle" font-size="11" font-weight="800" style="fill:var(--ink)">RECEIVER</text>'+
+          '<line x1="100" y1="26" x2="100" y2="182" stroke="var(--line)" stroke-width="3"/>'+
+          '<line x1="420" y1="26" x2="420" y2="182" stroke="var(--line)" stroke-width="3"/>'+
+          lines+'</svg>';
+        return {html:svg, note:e.note};
+      });
+    }
+  );
+
+  /* CN-C. Pure vs Slotted ALOHA Throughput Curve Graph Animator */
+  ANIMS.cn_aloha=(box)=>makePlayer(box,'Pure vs Slotted ALOHA Throughput Curve','Step offered load G to compare S = G·e⁻²ᴳ (peak 18.4%) vs S = G·e⁻ᴳ (peak 36.8%)',
     '',
     ()=>{
-      const events=[
-        {dir:'R',lbl:'SYN (seq=100)',cw:1,st:'SYN_SENT',note:'1. Client sends <b>SYN</b> to initiate connection.'},
-        {dir:'L',lbl:'SYN-ACK (seq=300, ack=101)',cw:1,st:'SYN_RCVD',note:'2. Server replies with <b>SYN-ACK</b>.'},
-        {dir:'R',lbl:'ACK (ack=301)',cw:1,st:'ESTABLISHED',note:'3. Client sends <b>ACK</b> → Connection ESTABLISHED! Slow Start begins (cwnd=1).'},
-        {dir:'R',lbl:'DATA ×2 (Slow Start)',cw:2,st:'ESTABLISHED',note:'4. Slow Start doubles cwnd per RTT: <b>cwnd = 2 MSS</b>.'},
-        {dir:'R',lbl:'DATA ×4 (Slow Start)',cw:4,st:'ESTABLISHED',note:'5. Exponential growth continues: <b>cwnd = 4 MSS</b> (hits ssthresh=4).'},
-        {dir:'R',lbl:'DATA ×5 (Congestion Avoidance)',cw:5,st:'ESTABLISHED',note:'6. Linear AIMD (+1 MSS/RTT): <b>cwnd = 5 MSS</b>.'},
-        {dir:'L',lbl:'3× Dup ACK (Packet Loss!)',cw:3,st:'FAST RECOVERY',note:'7. Reno Fast Recovery: ssthresh = 5/2 = 2, <b>cwnd = 3 MSS</b> (avoids dropping to 1!).'},
+      const gs=[0.1,0.25,0.5,0.75,1.0,1.5,2.0,2.5,3.0];
+      const X=g=>50+g*140, Y=s=>155-s*310;
+      const pts=(fn)=>{let d='';for(let g=0;g<=3.05;g+=0.05){d+=(g===0?'M':'L')+X(g).toFixed(1)+' '+Y(fn(g)).toFixed(1)+' ';}return d;};
+      const pPath=pts(g=>g*Math.exp(-2*g));
+      const sPath=pts(g=>g*Math.exp(-g));
+      return gs.map(g=>{
+        const sp=g*Math.exp(-2*g), ss=g*Math.exp(-g);
+        const cx=X(g);
+        const msg=g===0.5?'<b>Pure ALOHA PEAK!</b> At G=0.5, S = 1/(2e) = <b>18.4%</b>.'
+          :g===1.0?'<b>Slotted ALOHA PEAK!</b> At G=1.0, S = 1/e = <b>36.8%</b> (double Pure ALOHA!).'
+          :g>1.0?'Congestion zone (G='+g+'): collisions dominate and throughput <b>falls</b>!'
+          :'Underloaded (G='+g+'): few collisions, channel mostly idle.';
+        const svg='<svg viewBox="0 0 510 185">'+
+          '<line x1="50" y1="155" x2="480" y2="155" stroke="var(--ink)" stroke-width="1.6"/>'+
+          '<line x1="50" y1="155" x2="50" y2="25" stroke="var(--ink)" stroke-width="1.6"/>'+
+          '<text x="265" y="177" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--muted)">Offered Traffic Load G (frames / Tfr)</text>'+
+          '<text x="16" y="90" text-anchor="middle" font-size="11" font-weight="700" transform="rotate(-90 16 90)" style="fill:var(--muted)">Throughput S</text>'+
+          '<line x1="50" y1="'+Y(0.368)+'" x2="470" y2="'+Y(0.368)+'" stroke="#10b981" stroke-dasharray="4,4" stroke-opacity="0.5"/>'+
+          '<line x1="50" y1="'+Y(0.184)+'" x2="470" y2="'+Y(0.184)+'" stroke="#f59e0b" stroke-dasharray="4,4" stroke-opacity="0.5"/>'+
+          '<text x="46" y="'+(Y(0.368)+4)+'" text-anchor="end" font-size="10" fill="#10b981" font-weight="700">.368</text>'+
+          '<text x="46" y="'+(Y(0.184)+4)+'" text-anchor="end" font-size="10" fill="#f59e0b" font-weight="700">.184</text>'+
+          '<path d="'+sPath+'" fill="none" stroke="#10b981" stroke-width="3"/>'+
+          '<path d="'+pPath+'" fill="none" stroke="#f59e0b" stroke-width="3"/>'+
+          '<line x1="'+cx+'" y1="30" x2="'+cx+'" y2="155" stroke="#3b82f6" stroke-width="2" stroke-dasharray="4,3"/>'+
+          '<circle cx="'+cx+'" cy="'+Y(ss)+'" r="5.5" fill="#10b981" stroke="#fff" stroke-width="1.5"/>'+
+          '<circle cx="'+cx+'" cy="'+Y(sp)+'" r="5.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>'+
+          '<text x="370" y="34" font-size="11" font-weight="800" fill="#10b981">● Slotted: '+(ss*100).toFixed(1)+'%</text>'+
+          '<text x="370" y="50" font-size="11" font-weight="800" fill="#f59e0b">● Pure: '+(sp*100).toFixed(1)+'%</text>'+
+          '</svg>';
+        return {html:svg, note:'<b>G = '+g+'</b> → Slotted = <b>'+(ss*100).toFixed(1)+'%</b>, Pure = <b>'+(sp*100).toFixed(1)+'%</b>. '+msg};
+      });
+    }
+  );
+
+  /* CN-D. IPv4 Fragmentation & 8-Byte Offset Builder Animator */
+  ANIMS.cn_frag=(box)=>makePlayer(box,'IPv4 Fragmentation & Offset Builder','Watch datagram slicing into 8-byte-aligned fragments with MF bit & Offset (÷8)',
+    '<label>Packet / MTU <select data-rebuild="1" id="afr_sel"><option value="4000|1500">4000 B datagram · MTU 1500 B</option><option value="3000|1000">3000 B datagram · MTU 1000 B</option><option value="1420|500">1420 B datagram · MTU 500 B</option></select></label>',
+    (b)=>{
+      const [tot,mtu]=((b.querySelector('#afr_sel')||{value:'4000|1500'}).value).split('|').map(Number);
+      const hdr=20, payload=tot-hdr;
+      const maxP=Math.floor((mtu-hdr)/8)*8;
+      const frags=[];
+      for(let pos=0;pos<payload;pos+=maxP){
+        const len=Math.min(maxP,payload-pos);
+        frags.push({pos,len,total:len+hdr,mf:(pos+len<payload)?1:0,off:pos/8});
+      }
+      const frames=[];
+      const render=(cnt)=>{
+        const blocks=frags.slice(0,cnt).map((f,i)=>{
+          const w=Math.max(115, Math.min(180, f.len/payload*480));
+          const x=18+frags.slice(0,i).reduce((a,q)=>a+Math.max(115,Math.min(180,q.len/payload*480))+10,0);
+          return '<rect x="'+x+'" y="58" width="'+w+'" height="72" rx="8" fill="'+(f.mf?'var(--blue-soft)':'var(--green-soft)')+'" stroke="'+(f.mf?'var(--blue)':'var(--green)')+'" stroke-width="2"/>'+
+                 '<text x="'+(x+w/2)+'" y="78" text-anchor="middle" font-size="11" font-weight="800" style="fill:var(--ink)">Frag #'+(i+1)+' ('+f.total+' B)</text>'+
+                 '<text x="'+(x+w/2)+'" y="96" text-anchor="middle" font-size="10.5" style="fill:var(--muted)">Data: '+f.len+' B</text>'+
+                 '<text x="'+(x+w/2)+'" y="114" text-anchor="middle" font-size="11" font-weight="800" fill="'+(f.mf?'#2563eb':'#16a34a')+'">MF='+f.mf+' · Off='+f.off+'</text>';
+        }).join('');
+        const totalW=Math.max(520, 30+frags.reduce((a,q)=>a+Math.max(115,Math.min(180,q.len/payload*480))+10,0));
+        return '<svg viewBox="0 0 '+totalW+' 148">'+
+          '<rect x="18" y="14" width="'+(totalW-36)+'" height="28" rx="6" fill="var(--code)" stroke="var(--line)"/>'+
+          '<text x="'+(totalW/2)+'" y="32" text-anchor="middle" font-size="11.5" font-weight="800" style="fill:var(--ink)">Original: '+tot+' B (20 B hdr + '+payload+' B data)  →  Max 8B-aligned payload = '+maxP+' B/frag (MTU '+mtu+' B)</text>'+
+          blocks+'</svg>';
+      };
+      frames.push({html:render(0), note:'Payload = <b>'+payload+' B</b>. Max fragment payload = floor(('+mtu+'−20)/8)×8 = <b>'+maxP+' B</b>.'});
+      frags.forEach((f,i)=>frames.push({html:render(i+1), note:'Fragment <b>#'+(i+1)+'</b>: bytes '+f.pos+'–'+(f.pos+f.len-1)+' → Offset = '+f.pos+' ÷ 8 = <b>'+f.off+'</b>, MF = <b>'+f.mf+'</b>'+(f.mf?' (more follow)':' (LAST fragment!)')+'.'}));
+      return frames;
+    }
+  );
+  /* 5. CN TCP Reno Sawtooth cwnd Graph Animator */
+  ANIMS.cn_tcp=(box)=>makePlayer(box,'TCP Reno Congestion Control Sawtooth Graph','Watch cwnd grow exponentially (Slow Start), linearly (AIMD), then drop on 3× Dup ACK vs Timeout',
+    '',
+    ()=>{
+      const pts=[
+        [0,1,'Init','Slow Start begins: <b>cwnd = 1 MSS</b>, <code>ssthresh = 8 MSS</code>.'],
+        [1,2,'SS','Slow Start (doubles/RTT): <b>cwnd = 2 MSS</b>.'],
+        [2,4,'SS','Slow Start (doubles/RTT): <b>cwnd = 4 MSS</b>.'],
+        [3,8,'CA','Hits <code>ssthresh = 8</code>! Switches to <b>Congestion Avoidance</b> (linear +1 MSS/RTT).'],
+        [4,9,'CA','AIMD linear growth: <b>cwnd = 9 MSS</b>.'],
+        [5,10,'CA','AIMD linear growth: <b>cwnd = 10 MSS</b>.'],
+        [6,11,'CA','AIMD linear growth: <b>cwnd = 11 MSS</b>.'],
+        [7,12,'CA','AIMD linear growth: <b>cwnd = 12 MSS</b>.'],
+        [8,6,'3DUP','<b>3× Dup ACK!</b> Mild loss → Reno Fast Recovery: <code>ssthresh = 12/2 = 6</code>, <b>cwnd = 6 MSS</b> (stays above 1!).'],
+        [9,7,'CA','AIMD resumes linearly: <b>cwnd = 7 MSS</b>.'],
+        [10,8,'CA','AIMD resumes linearly: <b>cwnd = 8 MSS</b>.'],
+        [11,1,'TO','<b>TIMEOUT!</b> Severe loss → <code>ssthresh = 8/2 = 4</code>, <b>cwnd drops to 1 MSS</b>!'],
+        [12,2,'SS','Slow Start restarts: <b>cwnd = 2 MSS</b>.'],
+        [13,4,'SS','Hits new <code>ssthresh = 4</code> → enters AIMD again!'],
       ];
-      return events.map((e,i)=>{
-        const y=48+i*24;
-        const arrow=e.dir==='R'
-          ?'<line x1="120" y1="60" x2="540" y2="85" stroke="#10b981" stroke-width="3" marker-end="url(#ah)"/><text x="330" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#10b981">'+e.lbl+'</text>'
-          :'<line x1="540" y1="60" x2="120" y2="85" stroke="#f59e0b" stroke-width="3"/><text x="330" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#f59e0b">'+e.lbl+'</text>';
-        const svg='<svg viewBox="0 0 660 155"><rect x="30" y="20" width="90" height="90" rx="10" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/><text x="75" y="68" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--ink)">CLIENT</text>'+
-          '<rect x="540" y="20" width="90" height="90" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/><text x="585" y="68" text-anchor="middle" font-size="13" font-weight="800" style="fill:var(--ink)">SERVER</text>'+
-          arrow+
-          '<rect x="190" y="118" width="280" height="26" rx="7" fill="var(--code)" stroke="var(--line)"/><text x="330" y="135" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--ink)">State: '+e.st+' · cwnd = '+e.cw+' MSS</text></svg>';
-        return {html:svg, note:e.note};
+      const X=r=>44+r*34, Y=c=>152-c*10;
+      return pts.map((p,idx)=>{
+        const sub=pts.slice(0,idx+1);
+        const path=sub.map((q,i)=>(i===0?'M':'L')+X(q[0])+' '+Y(q[1])).join(' ');
+        const dots=sub.map(q=>{
+          const col=q[2]==='3DUP'?'#f59e0b':q[2]==='TO'?'#ef4444':q[2]==='SS'?'#10b981':'#3b82f6';
+          return '<circle cx="'+X(q[0])+'" cy="'+Y(q[1])+'" r="4.2" fill="'+col+'"/>';
+        }).join('');
+        const sst=idx>=11?4:idx>=8?6:8;
+        const svg='<svg viewBox="0 0 515 178">'+
+          '<line x1="44" y1="152" x2="495" y2="152" stroke="var(--ink)" stroke-width="1.5"/>'+
+          '<line x1="44" y1="152" x2="44" y2="18" stroke="var(--ink)" stroke-width="1.5"/>'+
+          '<line x1="44" y1="'+Y(sst)+'" x2="495" y2="'+Y(sst)+'" stroke="#8b5cf6" stroke-dasharray="5,4" stroke-width="1.5"/>'+
+          '<text x="492" y="'+(Y(sst)-4)+'" text-anchor="end" font-size="10" font-weight="800" fill="#8b5cf6">ssthresh = '+sst+' MSS</text>'+
+          '<path d="'+path+'" fill="none" stroke="var(--acc)" stroke-width="2.8"/>'+dots+
+          '<text x="270" y="170" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--muted)">Transmission Round (RTT)</text>'+
+          '<text x="15" y="88" text-anchor="middle" font-size="11" font-weight="700" transform="rotate(-90 15 88)" style="fill:var(--muted)">cwnd (MSS)</text>'+
+          '<text x="48" y="28" font-size="10.5" font-weight="800" fill="#10b981">● SS</text>'+
+          '<text x="86" y="28" font-size="10.5" font-weight="800" fill="#3b82f6">● AIMD</text>'+
+          '<text x="138" y="28" font-size="10.5" font-weight="800" fill="#f59e0b">● 3×DupACK</text>'+
+          '<text x="218" y="28" font-size="10.5" font-weight="800" fill="#ef4444">● Timeout</text>'+
+          '</svg>';
+        return {html:svg, note:'<b>RTT '+p[0]+' (cwnd = '+p[1]+' MSS):</b> '+p[3]};
       });
     }
   );
