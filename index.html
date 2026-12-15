@@ -824,7 +824,8 @@ E = D × V ≈ 1664</pre><p>Halstead’s effort is a modelled measure, not liter
 <section class="subject" data-code="CIC-303" data-name="Compiler Design" id="cd">
 <h1>Compiler Design</h1>
 <p class="lead">Paper code CIC-303. Unit I is the front of the compiler (translators, phases, lexical analysis, automata). Unit II is parsing, from grammars to LR parsers.</p><div class="subject-map"><div class="map-caption"><span>THE BIG PICTURE</span><span>How the four units connect</span></div><div class="map-track"><a class="map-step" href="#cd-unit-1"><span class="map-unit">UNIT 1</span><b>Lexing</b><small>Characters → tokens → regular expressions → finite automata</small></a><span aria-hidden="true" class="map-arrow">→</span><a class="map-step" href="#cd-unit-2"><span class="map-unit">UNIT 2</span><b>Parsing</b><small>Tokens → grammar → parse tree → LL/LR decisions</small></a><span aria-hidden="true" class="map-arrow">→</span><a class="map-step" href="#cd-unit-3"><span class="map-unit">UNIT 3</span><b>Meaning &amp; IR</b><small>Attributes → types → syntax tree → three-address code</small></a><span aria-hidden="true" class="map-arrow">→</span><a class="map-step" href="#cd-unit-4"><span class="map-unit">UNIT 4</span><b>Back end</b><small>Symbol table → basic blocks → optimization → machine code</small></a></div></div>
-<div class="lab-hub"><div class="lab-hub-title"><span>⚡ Interactive Labs &amp; Animations · Compiler Design</span><span>Integrated directly into each unit below</span></div><div class="lab-hub-links"><a href="#anim-cd-pipe-box">🎬 Compiler Pipeline Animator</a><a href="#cd-13">🔍 Lexer Dry Run</a><a href="#cd-21">📥 LL(1) Stack Trace</a><a href="#cd-25">⚙️ SLR(1) Shift-Reduce</a><a href="#cd-33">🧪 Expression → TAC Lab</a><a href="#anim-cd-dag-box">🎬 DAG Optimizer Animator</a></div></div><h2 class="unit" id="cd-unit-1">Unit I · Translators and lexical analysis</h2><div class="unit-route v9-unit-route" id="v9-guide-cd-u1"><div class="ur-top"><span>COMPILER DESIGN · UNIT I · LEARNING ROUTE</span><span>Short first pass · expand only when needed</span></div><p class="ur-lead">From source characters to a reliable scanner</p><ol><li>Start with the compiler pipeline: identify what each phase knows and what it must not guess.</li><li>Move to tokens and regular expressions: define the exact language accepted by each token.</li><li>Build recognisers: regex → NFA → DFA, then minimise only after the language is correct.</li></ol><p class="ur-takeaway"><b>Keep this mental model:</b> A lexer recognises regular patterns, not nested syntax. Its contract is to return the longest valid token, with a documented tie-breaking rule.</p></div>
+<div class="lab-hub"><div class="lab-hub-title"><span>⚡ Interactive Labs &amp; Animations · Compiler Design</span><span>Integrated directly into each unit below</span></div><div class="lab-hub-links">
+    <a href="#cd-watch">📺 Topics to Watch (49 Videos)</a><a href="#anim-cd-pipe-box">🎬 Compiler Pipeline Animator</a><a href="#cd-13">🔍 Lexer Dry Run</a><a href="#cd-21">📥 LL(1) Stack Trace</a><a href="#cd-25">⚙️ SLR(1) Shift-Reduce</a><a href="#cd-33">🧪 Expression → TAC Lab</a><a href="#anim-cd-dag-box">🎬 DAG Optimizer Animator</a></div></div><h2 class="unit" id="cd-unit-1">Unit I · Translators and lexical analysis</h2><div class="unit-route v9-unit-route" id="v9-guide-cd-u1"><div class="ur-top"><span>COMPILER DESIGN · UNIT I · LEARNING ROUTE</span><span>Short first pass · expand only when needed</span></div><p class="ur-lead">From source characters to a reliable scanner</p><ol><li>Start with the compiler pipeline: identify what each phase knows and what it must not guess.</li><li>Move to tokens and regular expressions: define the exact language accepted by each token.</li><li>Build recognisers: regex → NFA → DFA, then minimise only after the language is correct.</li></ol><p class="ur-takeaway"><b>Keep this mental model:</b> A lexer recognises regular patterns, not nested syntax. Its contract is to return the longest valid token, with a documented tie-breaking rule.</p></div>
 <article id="cd-1">
 <h3>Compilers and translators</h3>
 <p>A <b>translator</b> is any program that reads something written in one language and gives you the same meaning in another language. That's the whole definition. The "source language" is what goes in, the "target language" is what comes out.</p>
@@ -2130,6 +2131,33 @@ int yywrap(){ return 1; }</pre>
 <details class="q"><summary>7. Explain Peephole Optimization techniques and Graph Coloring for Register Allocation. <span class="marks">7.5 marks</span></summary><div class="ans">
 <p><b>Peephole optimization</b> slides a small window over target code to apply: redundant load/store elimination (<code>MOV R0, a; MOV a, R0</code>), unreachable code removal, flow-of-control jump-to-jump elimination, algebraic identities (<code>x + 0</code>), and machine idioms (<code>INC</code>). <b>Graph coloring</b> colors the live-range interference graph with <i>k</i> registers.</p>
 </div></details>
+</div>
+
+<h2 class="pyqh" id="cd-watch">Topics to Watch · Compiler Design Video Playlist (Ad-Minimized)</h2>
+<p class="lead" style="margin-top:4px">Curated, deduplicated Unit I, Unit III &amp; Unit IV lectures (49 unique topics — zero overlapping videos). Embedded with <code>youtube-nocookie.com</code> + optional Ad-Free Invidious Mirror.</p>
+<div class="watch-hub" id="cd-watch-hub">
+  <div class="watch-bar">
+    <div class="watch-bar-prog"><span>Progress</span><span class="watch-pill" id="cd-watch-count">0 / 49 watched</span></div>
+    <div class="watch-mode">
+      <button type="button" class="on" data-cd-wmode="nocookie" title="Privacy-enhanced YouTube embed (no tracking cookies)">YouTube No-Cookie</button>
+      <button type="button" data-cd-wmode="invidious" title="Use if YouTube shows pre-roll ads">Ad-Free Mirror (Invidious)</button>
+    </div>
+  </div>
+  <p class="note">Embedded via <code>youtube-nocookie.com</code> (<code>rel=0&amp;modestbranding=1&amp;iv_load_policy=3</code>) to strip tracking cookies and personalized ads, and lazy-loaded only when you click <b>Watch</b>. If YouTube still serves a non-personalized pre-roll ad, switch to <b>Ad-Free Mirror (Invidious)</b> above.</p>
+  <div class="watch-player" id="cd-watch-player" hidden>
+    <div class="watch-player-head">
+      <div class="watch-player-title" id="cd-wp-title">Select a lecture<small id="cd-wp-sub"></small></div>
+      <div class="watch-player-actions">
+        <button type="button" id="cd-wp-prev">← Prev</button>
+        <button type="button" id="cd-wp-next">Next →</button>
+        <button type="button" id="cd-wp-done">✓ Mark Watched</button>
+        <a id="cd-wp-yt" href="#" target="_blank" rel="noopener noreferrer">Open YT ↗</a>
+        <button type="button" id="cd-wp-close">✕ Close</button>
+      </div>
+    </div>
+    <div class="watch-frame-wrap" id="cd-wp-frame"></div>
+  </div>
+  <div id="cd-watch-list"></div>
 </div>
 </section>
 <section class="subject" data-code="CIC-307 / CIC-313" data-name="Computer Networks" id="cn">
@@ -9149,5 +9177,229 @@ o.innerHTML=D.lc(M.map(function(x){return{n:x[0],p:xs.map(function(k){return[k,x
 
 
 
+
+<script>
+(function(){
+  const listEl=document.getElementById('cd-watch-list');
+  if(!listEl)return;
+
+  const UNITS=[
+    {
+      title:'Unit I: Compilers, Phases, Lexical Analysis, FA & LEX/YACC (18 Videos)',
+      meta:'~3 hrs · Abhishek Sharma, Gate Smashers, Neso, Education 4u',
+      open:true,
+      cats:[
+        {name:'Introduction, Language Processing & Phases',items:[
+          {id:'4mAxMWz8p6g',title:'Introduction to Compiler & Types of Compiler | Two Parts of Compilation — Abhishek Sharma',dur:'8:10'},
+          {id:'Pwps_CP5MFE',title:'Language Processing System in Compiler Design — Abhishek Sharma',dur:'10:55'},
+          {id:'fhgTETR77PY',title:'Compiler vs Interpreter — Abhishek Sharma',dur:'6:18'},
+          {id:'-RM5pr67p8I',title:'Compiler Design Architecture: Analysis and Synthesis Phase — 5 Minutes Engineering',dur:'7:05'},
+          {id:'PT9iWM80PDU',title:'Phases of Compiler with Examples — Gate Smashers',dur:'14:33'},
+          {id:'j7VU5A8ajSA',title:'Linker & Loader with Example — Gate Smashers',dur:'9:54'},
+          {id:'J6Q_i6_z0n0',title:'Bootstrapping in Compiler Design — Education 4u',dur:'11:35'},
+          {id:'AaW3NDOaXjw',title:'Compiler Construction Tools — LS Academy',dur:'7:18'}
+        ]},
+        {name:'Lexical Analysis, Input Buffering & Finite Automata',items:[
+          {id:'BgNdtk9h8Ok',title:'Lexical Analysis in Compiler Design with Examples — Gate Smashers',dur:'9:10'},
+          {id:'2OaUGwjuzHA',title:'Input Buffering: 1 and 2 Buffer Scheme — EasyExamNotes.com',dur:'8:40'},
+          {id:'Qa6csfkK7_I',title:'Finite State Machine (Finite Automata) — Neso Academy',dur:'11:05'},
+          {id:'CiXJnosT0UE',title:'What is DFA in TOC with Examples — Gate Smashers',dur:'13:14'},
+          {id:'Dli3czfNvlo',title:'What is NFA in TOC (Non-Deterministic Finite Automata) — Gate Smashers',dur:'9:01'},
+          {id:'rjG5LwbqAp4',title:'Regular Expressions with Examples | Formal Definition — Gate Smashers',dur:'9:59'},
+          {id:'A7eKj_GXam0',title:'Minimization of DFA with Example — Gate Smashers',dur:'17:36'}
+        ]},
+        {name:'LEX & YACC Tools',items:[
+          {id:'R-RFzp9lfxM',title:'LEX Tool in Compiler Design (Part 1) — Abhishek Sharma',dur:'6:56'},
+          {id:'vvXEN7bOP_U',title:'LEX Tool Programs Explanation (Part 2) — Abhishek Sharma',dur:'9:48'},
+          {id:'87K0nHA_F5Y',title:'YACC (Yet Another Compiler Compiler) in Hindi — Abhishek Sharma',dur:'14:58'}
+        ]}
+      ]
+    },
+    {
+      title:'Unit III: SDT, Intermediate Code Generation & Semantic Analysis (12 Videos)',
+      meta:'~1.7 hrs · Gate Smashers, THE GATEHUB, Education 4u',
+      open:false,
+      cats:[
+        {name:'Syntax-Directed Translation (SDT / SDD)',items:[
+          {id:'_CloXDbYAAg',title:'What is SDT & Its Applications — Gate Smashers',dur:'6:31'},
+          {id:'7wlyOkz61ig',title:'How to Parse SDT (Top Down vs Bottom Up Parsing) — Gate Smashers',dur:'9:06'},
+          {id:'CrLGZlvNvCw',title:'Evaluate Arithmetic Expression using SDT — Gate Smashers',dur:'9:34'},
+          {id:'w03voSY4REs',title:'S-Attributed vs L-Attributed SDT — Gate Smashers',dur:'10:11'},
+          {id:'IU6eb0S4qw0',title:'SDD to Construct Syntax Tree — THE GATEHUB',dur:'11:10'}
+        ]},
+        {name:'Intermediate Code & 3-Address Code Representations',items:[
+          {id:'j-bLeUysUiE',title:'Intermediate Code Generation with Example — Gate Smashers',dur:'8:12'},
+          {id:'kTMGZsA7NOc',title:'Intermediate Languages & Postfix Notation — Learn IT easy',dur:'5:15'},
+          {id:'j_sz4j3bsA0',title:'Parse Tree vs Syntax Tree — Helping Tutorials',dur:'9:21'},
+          {id:'tJUYVGDn0JE',title:'What is 3-Address Code in Compiler — Gate Smashers',dur:'5:17'},
+          {id:'O0HCUfGsEK0',title:'Quadruples, Triples & Indirect Triples — THE GATEHUB',dur:'13:12'}
+        ]},
+        {name:'Semantic Analysis & Type Checking',items:[
+          {id:'HrBktQB_yqc',title:'Semantic Analysis Phase of Compiler — Asha Khilrani',dur:'4:17'},
+          {id:'-TQVAKby6oI',title:'Type Checking in Compiler Design — Education 4u',dur:'9:05'}
+        ]}
+      ]
+    },
+    {
+      title:'Unit IV: Symbol Tables, Errors, Optimization & Code Generation (19 Unique Videos)',
+      meta:'~3.2 hrs · Deduplicated (4 overlapping videos removed)',
+      open:false,
+      cats:[
+        {name:'Symbol Tables & Error Handling',items:[
+          {id:'O-iMkZ7FhKU',title:'Symbol Table & Its Attributes — Gate Smashers',dur:'8:10'},
+          {id:'XU4estEbsro',title:'Symbol Table Data Structure Implementation — Gate Smashers',dur:'8:28'},
+          {id:'Tkl7iwS8yBA',title:'Errors: Lexical, Syntax & Semantic — Education 4u',dur:'10:50'},
+          {id:'xLMUOkYi70w',title:'Error Detection & Recovery (Lexical Phase Error) — Gate Smashers',dur:'6:38'}
+        ]},
+        {name:'Code Optimization, Basic Blocks, CFG & DAG',items:[
+          {id:'O5YlRUYFDA8',title:'What is Code Optimization: Machine Dependent vs Independent — Gate Smashers',dur:'7:25'},
+          {id:'HepbfqFqQEs',title:'Principal Sources of Optimization — Anita R',dur:'11:22'},
+          {id:'MV0mKgT7PuY',title:'Machine Independent Code Optimization — THE GATEHUB',dur:'8:28'},
+          {id:'DkdpHtY2kw4',title:'Peephole Optimization (Machine Dependent) — THE GATEHUB',dur:'8:55'},
+          {id:'AKYuP3vpdlg',title:'Loop Optimization in Compiler — Gate Smashers',dur:'6:56'},
+          {id:'kdpLBNPg_ZE',title:'Solved Question on Code Optimization — Gate Smashers',dur:'7:09'},
+          {id:'tKnNqiU4gCI',title:'Control Flow Graph & Basic Blocks — Gate Smashers',dur:'10:09'},
+          {id:'tkSsh91ehUA',title:'Partition Algorithm for Basic Blocks — Gate Smashers',dur:'8:31'},
+          {id:'CFF7Zt_wwX0',title:'Directed Acyclic Graph (DAG) with Examples — THE GATEHUB',dur:'9:09'}
+        ]},
+        {name:'Code Generation, Register Allocation & Liveness Analysis',items:[
+          {id:'3SjQ9WRmI4M',title:'Code Generator: Issues in Design (Part 1/2) — Education 4u',dur:'10:38'},
+          {id:'qnNOaNx0ev0',title:'Code Generator: Issues in Design (Part 2/2) — Education 4u',dur:'13:45'},
+          {id:'xysHDSNnWa0',title:'Object Code Forms & Target Machine Model — Sudhakar Atchala',dur:'14:16'},
+          {id:'Zz94_c-xFvA',title:'A Simple Code Generator Algorithm — Sudhakar Atchala',dur:'18:05'},
+          {id:'gv4rfwUO4Kk',title:'Register Allocation & Assignment — Futures Hub',dur:'2:24'},
+          {id:'TLmcTXtOBKA',title:'Liveness Analysis & Dataflow Analysis — THE GATEHUB',dur:'19:28'}
+        ]}
+      ]
+    }
+  ];
+
+  const storeKey='ggsipu_cd_watch';
+  let watched={};
+  try{watched=JSON.parse(localStorage.getItem(storeKey)||'{}')||{};}catch(e){watched={};}
+  const flat=[];
+  UNITS.forEach((u,ui)=>u.cats.forEach(c=>c.items.forEach(it=>{flat.push({...it,unit:u.title,cat:c.name,ui});})));
+
+  let mode='nocookie';
+  let activeIdx=-1;
+
+  const countEl=document.getElementById('cd-watch-count');
+  const playerBox=document.getElementById('cd-watch-player');
+  const wpTitle=document.getElementById('cd-wp-title');
+  const wpFrame=document.getElementById('cd-wp-frame');
+  const wpPrev=document.getElementById('cd-wp-prev');
+  const wpNext=document.getElementById('cd-wp-next');
+  const wpDone=document.getElementById('cd-wp-done');
+  const wpYt=document.getElementById('cd-wp-yt');
+  const wpClose=document.getElementById('cd-wp-close');
+
+  function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+  function saveWatched(){try{localStorage.setItem(storeKey,JSON.stringify(watched));}catch(e){}}
+
+  function embedUrl(id){
+    if(mode==='invidious')return 'https://yewtu.be/embed/'+encodeURIComponent(id)+'?autoplay=1';
+    return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1';
+  }
+
+  function updateCounts(){
+    const total=flat.length;
+    const doneCount=flat.filter(it=>!!watched[it.id]).length;
+    if(countEl)countEl.textContent=doneCount+' / '+total+' watched';
+    listEl.querySelectorAll('.watch-unit').forEach((det,ui)=>{
+      const items=UNITS[ui].cats.reduce((a,c)=>a.concat(c.items),[]);
+      const uDone=items.filter(it=>!!watched[it.id]).length;
+      const badge=det.querySelector('[data-uprog]');
+      if(badge)badge.textContent=uDone+'/'+items.length+' watched · '+UNITS[ui].meta;
+    });
+    listEl.querySelectorAll('.watch-row').forEach(row=>{
+      const id=row.getAttribute('data-vid');
+      row.classList.toggle('watched',!!watched[id]);
+      row.classList.toggle('active',activeIdx>=0&&flat[activeIdx].id===id);
+      const cb=row.querySelector('input[type="checkbox"]');
+      if(cb)cb.checked=!!watched[id];
+    });
+    if(activeIdx>=0){
+      const cur=flat[activeIdx];
+      wpDone.textContent=watched[cur.id]?'✓ Watched':'Mark Watched';
+    }
+  }
+
+  function loadVideo(idx){
+    if(idx<0||idx>=flat.length)return;
+    activeIdx=idx;
+    const item=flat[idx];
+    playerBox.hidden=false;
+    wpTitle.innerHTML=esc(item.title)+'<small>'+esc(item.unit)+' · '+esc(item.cat)+' · '+esc(item.dur)+'</small>';
+    wpYt.href='https://www.youtube.com/watch?v='+encodeURIComponent(item.id);
+    wpPrev.disabled=(idx===0);
+    wpNext.disabled=(idx===flat.length-1);
+    wpFrame.innerHTML='<iframe src="'+embedUrl(item.id)+'" title="'+esc(item.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    updateCounts();
+    playerBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+
+  let out='';
+  let idxCounter=0;
+  UNITS.forEach((u,ui)=>{
+    out+='<details class="watch-unit"'+(u.open?' open':'')+'><summary><span>'+esc(u.title)+'</span><small data-uprog="'+ui+'"></small></summary><div class="watch-unit-body">';
+    u.cats.forEach(c=>{
+      out+='<div class="watch-cat">'+esc(c.name)+'</div>';
+      c.items.forEach(it=>{
+        const idx=idxCounter++;
+        out+='<div class="watch-row" data-vid="'+esc(it.id)+'" data-vidx="'+idx+'">'+
+          '<input type="checkbox" aria-label="Mark '+esc(it.title)+' watched"/>'+
+          '<div class="watch-name">'+esc(it.title)+'<small>'+esc(c.name)+'</small></div>'+
+          '<span class="watch-dur">'+esc(it.dur)+'</span>'+
+          '<button type="button" class="watch-btn" data-watch="'+idx+'">▶ Watch</button>'+
+        '</div>';
+      });
+    });
+    out+='</div></details>';
+  });
+  listEl.innerHTML=out;
+  updateCounts();
+
+  listEl.addEventListener('click',function(e){
+    const btn=e.target.closest('button[data-watch]');
+    if(btn){
+      loadVideo(parseInt(btn.getAttribute('data-watch'),10));
+      return;
+    }
+    const cb=e.target.closest('input[type="checkbox"]');
+    if(cb){
+      const row=cb.closest('.watch-row');
+      if(!row)return;
+      const id=row.getAttribute('data-vid');
+      if(cb.checked)watched[id]=1;else delete watched[id];
+      saveWatched();
+      updateCounts();
+    }
+  });
+
+  document.querySelectorAll('.watch-mode button[data-cd-wmode]').forEach(b=>{
+    b.addEventListener('click',function(){
+      mode=b.getAttribute('data-cd-wmode');
+      document.querySelectorAll('.watch-mode button[data-cd-wmode]').forEach(x=>x.classList.toggle('on',x===b));
+      if(activeIdx>=0)loadVideo(activeIdx);
+    });
+  });
+
+  wpPrev.addEventListener('click',()=>loadVideo(activeIdx-1));
+  wpNext.addEventListener('click',()=>loadVideo(activeIdx+1));
+  wpDone.addEventListener('click',()=>{
+    if(activeIdx<0)return;
+    const id=flat[activeIdx].id;
+    if(watched[id])delete watched[id];else watched[id]=1;
+    saveWatched();
+    updateCounts();
+  });
+  wpClose.addEventListener('click',()=>{
+    wpFrame.innerHTML='';
+    playerBox.hidden=true;
+    activeIdx=-1;
+    updateCounts();
+  });
+})();
+</script>
 </body>
 </html>
